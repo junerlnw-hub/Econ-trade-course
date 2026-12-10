@@ -243,7 +243,29 @@ body.dark svg text[data-dk],body.dark svg text[data-dk] tspan{fill:var(--ink)}
 .treewrap .node{cursor:pointer;outline:none}
 .treewrap .node:focus-visible circle:nth-child(2),.treewrap .node.sel circle:nth-child(2){stroke:#fff;stroke-width:2}
 .treewrap .node:hover{filter:brightness(1.25)}
-.treewrap .ln.on{stroke:#ffe7a3;opacity:.9;stroke-width:1.4}
+.treewrap .ln{transition:opacity .15s}
+#tree.focus .ln{opacity:.05}
+#tree.focus .node,#tree.tfocus .node{opacity:.3;transition:opacity .15s}
+#tree.focus .node.near,#tree.tfocus .node.near{opacity:1}
+#tree.tfocus .ln{opacity:.04}
+#tree.tfocus .ln.tr{opacity:.85;stroke-dasharray:none;stroke-width:1.4}
+#tree.em1 .ln:not(.lit){display:none}
+#tree.em2 .ln{display:none}
+#tree.em2.tfocus .ln.tr,#tree.em1.tfocus .ln.tr{display:inline}
+#hlg,#hll{pointer-events:none}
+.treewrap .lane{cursor:pointer;outline:none}
+.treewrap .lane:hover text,.treewrap .lane:focus-visible text,.treewrap .lane.on text{fill:#fff;text-decoration:underline}
+.jmini{position:absolute;right:8px;bottom:8px;width:150px;height:84px;z-index:2;border:1px solid rgba(233,214,161,.5);border-radius:6px;overflow:hidden;cursor:pointer;opacity:.92}
+.jmini svg{width:100%;height:100%;display:block}
+.jtoast{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:4;background:rgba(20,24,50,.92);color:#f1e7c8;padding:.3rem .7rem;border-radius:10px;font-size:.85rem;max-width:90%}
+.tctl{flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 16px)}
+.tctl button.on{background:#f1e7c8;color:#1a1530}
+.tctl input{background:rgba(20,24,50,.75);color:#f1e7c8;border:1px solid rgba(233,214,161,.35);border-radius:8px;padding:.15rem .4rem;width:11rem;font:inherit;font-size:.85rem}
+.tctl input::placeholder{color:#c9c2a8}
+.hlleg{position:absolute;left:8px;bottom:8px;z-index:2;background:rgba(20,24,50,.8);color:#eef0fa;padding:.2rem .5rem;border-radius:8px}
+.treebox:fullscreen{background:#0b1026;padding:4px}
+.treebox:fullscreen .treewrap,.treebox.fsx .treewrap{margin:0;max-height:none}
+.treebox.fsx{position:fixed;inset:0;z-index:60;background:#0b1026;padding:4px}
 .tctl{position:absolute;top:8px;right:8px;display:flex;gap:4px;z-index:2}
 .tctl button{background:rgba(20,24,50,.75);color:#f1e7c8;border:1px solid rgba(233,214,161,.35);min-width:2rem;padding:.15rem .4rem}
 .tleg{margin:.2rem 0 0;color:var(--muted)}
@@ -251,6 +273,7 @@ body.dark svg text[data-dk],body.dark svg text[data-dk] tspan{fill:var(--ink)}
 #info.pop .small{color:#cfd3e6}
 #info.sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;margin:0;border-radius:16px 16px 0 0;max-height:55vh;overflow:auto;background:rgba(24,22,48,.98);color:#eef0fa;border:1px solid rgba(233,214,161,.45)}
 #info.sheet .small{color:#cfd3e6}
+#info .hlk{margin-top:.4rem;border-top:1px solid rgba(233,214,161,.25);padding-top:.3rem}
 #info .x{float:right;background:transparent;color:inherit;border:0;font-size:1rem;padding:0 .2rem;min-width:0}
 .jabout{margin-top:.3rem}
 @keyframes twk{0%,100%{opacity:.25}50%{opacity:.95}}
@@ -260,6 +283,30 @@ body.dark svg text[data-dk],body.dark svg text[data-dk] tspan{fill:var(--ink)}
 @media (prefers-reduced-motion: reduce){.treewrap .tw,.treewrap .pulse{animation:none}}
 
 .treebox{position:relative}
+
+/* Chinese track (D63) */
+.zhdrill .zh-opts{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+.zhdrill .zh-o{min-width:4.2rem;min-height:2.8rem;font-size:1.05rem;display:inline-flex;align-items:center;gap:.3rem;justify-content:center}
+.zhdrill .zh-o.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}
+.zhdrill .zh-o.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,transparent)}
+.zhc{vertical-align:middle;color:var(--accent)}
+.zh{font-size:1.25em;letter-spacing:.02em}
+.py{color:var(--accent);font-weight:600}
+.zhrec{margin:.6rem 0}.zhrec button{margin:.2rem .2rem 0 0}
+.tip{border-left:4px solid var(--accent2);padding:.4rem .8rem;margin:.5rem 0;background:color-mix(in srgb,var(--accent2) 8%,transparent);border-radius:0 8px 8px 0}
+
+@media (max-width:600px){
+ .treebox:not(:fullscreen):not(.fsx){display:flex;flex-direction:column}
+ .treebox:not(:fullscreen):not(.fsx) .tctl{position:static;order:-1;max-width:none;justify-content:flex-start;margin:0 0 4px}
+ .treebox:not(:fullscreen):not(.fsx) .tctl input{flex:1 1 100%;width:auto}
+ .tctl button{padding:.15rem .35rem;font-size:.85rem}
+ .jmini{width:96px;height:56px}
+}
+
+.zhp{margin:.4rem 0 .8rem;background:color-mix(in srgb,var(--accent) 5%,var(--card))}
+.zhcan{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.5rem;margin-top:.3rem}
+.zhcan label{display:block;margin:.15rem 0;line-height:1.35}
+.zht{border-collapse:collapse;margin:.4rem 0;width:100%}.zht td,.zht th{border-bottom:1px solid var(--line);padding:.15rem .3rem;text-align:left}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#005A8C"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js")</script></head>
 <body>
 <script>/* Econ-Trade Course common runtime. Offline, no dependencies. */
@@ -473,7 +520,8 @@ var ETC = (function(){
      plus a version letter and a check character. Append new units to a new list and bump the version. */
   var SC_UNITS = {A: 'R1,Q1,M0,M1,M2,Q2,MA1,M3,MA2,T1,D1,D11,D14,M4,M5,M6,D15,F4,F5,PF1,PF2,B1,B6,B7,PF3,PF4,PF5,PF6,PF7,PF8,MA3,D12,MA4,F6,MA5,MA6,Q3,Q4,Q5,T2,T3,T4,G2,G4,G5,T5,F1,F2,F3,T6,T7,T11,T12,T8,K1,K2,K3,K4,D13,T9,T10,D2,D10,D3,D4,B2,G1,G3,D5,D6,D7,B3,B4,D8,D9,B5,C1,P1,P2,P3,P4,MA7,Q6,X1,X2,X3,X4'.split(',')};
   SC_UNITS.B = SC_UNITS.A.concat('MK1,MK2,MK3,MK4,MK5,MK6,B8,F7,PF9'.split(','));   // D58: marketing track + B8 + F7 + PF9 appended
-  var SC_CUR = 'B', B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  SC_UNITS.C = SC_UNITS.B.concat('ZH1,ZH2,ZH3,ZH4,ZH5,ZH6,ZH7'.split(','));   // D63: Chinese track appended
+  var SC_CUR = 'C', B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
   function lvl(p){ return p >= 0.9 ? 4 : p >= 0.8 ? 3 : p >= 0.5 ? 2 : p > 0 ? 1 : 0; }
   function scCheck(body){ var c = 0; for (var i = 0; i < body.length; i++) c = (c * 7 + B32.indexOf(body[i]) + i) % 32; return B32[c]; }
   function makeShort(built){
@@ -619,6 +667,7 @@ var ETC = (function(){
     function sndLabel(){ sb.textContent = S.set.snd ? '🔔' : '🔕'; }
     sndLabel(); sb.onclick = function(){ S.set.snd = !S.set.snd; sndLabel(); save(); if (S.set.snd) tone('ok'); };
     addSpeech();
+    zhInit();
     ambButton();
     document.getElementById('btn-imp').onchange = function(e){ if (e.target.files[0]) importData(e.target.files[0]); };
     var w = document.createElement('div'); w.id='storage-warn'; w.className='flag';
@@ -687,7 +736,9 @@ var ETC = (function(){
   /* optional pronunciation: browser's built-in offline voices, never autoplay */
   function speak(text){
     if (!('speechSynthesis' in window)) return;
-    var u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = 0.9;
+    var zh = /[\u4e00-\u9fff]/.test(text); if (zh) text = (text.match(/[\u3000-\u303f\u4e00-\u9fff\uff0c\uff1f\uff01]+/g)||[]).join('，');
+    var u = new SpeechSynthesisUtterance(text); u.lang = zh ? 'zh-CN' : 'en-US'; u.rate = zh ? 0.8 : 0.9;
+    if (zh) { var vs = speechSynthesis.getVoices().filter(function(v){ return /^zh[-_](CN|Hans)/i.test(v.lang); }); if (vs.length) u.voice = vs[0]; }
     speechSynthesis.cancel(); speechSynthesis.speak(u);
   }
   function addSpeech(){
@@ -1085,7 +1136,92 @@ var ETC = (function(){
     gateUnit(U);
   }
 
-  return {_short:{make:function(b){return makeShort(b);},read:readShort}, S:function(){return S;}, save:save, header:header, initUnit:initUnit, unitProgress:unitProgress,
+
+  /* ---------- Chinese track (D63): human audio, tone & minimal-pair drills, record-and-compare ----------
+     Audio: window.ZHA = {key: dataURI} embedded per unit (audio-cmn, CC BY-SA). Keys: syllables 'ma1', words 'w:买'. */
+  var ZHT = {1:[[0,5],[1,5]], 2:[[0,3],[1,5]], 3:[[0,2],[0.45,1],[1,4]], 4:[[0,5],[1,1]]};
+  function zhContour(t, w, h){ var p = ZHT[t]; if (!p) return ''; w = w||34; h = h||22;
+    var d = p.map(function(q,i){ return (i?'L':'M')+(3+q[0]*(w-6)).toFixed(1)+' '+(h-2-(q[1]-1)/4*(h-4)).toFixed(1); }).join(' ');
+    return '<svg class="zhc" viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'" aria-hidden="true"><path d="'+d+'" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
+  var zhAudio = null;
+  function zhPlay(key, rate){
+    var src = window.ZHA && window.ZHA[key];
+    if (!src){ var txt = key.indexOf('w:') === 0 ? key.slice(2) : key; if (/[\u4e00-\u9fff]/.test(txt)) speak(txt); return false; }
+    try { if (zhAudio) zhAudio.pause(); zhAudio = new Audio(src); zhAudio.playbackRate = rate || 1; var pr = zhAudio.play(); if (pr && pr.catch) pr.catch(function(){}); } catch(e){}
+    return true; }
+  var TM = {a:'āáǎà', e:'ēéěè', i:'īíǐì', o:'ōóǒò', u:'ūúǔù', 'ü':'ǖǘǚǜ'};
+  function zhMark(s){ // 'ma3' -> 'mǎ', 'lv4' -> 'lǜ', tone 5/0 = neutral
+    var m = /^([a-zü:v]+)([0-5])$/i.exec(s); if (!m) return s; var b = m[1].replace(/v|u:/g,'ü'), t = +m[2]; if (!t || t === 5) return b;
+    var i = b.search(/[ae]/); if (i < 0) i = b.indexOf('ou'); if (i < 0) { for (var k = b.length-1; k >= 0; k--) if ('iouü'.indexOf(b[k]) >= 0) { i = k; break; } }
+    if (i < 0) return b; return b.slice(0,i) + TM[b[i]][t-1] + b.slice(i+1); }
+  function zhInit(){
+    document.querySelectorAll('[data-zh]').forEach(function(el){ // inline play button
+      if (el.querySelector('.zhp')) return; var b = document.createElement('button'); b.className = 'zhp speak'; b.type = 'button'; b.textContent = '🔊'; b.title = 'ฟังเสียงคนจริง';
+      b.onclick = function(e){ e.preventDefault(); var ks = el.getAttribute('data-zh').split(' '), i = 0; (function nx(){ if (i < ks.length){ zhPlay(ks[i++]); if (ks.length > 1) setTimeout(nx, 1100); } })(); };
+      el.appendChild(b); });
+    document.querySelectorAll('[data-zhdrill]').forEach(zhDrill);
+    document.querySelectorAll('[data-zhrec]').forEach(zhRec);
+  }
+  function zhDrill(box){
+    var id = box.getAttribute('data-zhdrill'), mode = box.getAttribute('data-mode') || 'tone';
+    var items = box.getAttribute('data-items').split(',').map(function(s){ return s.trim(); }).filter(Boolean);
+    var goal = +(box.getAttribute('data-goal') || 20), cur = null, n = 0, ok = 0, conf = {}, answered = false;
+    S.zh = S.zh || {}; var best = S.zh[id] || 0;
+    box.classList.add('card','sim','zhdrill');
+    box.innerHTML = '<div class="small">'+(box.getAttribute('data-title')||'')+'</div><div class="zhq"><button type="button" class="zh-play">▶ ฟัง</button> <button type="button" class="ghost zh-slow">🐢 ช้า</button> <span class="small zh-st"></span></div><div class="zh-opts"></div><div class="zh-fb small" aria-live="polite"></div><div class="small zh-sc"></div>';
+    var opts = box.querySelector('.zh-opts'), fb = box.querySelector('.zh-fb'), sc = box.querySelector('.zh-sc');
+    function key(it){ return mode === 'pair' ? it.split('|')[0] : it; }
+    function next(){
+      answered = false; fb.textContent = ''; var it = items[Math.floor(Math.random()*items.length)];
+      if (mode === 'pair'){ var pr = it.split('|'), pick = pr[Math.random() < 0.5 ? 0 : 1]; cur = {k: pick, ans: pick, opts: pr.slice().sort()}; }
+      else if (mode === 'tone2'){ cur = {k: it.split('=')[0].replace(/\+/g,' '), ans: (it.split('=')[1]||''), opts: ['1-1','1-2','1-3','1-4','2-1','2-2','2-3','2-4','3-1','3-2','3-4','4-1','4-2','4-3','4-4','3-3→2-3'].filter(function(o){ return box.getAttribute('data-opts') ? box.getAttribute('data-opts').split(' ').indexOf(o) >= 0 : true; })}; }
+      else { var pp = it.split('='); cur = {k: pp[0], py: pp[1] || pp[0], ans: (pp[1] || pp[0]).slice(-1), opts: (box.getAttribute('data-tones')||'1234').split('')}; if ((box.getAttribute('data-tones')||'1234').indexOf(cur.ans) < 0) return next(); }
+      opts.innerHTML = cur.opts.map(function(o){ var lab = mode === 'tone' ? zhContour(+o)+' '+o : (mode === 'pair' ? zhMark(o) : o); return '<button type="button" class="ghost zh-o" data-v="'+o+'">'+lab+'</button>'; }).join(' ');
+      opts.querySelectorAll('.zh-o').forEach(function(b){ b.onclick = function(){ answer(b.getAttribute('data-v'), b); }; });
+      play(1);
+    }
+    function play(r){ if (!cur) return; var ks = cur.k.split(' '), i = 0; (function nx(){ if (i < ks.length){ zhPlay(ks[i++], r); setTimeout(nx, r < 1 ? 1100 : 750); } })(); }
+    function answer(v, b){
+      if (answered) return; answered = true; n++; var good = v === cur.ans; if (good) ok++; else conf[cur.ans+'→'+v] = (conf[cur.ans+'→'+v]||0)+1;
+      tone(good ? 'ok' : 'no'); b.classList.add(good ? 'ok' : 'bad');
+      if (!good) opts.querySelectorAll('.zh-o').forEach(function(x){ if (x.getAttribute('data-v') === cur.ans) x.classList.add('ok'); });
+      var shown = mode === 'pair' ? zhMark(cur.ans) : (mode === 'tone' ? zhMark(cur.py) + (cur.k.indexOf('w:') === 0 ? ' ' + cur.k.slice(2) : '') + ' (เสียง '+cur.ans+')' : cur.ans);
+      fb.innerHTML = (good ? '✓ ถูก: ' : '✗ ที่ถูกคือ ') + '<b>' + shown + '</b> · <button type="button" class="ghost zh-again">🔁 ฟังอีกครั้ง</button> <button type="button" class="zh-next">ข้อต่อไป ▶</button>';
+      fb.querySelector('.zh-again').onclick = function(){ play(1); }; fb.querySelector('.zh-next').onclick = next;
+      var pct = Math.round(ok/n*100); sc.innerHTML = 'ทำแล้ว '+n+' ข้อ · ถูก '+pct+'%' + (n >= goal ? ' · ✅ ครบเป้า '+goal+' ข้อ' : ' · เป้า '+goal+' ข้อ') + (Object.keys(conf).length ? ' · พลาดบ่อย: ' + Object.keys(conf).sort(function(a,b){ return conf[b]-conf[a]; }).slice(0,3).map(function(k){ return k+' ×'+conf[k]; }).join(', ') : '') + (best ? ' · ดีที่สุดเดิม '+best+'%' : '');
+      if (n >= goal && pct > (S.zh[id]||0)) { S.zh[id] = pct; save(); }
+    }
+    box.querySelector('.zh-play').onclick = function(){ if (!cur) next(); else play(1); };
+    box.querySelector('.zh-slow').onclick = function(){ play(0.75); };
+    box.querySelector('.zh-st').textContent = 'กด ▶ เพื่อเริ่ม · ใส่หูฟังจะชัดที่สุด';
+  }
+  function zhRec(box){
+    var model = box.getAttribute('data-zhrec'); box.classList.add('card','zhrec');
+    var can = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+    box.innerHTML = '<div class="small"><b>🗣️ พูดตามต้นแบบ</b> '+(box.getAttribute('data-label')||'')+'</div>' +
+      '<div class="small muted">แบบไหนก็ได้ ไม่บังคับและไม่มีผลกับคะแนน: พูดตามเองโดยไม่อัด หรือจะอัดเสียงฟังเทียบก็ได้</div>' +
+      '<button type="button" class="zr-m">🔊 ต้นแบบ</button> <button type="button" class="ghost zr-s" title="เล่นทีละพยางค์ แล้วเว้นช่วงให้พูดตามเอง">🔁 ฟังแล้วพูดตาม (ไม่ต้องอัด)</button> ' +
+      (can ? '<button type="button" class="ghost zr-r">🎙️ อัดเทียบ (ถ้าสะดวก)</button> <button type="button" class="ghost zr-p" disabled>▶ เสียงฉัน</button> <button type="button" class="ghost zr-b" disabled>⇄ ต้นแบบ แล้ว เสียงฉัน</button>' : '<span class="small">เบราว์เซอร์นี้อัดเสียงไม่ได้ ใช้แอปอัดเสียงในโทรศัพท์แทน</span>') +
+      '<div class="small zr-n"></div>';
+    box.querySelector('.zr-m').onclick = function(){ model.split(' ').forEach(function(k,i){ setTimeout(function(){ zhPlay(k); }, i*900); }); };
+    box.querySelector('.zr-s').onclick = function(){ var ks = model.split(' '), nt0 = box.querySelector('.zr-n');   // shadowing with a pause to repeat aloud
+      ks.forEach(function(k,i){ setTimeout(function(){ zhPlay(k); nt0.textContent = '🔊 ฟัง ' + zhMark(k.replace(/^w:/,'')) + ' … แล้วพูดตาม'; }, i*2600); });
+      setTimeout(function(){ nt0.textContent = 'จบแล้ว ทำซ้ำได้ตามต้องการ'; }, ks.length*2600); };
+    if (!can) return; var rec = null, chunks = [], url = null, mine = null;
+    var rb = box.querySelector('.zr-r'), pb = box.querySelector('.zr-p'), bb = box.querySelector('.zr-b'), nt = box.querySelector('.zr-n');
+    rb.onclick = function(){
+      if (rec && rec.state === 'recording'){ rec.stop(); return; }
+      navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){
+        chunks = []; rec = new MediaRecorder(st); rec.ondataavailable = function(e){ chunks.push(e.data); };
+        rec.onstop = function(){ st.getTracks().forEach(function(t){ t.stop(); }); if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(new Blob(chunks, {type: rec.mimeType})); mine = new Audio(url); pb.disabled = bb.disabled = false; rb.textContent = '🎙️ อัดใหม่'; nt.textContent = 'ฟังเทียบ: เส้นเสียงขึ้นลงเหมือนต้นแบบไหม ลิ้นอยู่ถูกที่ไหม · เสียงที่อัดไม่ถูกเก็บหรือส่งไปไหน'; };
+        rec.start(); rb.textContent = '⏹ หยุด'; nt.textContent = 'กำลังอัด… พูดตามต้นแบบ แล้วกดหยุด';
+        setTimeout(function(){ if (rec && rec.state === 'recording') rec.stop(); }, 8000);
+      }).catch(function(){ nt.textContent = 'ไม่ได้รับอนุญาตให้ใช้ไมค์ (อนุญาตในเบราว์เซอร์ หรือใช้แอปอัดเสียงแทน)'; });
+    };
+    pb.onclick = function(){ if (mine){ mine.currentTime = 0; mine.play().catch(function(){}); } };
+    bb.onclick = function(){ var ks = model.split(' '); ks.forEach(function(k,i){ setTimeout(function(){ zhPlay(k); }, i*900); }); setTimeout(function(){ if (mine){ mine.currentTime = 0; mine.play(); } }, ks.length*900 + 400); };
+  }
+  return {zhPlay:zhPlay, zhMark:zhMark, zhContour:zhContour, _short:{make:function(b){return makeShort(b);},read:readShort}, S:function(){return S;}, save:save, header:header, initUnit:initUnit, unitProgress:unitProgress,
           gradeCard:gradeCard, speak:speak, tone:tone, dueCards:dueCards, today:today, exportData:exportData, esc:esc, logStudy:logStudy,
           setDiag:function(d){ S.diag=d; S.diagHist=(S.diagHist||[]).concat([d]); save(); }, getDiag:function(){ return S.diag; }};
 })();
