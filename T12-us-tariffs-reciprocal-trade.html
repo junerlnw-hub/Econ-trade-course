@@ -344,6 +344,15 @@ body.dark svg text[data-dk],body.dark svg text[data-dk] tspan{fill:var(--ink)}
 .calc-tip{margin:.2rem 0 0;color:var(--muted);font-size:.75rem}
 #btn-calc.on{outline:2px solid #2E7D5B}
 @media (max-width:600px){.calc{left:0;right:0;bottom:0;width:auto;border-radius:14px 14px 0 0;max-height:70vh;overflow:auto}.calc-hist{max-height:5.5rem}}
+
+/* D72: resume button with in-unit progress fill */
+a.btn.big.resume{position:relative;overflow:hidden;display:inline-flex;flex-direction:column;gap:.15rem}
+a.btn.big.resume.on{background:linear-gradient(90deg, rgba(255,255,255,.22) 0 var(--rp), transparent var(--rp)), var(--accent)}
+a.btn.big.resume.on::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:var(--rp);background:#F2C94C;border-radius:0 3px 3px 0}
+a.btn.big.resume .rsub{font-size:.85rem;font-weight:500;opacity:.95}
+.resume-note{margin:.4rem 0 .8rem;padding:.6rem .8rem;border-left:4px solid #F2C94C;background:var(--soft);border-radius:8px}
+body.dark a.btn.big.resume.on{background:linear-gradient(90deg, rgba(0,0,0,.22) 0 var(--rp), transparent var(--rp)), var(--accent)}
+.resume-note button{margin-left:.4rem}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#005A8C"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js")</script></head>
 <body>
 <script>/* Econ-Trade Course common runtime. Offline, no dependencies. */
@@ -1079,7 +1088,7 @@ var ETC = (function(){
 
 
   /* step-by-step ("one screen at a time") mode — learner-paced segments (Mayer's segmenting principle) */
-  function setupPages(U){
+  function setupPages(U, resumeAt){
     var main = document.querySelector('main'); if (!main) return;
     var kids = Array.prototype.slice.call(main.children), pages = [], cur = null, lastQuiz = false, fitted = null;
     function isQuiz(el){ return el.hasAttribute && (el.hasAttribute('data-num') || el.hasAttribute('data-mcq')); }
@@ -1199,6 +1208,11 @@ var ETC = (function(){
     tb.onclick = function(){ setStep(!S.set.step); };
     paginate(false); idx = Math.min(st.pg || 0, pages.length - 1);
     setStep(!!S.set.step);
+    setupPages.go = function(k){ show(k); };
+    if (resumeAt){   // D72: open at the first unfinished section
+      if (S.set.step){ var rk = pages.indexOf(resumeAt.closest('.pg')); if (rk >= 0) show(rk); }
+      else setTimeout(function(){ var hd = document.querySelector('header.top'); window.scrollTo(0, resumeAt.getBoundingClientRect().top + window.pageYOffset - (hd ? hd.offsetHeight : 0) - 12); }, 60);
+    }
     var rt = null;
     window.addEventListener('resize', function(){ if (!S.set.step) return; clearTimeout(rt); rt = setTimeout(function(){ var a = pages[idx] && pages[idx].firstElementChild; paginate(true); if (a) { var k = pages.indexOf(a.closest('.pg')); if (k >= 0) idx = k; } show(idx, false); }, 250); });
   }
@@ -1273,8 +1287,33 @@ var ETC = (function(){
     if (main){ var nr = document.createElement('div'); nr.className = 'nextrec';
       nr.innerHTML = '<a class="btn" href="index.html?go=next&from='+U.id+'">▶ ไปบทที่แนะนำต่อไป</a> <span class="small">ไม่ต้องเลือกเอง ระบบเลือกตามเส้นทางที่ตั้งไว้ที่หน้าหลัก</span>';
       main.parentNode.insertBefore(nr, main.nextSibling); }
-    setupPages(U);
+    var resumeAt = findResume(U);
+    setupPages(U, resumeAt);
     gateUnit(U);
+  }
+  /* D72: reopen a half-done unit at the first section not yet ticked, with a short "what you already did" note
+     (resumption cue + context reinstatement: Altmann & Trafton 2002; the urge to resume an interrupted task: Ovsiankina effect,
+     Ghibellini & Meier 2025). Skipped when the link names a place (#...), when nothing is ticked yet, or when every section is ticked. */
+  function findResume(U){
+    if (location.hash) return null;
+    var st = S.units[U.id]; if (!st || !st.secs) return null;
+    var dones = [].slice.call(document.querySelectorAll('main [data-done]')); if (!dones.length) return null;
+    var ticked = dones.filter(function(el){ return st.secs[el.getAttribute('data-done')]; });
+    var first = dones.filter(function(el){ return !st.secs[el.getAttribute('data-done')]; })[0];
+    if (!ticked.length || !first) return null;
+    function h2Before(el){ var all = [].slice.call(document.querySelectorAll('main h2')), r = null;
+      all.forEach(function(h){ if (h.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) r = h; }); return r; }
+    var h = h2Before(first); if (!h || h === document.querySelector('main h2')) return null;
+    function title(x){ return (x ? x.textContent : '').replace(/^\S*\s*/, function(m){ return /^\d/.test(m) ? m : ''; }).replace(/^\d+\.\s*/, '').trim(); }
+    var doneTitles = ticked.map(function(el){ return title(h2Before(el)); }).filter(Boolean);
+    var n = dones.indexOf(first) + 1;
+    var note = document.createElement('div'); note.className = 'resume-note small'; note.setAttribute('role', 'status');
+    note.innerHTML = '↩️ <b>ต่อจากที่ค้างไว้</b> · ส่วนที่ '+n+'/'+dones.length+' · ทำเสร็จแล้ว '+ticked.length+' ส่วน: '+doneTitles.slice(-3).map(function(t){ return '✓ '+t; }).join(' · ')+
+      '<br>ลองนึกสั้น ๆ ว่าส่วนก่อนหน้าพูดถึงอะไร แล้วค่อยอ่านต่อ <button type="button" class="ghost" data-act="top">⬆ เริ่มจากต้นบท</button><button type="button" class="ghost" data-act="x" aria-label="ปิดข้อความนี้">✕</button>';
+    h.parentNode.insertBefore(note, h.nextSibling);
+    note.addEventListener('click', function(e){ var a = e.target.getAttribute && e.target.getAttribute('data-act'); if (!a) return;
+      note.remove(); if (a === 'top'){ if (setupPages.go) setupPages.go(0); window.scrollTo(0, 0); } });
+    return h;
   }
 
 
