@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F1 กระบวนการงบประมาณ สถาบันการคลังไทย และบทบาท สศค.</title><style>:root{--fs:17px;--bg:#fbfaf7;--card:#fff;--ink:#1f2328;--muted:#5b6470;--line:#e3e0d8;--accent:#005A8C;--accent2:#9A4A00;--ok:#007A55;--bad:#C62828;--soft:#eef4f8;--warn:#fff6e5;--btntext:#fff}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+a{color:var(--accent)}a:visited{color:var(--accent)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Sarabun","Thonburi","Leelawadee UI","Tahoma",system-ui,sans-serif;line-height:1.75}
+header.top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);padding:.5rem 1rem;display:flex;gap:.75rem;align-items:center;flex-wrap:wrap}
+header.top a{color:var(--accent);text-decoration:none;font-weight:600}
+header.top .sp{flex:1}
+main{max-width:860px;margin:0 auto;padding:1.25rem 1rem 5rem}
+h1{font-size:1.7rem;line-height:1.3;margin:.5rem 0}
+h2{font-size:1.3rem;margin-top:2.2rem;padding-top:.6rem;border-top:2px solid var(--line)}
+h3{font-size:1.08rem;margin-top:1.5rem}
+.en{color:var(--muted);font-style:italic}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem 1.1rem;margin:1rem 0}
+.case{background:var(--warn);border-left:5px solid var(--accent2)}
+.intuition{background:var(--soft);border-left:5px solid var(--accent)}
+.formula{background:#fff;border:2px dashed var(--accent);text-align:center;font-size:1.15rem;padding:.8rem;border-radius:10px;margin:1rem 0;font-family:"Cambria Math","STIX Two Math",serif}
+.sym{width:100%;border-collapse:collapse;margin:.5rem 0}
+.sym td,.sym th{border:1px solid var(--line);padding:.35rem .55rem;vertical-align:top}
+.sym th{background:#f4f2ec;text-align:left}
+.step{counter-increment:st;margin:.45rem 0;padding-left:2.1rem;position:relative}
+.step::before{content:counter(st);position:absolute;left:0;top:.1rem;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--accent);color:#fff;text-align:center;font-size:.85rem;line-height:1.5rem}
+.steps{counter-reset:st}
+.src{font-size:.85rem;color:var(--muted)}
+.flag{background:#fdecea;border-left:4px solid var(--bad);padding:.5rem .8rem;border-radius:6px;font-size:.92rem}
+.why{font-size:.9rem;color:var(--muted);border-left:3px solid var(--line);padding-left:.7rem}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--btntext);border-radius:8px;padding:.35rem .9rem;margin:.2rem .2rem .2rem 0}
+button.ghost{background:#fff;color:var(--accent)}
+button:disabled{opacity:.5;cursor:default}
+input[type=number],input[type=text],textarea,select{font:inherit;border:1px solid #bbb;border-radius:6px;padding:.3rem .5rem}
+textarea{width:100%;min-height:8rem}
+.q{margin:.6rem 0}
+.opts label{display:block;padding:.35rem .6rem;border:1px solid var(--line);border-radius:8px;margin:.3rem 0;cursor:pointer;background:#fff}
+.opts label:hover{background:#f6f8fa}
+.opts label.correct{border-color:var(--ok);background:#e8f5e9}
+.opts label.wrong{border-color:var(--bad);background:#ffebee}
+.fb{margin-top:.4rem;padding:.5rem .75rem;border-radius:8px;display:none}
+.fb.show{display:block}
+.fb.ok{background:#e8f5e9;border-left:4px solid var(--ok)}
+.fb.no{background:#ffebee;border-left:4px solid var(--bad)}
+.fb.info{background:var(--soft);border-left:4px solid var(--accent)}
+details{margin:.5rem 0}
+summary{cursor:pointer;color:var(--accent);font-weight:600}
+.done-row{display:flex;justify-content:flex-end;margin-top:.6rem}
+.done-row label{font-size:.9rem;color:var(--muted)}
+.terms{width:100%;border-collapse:collapse}
+.terms td,.terms th{border-bottom:1px solid var(--line);padding:.35rem .4rem;text-align:left;vertical-align:top}
+.pill{display:inline-block;font-size:.78rem;padding:.05rem .55rem;border-radius:999px;background:#eee;color:#333;margin-right:.3rem}
+.pill.M{background:#1f5f8b;color:#fff}.pill.W{background:#6c8ebf;color:#fff}.pill.A{background:#ccc}
+.bar{height:10px;background:#eee;border-radius:6px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--ok)}
+.sim{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.8rem;margin:1rem 0}
+.sim svg{width:100%;height:auto;display:block}
+.sim .ctrl{display:flex;flex-wrap:wrap;gap:.8rem 1.5rem;margin-top:.5rem;font-size:.92rem}
+.sim .ctrl label{display:flex;align-items:center;gap:.4rem}
+.toc{font-size:.95rem}
+.toc a{color:var(--accent)}
+.rubric td{font-size:.92rem}
+.small{font-size:.88rem}
+@media print{header.top,button{display:none}}
+.sim svg text{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+
+/* signaling: label each block type so the eye knows what kind of content it is */
+.case::before,.intuition::before,.formula::before{display:block;font-size:.75rem;font-weight:700;letter-spacing:.04em;margin-bottom:.3rem;font-family:"Sarabun","Thonburi",system-ui,sans-serif}
+.case::before{content:"📌 กรณีจริง (CASE)";color:var(--accent2)}
+.intuition::before{content:"💡 สัญชาตญาณ (INTUITION)";color:var(--accent)}
+.formula::before{content:"∑ สูตร (FORMULA)";color:var(--accent);text-align:left}
+.steps>b:first-child,.steps>p:first-child{display:block}
+h2{color:#173f5f}
+.card{box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.speak{border:none;background:none;color:var(--accent);padding:0 .2rem;margin:0;cursor:pointer;font-size:1rem}
+.tools{display:flex;gap:.3rem;align-items:center}
+.tools button{padding:.2rem .55rem}
+/* dark mode for night study: dark grey (not pure black) + desaturated light accents, all text >= 4.5:1 contrast (WCAG AA) */
+body.dark{--bg:#121417;--card:#1c2026;--ink:#e6e6e6;--muted:#b0b8c2;--line:#323843;--soft:#1a2733;--warn:#2b2416;--accent:#7CC4F0;--accent2:#F0B44C;--ok:#6FD3A0;--bad:#FF8A80;--btntext:#0d1b26}
+body.dark header.top{background:#1c2026}
+body.dark .formula,body.dark .opts label{background:#1c2026}
+body.dark .sym th{background:#232831}
+body.dark .opts label.correct{background:#173327}body.dark .opts label.wrong{background:#3a1f1f}
+body.dark .fb.ok{background:#173327}body.dark .fb.no{background:#3a1f1f}body.dark .fb.info{background:#1a2733}
+body.dark input,body.dark textarea,body.dark select{background:#121417;color:#e6e6e6;border-color:#4a515c}
+body.dark button.ghost,body.dark label.btn{background:#1c2026!important;color:var(--accent)!important}
+body.dark h2{color:#a9d6f5}
+body.dark .flag{background:#3a1f1f}
+body.dark .bar{background:#323843}
+body.dark .pill{background:#323843;color:#e6e6e6}body.dark .pill.M{background:#7CC4F0;color:#0d1b26}body.dark .pill.W{background:#4b7fa6;color:#fff}
+/* charts keep a light "paper" panel in dark mode so their colours stay readable */
+body.dark .sim{background:#eceae4;color:#1f2328;border-color:#4a515c}
+body.dark .sim .small,body.dark .sim b{color:#1f2328}
+body.dark .sim input{background:#fff;color:#1f2328}
+body.dark .sim button.ghost{background:#fff!important;color:#005A8C!important}
+@media (max-width:600px){html{font-size:calc(var(--fs) - 1px)}main{padding:.8rem .6rem 4rem}.formula{font-size:1rem}}
+.win{background:#eef7ee;border-left:5px solid var(--ok)}
+.win::before{content:"🎉 ความสำเร็จ (ACHIEVEMENTS)";display:block;font-size:.75rem;font-weight:700;color:var(--ok);margin-bottom:.3rem}
+body.dark .win{background:#1d3321}
+.persp{background:var(--card);border:1px solid var(--line,#ccc);border-left:5px solid var(--accent2);border-radius:8px;padding:.8rem 1rem;margin:1rem 0}
+.persp::before{content:"👥 หลายมุมมอง (PERSPECTIVES): รัฐ · ผู้ประกอบการ · NGO/องค์การระหว่างประเทศ";display:block;font-size:.75rem;font-weight:700;color:var(--accent2);margin-bottom:.3rem}
+.persp dl{display:grid;grid-template-columns:fit-content(40%) minmax(0,1fr);gap:.3rem .8rem;margin:0}.persp dt{font-weight:700}.persp dd{margin:0}
+
+/* hub hero + simple mode */
+.hero{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:.6rem}
+a.btn.big,.btn.big{display:inline-block;font-size:1.1rem;padding:.8rem 1.2rem;border-radius:12px;text-decoration:none;background:var(--accent);color:var(--btntext);font-weight:700}
+a.btn.big.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+body.simple main > :not(#today){display:none}
+body.simple main{display:flex;flex-direction:column;justify-content:center;min-height:70vh}
+body.simple #today{font-size:1.1rem;padding:2rem}
+/* fast-changing info tag */
+.live{display:inline-block;font-size:.78rem;font-weight:700;color:var(--accent2);border:1px solid var(--accent2);border-radius:999px;padding:.05rem .55rem;margin:.1rem .2rem;white-space:nowrap}
+.live::before{content:"⏳ ข้อมูลเปลี่ยนเร็ว · "}
+/* step-by-step mode */
+body.stepmode main{max-width:760px}
+body.stepmode .pg{display:none}
+body.stepmode .pg.on{display:block;animation:pgin .18s ease-out;max-height:var(--pgH,70vh);overflow-y:auto;overflow-x:hidden}
+html:has(body.stepmode),body.stepmode{overflow:hidden;height:100%}
+body.stepmode main.measuring .pg{display:block!important;visibility:hidden;position:absolute;left:-9999px;width:var(--pgW,min(760px,100vw - 32px))}
+body.stepmode .pg.scrolly{box-shadow:inset 0 -14px 10px -10px rgba(0,0,0,.18)}
+@keyframes pgin{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){body.stepmode .pg.on{animation:none}}
+.stepnav{display:none}
+body.stepmode .stepnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;gap:.6rem;align-items:center;justify-content:center;padding:.6rem;background:var(--card);border-top:1px solid var(--line)}
+body.stepmode{padding-bottom:70px}
+.stepnav button{font-size:1.05rem;padding:.6rem 1.2rem}
+.stepnav .bar{flex:0 1 260px;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.stepnav .bar i{display:block;height:100%;background:var(--accent)}
+.pg.cover .startbtn{margin-top:1rem}
+.live-links{font-size:.8rem;white-space:nowrap}.live-links a{margin-left:.35rem;text-decoration:none;border-bottom:1px dotted var(--accent)}
+.hist{background:var(--card);border:1px solid var(--line);border-left:5px solid #7A5C99;border-radius:8px;padding:.8rem 1rem;margin:1rem 0}
+.hist::before{content:"📜 บริบทประวัติศาสตร์ (HISTORY)";display:block;font-size:.75rem;font-weight:700;color:#7A5C99;margin-bottom:.3rem}
+body.dark .hist{border-left-color:#C3A6E0}body.dark .hist::before{color:#C3A6E0}
+.worked{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:8px;padding:.8rem 1rem;margin:1rem 0}
+.worked::before{content:"✅ มาตรการที่ได้ผล และเงื่อนไขที่ทำให้ได้ผล (WHAT WORKED)";display:block;font-size:.75rem;font-weight:700;color:var(--ok);margin-bottom:.3rem}
+/* recap page */
+.tabs{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.6rem}
+.tab{background:transparent;color:var(--accent)}.tab.on{background:var(--accent);color:var(--btntext)}
+table.recap{width:100%;border-collapse:collapse}table.recap td,table.recap th{border-bottom:1px solid var(--line);padding:.35rem .4rem;vertical-align:top;text-align:left}
+table.recap.hide tr:not(:first-child) td.ans{color:transparent;text-shadow:none;cursor:pointer;background:repeating-linear-gradient(45deg,var(--line),var(--line) 4px,transparent 4px,transparent 8px)}
+table.recap.hide tr:not(:first-child) td.ans *{visibility:hidden}
+table.recap.hide tr.show td.ans{color:inherit;background:none}table.recap.hide tr.show td.ans *{visibility:visible}
+.pill.ok{background:var(--ok);color:var(--btntext)}.pill.mid{background:var(--accent2);color:var(--btntext)}.pill.no{background:transparent;color:var(--muted);border:1px solid var(--muted)}
+ul.stat li.muted{color:var(--muted)}ul.keys li{margin:.4rem 0}
+.gate{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:1rem}
+.gate .card{max-width:560px;background:var(--card)}
+body.gated{overflow:hidden}
+.locked{color:var(--muted)}.lockbar{margin:.3rem 0 .8rem}
+.pill.ready{background:#e8f5e9;color:#1b5e20}body.dark .pill.ready{background:#1d3321;color:#6FD3A0}
+/* journey / skill tree */
+main.wide{max-width:1200px}
+.treewrap{overflow:auto;border-radius:14px;margin:1rem 0;max-height:75vh;box-shadow:0 2px 14px rgba(0,0,0,.25)}
+.treewrap svg{display:block}
+.node:focus circle{stroke:#F0B44C;stroke-width:3}
+.rank{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center;background:linear-gradient(120deg,#1d2a3a,#2b2140);color:#eef2f7;border:0}
+.rank .small,.rank .muted{color:#cfd8e3}.rank .rkname{font-size:1.4rem;font-weight:700;color:#F0B44C}.rank .bar{flex:1 1 200px}
+.dot{display:inline-block;width:.8rem;height:.8rem;border-radius:50%;vertical-align:middle;border:1px solid #888}
+.dot.d0{background:#3a3f4b}.dot.d1{background:#565d6b}.dot.d2{background:#7CC4F0}.dot.d3{background:#F0B44C}.dot.d4{background:#6FD3A0}
+.rank .bar{background:rgba(255,255,255,.15)}.rank .bar i{background:#F0B44C}
+.node{outline:none}
+img.cflag{height:.95em;width:1.27em;object-fit:cover;vertical-align:-.1em;border:1px solid var(--line);border-radius:2px;margin-right:.2em}
+.more{background:var(--card);border:1px dashed var(--accent);border-radius:8px;padding:.8rem 1rem;margin:1rem 0}
+.more::before{content:"📺 สื่อเสริม (ออนไลน์ · ไม่บังคับ)";display:block;font-size:.75rem;font-weight:700;color:var(--accent);margin-bottom:.3rem}
+figure.viz{margin:1rem 0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.6rem}
+figure.viz svg{width:100%;height:auto;display:block}
+figure.viz figcaption{font-size:.85rem;color:var(--muted);margin-top:.3rem}
+svg.map .sea{fill:#d7e8f3}svg.map .land{fill:#e8e1cf;stroke:#a89a7a;stroke-width:.6}svg.map .land.hl{fill:#f2c46d;stroke:#9A4A00;stroke-width:1}svg.map .land.hl2{fill:#005A8C}
+svg.map .route{fill:none;stroke:#C62828;stroke-width:3;stroke-linejoin:round}svg.map .route.alt{stroke:#9A4A00;stroke-width:2;stroke-dasharray:6 5}svg.map .route.kra{stroke:#7A5C99;stroke-width:4;stroke-dasharray:3 3}
+svg.map .mk{fill:#C62828;stroke:#fff;stroke-width:1.5}svg.map .mk.alt{fill:#9A4A00}svg.map .mk.sg{fill:#005A8C}svg.map .mknum{fill:#fff;font-size:10px;font-weight:700;text-anchor:middle}
+svg.map .lb{font-size:13px;font-weight:700;fill:#1f2328;paint-order:stroke;stroke:#fff;stroke-width:3px}svg.map .lb.s{font-size:11px;font-weight:600}svg.map .lb.b{font-size:15px}svg.map .lb.sea{font-size:12px;font-style:italic;fill:#4a6a85;font-weight:400}
+body.dark svg.map .sea{fill:#1b2a38}body.dark svg.map .land{fill:#3a3a33;stroke:#6b6450}body.dark svg.map .lb{fill:#e6e6e6;stroke:#121417}body.dark svg.map .lb.sea{fill:#8fb3cf}
+.sim svg text:not([fill]),.vt text:not([fill]){fill:var(--ink)}
+body.dark .sim svg text:not([fill]),body.dark .sim .vt text:not([fill]){fill:#1f2328}
+body.dark svg.map .land.hl{fill:#9a7a2e;stroke:#F0B44C}body.dark svg.map .land.hl2{fill:#7CC4F0}
+svg.tl .axis{stroke:var(--muted);stroke-width:3}svg.tl .stem{stroke:var(--line);stroke-width:1.5}svg.tl .yr{font-size:14px;font-weight:700;text-anchor:middle}svg.tl .ev{font-size:11px;fill:var(--ink);text-anchor:middle}svg.tl .lg{font-size:12px;fill:var(--ink)}
+
+body.stepmode .cont::before{opacity:.6}
+.live{white-space:normal}
+body.stepmode .sim svg,body.stepmode figure.viz svg{max-height:38vh}body.stepmode .toc{margin-top:0}
+/* D36 who gains / who loses lens */
+.gl{background:var(--card);border:1px solid var(--line);border-left:5px solid #B8860B;border-radius:8px;padding:.8rem 1rem;margin:1rem 0}
+.gl::before{content:"⚖️ ใครได้ ใครเสีย (WHO GAINS, WHO LOSES)";display:block;font-size:.75rem;font-weight:700;color:#8A6400;margin-bottom:.3rem}
+body.dark .gl{border-left-color:#E0B84A}body.dark .gl::before{color:#E0B84A}
+.gl table{width:100%}
+
+body.dark figure text[fill="#222"],body.dark figure text[fill="#333"],body.dark figure text[fill="#555"],body.dark figure text[fill="#666"],body.dark figure text[fill="#777"],body.dark figure text[fill="#173f5f"],body.dark figure text[fill="#1f5f8b"]{fill:var(--ink)}
+@media(max-width:560px){.persp dl{grid-template-columns:minmax(0,1fr);gap:.1rem}.persp dd{margin-bottom:.45rem}}
+@media(max-width:900px){main table{display:block;overflow-x:auto;max-width:100%}}
+select{max-width:100%}
+main{overflow-wrap:break-word}.sim .ctrl label{max-width:100%;flex-wrap:wrap}.sim .ctrl select{min-width:0;max-width:100%}
+body.dark .sim .sym th{background:#f4f2ec;color:#1f2328}body.dark .sim select{background:#fff;color:#1f2328}
+.law{background:var(--card);border:1px solid var(--line);border-left:5px solid #37474F;border-radius:8px;padding:.8rem 1rem;margin:1rem 0}
+.law::before{content:"⚖️ ฐานอำนาจตามกฎหมาย (LEGAL BASIS)";display:block;font-size:.75rem;font-weight:700;color:#37474F;margin-bottom:.3rem}
+body.dark .law{border-left-color:#90A4AE}body.dark .law::before{color:#B0BEC5}
+.law dl{display:grid;grid-template-columns:fit-content(34%) minmax(0,1fr);gap:.2rem .7rem;margin:.2rem 0}.law dt{font-weight:700}.law dd{margin:0}
+@media(max-width:560px){.law dl{grid-template-columns:minmax(0,1fr);gap:.1rem}.law dd{margin-bottom:.45rem}}
+a.srcchip{display:inline-block;font-size:.78rem;padding:.05rem .45rem;border:1px solid var(--line);border-radius:999px;text-decoration:none;white-space:nowrap}
+table.recap tr.grp td{background:var(--line);font-weight:700;font-size:.85rem}
+.agmap.hide li .ans{color:transparent;background:repeating-linear-gradient(45deg,var(--line),var(--line) 4px,transparent 4px,transparent 8px);cursor:pointer}
+.agmap.hide li.show .ans{color:inherit;background:none}
+
+.ckgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.6rem}.ckgrid .law{margin:.3rem 0;font-size:.9rem}.ckgrid .law dl{grid-template-columns:minmax(0,1fr)}.ckset summary{cursor:pointer}
+
+/* D49 phones/tablets/landscape: compact header (tools fold behind ⚙️) */
+#btn-more{display:none}
+@media (max-width:900px), (max-height:500px){
+  header.top{padding:.35rem .6rem;gap:.4rem}
+  header.top button,header.top label.btn{padding:.3rem .55rem;min-height:36px}
+  #btn-more{display:inline-block}
+  header.top:not(.open) > button:not(#btn-more),header.top:not(.open) > label.btn,
+  header.top:not(.open) .tools > :not(#btn-step){display:none}
+  header.top.open .tools,header.top.open > button,header.top.open > label.btn{display:inline-flex;flex-wrap:wrap;gap:.4rem}
+  body.stepmode .stepnav{gap:.45rem;padding:.5rem .6rem}
+  .stepnav button{white-space:nowrap;padding:.55rem .8rem;font-size:1rem}
+  .stepnav .bar{flex:1 1 auto;min-width:40px}
+  #pg-n{white-space:nowrap}
+}
+@media (pointer:coarse){main input[type=checkbox],main input[type=radio]{width:1.25rem;height:1.25rem;vertical-align:-.2rem}}
+
+/* D52–D54 focus tiers + skill profile */
+.tier{display:inline-block;min-width:1.3em;padding:0 .3em;border-radius:6px;font-size:.85em;font-weight:700;text-align:center;line-height:1.4;border:1px solid var(--line)}
+.tier.t1{background:var(--accent);color:var(--btntext,#fff);border-color:var(--accent)}
+.tier.t2{color:var(--accent);border-color:var(--accent)}
+.tier.t3{color:var(--muted)}
+.tier.t4{color:var(--muted);border-style:dashed}
+.skrow{display:flex;align-items:center;gap:.6rem;margin:.45rem 0 0}
+.skname{width:38%}
+.skbar{flex:1;position:relative;overflow:visible}
+.skbar .past{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--muted);transform:translateX(-1px)}
+.sknum{width:4.2rem;text-align:right}
+.skdet{margin:0 0 .2rem 38%;padding-left:.6rem;opacity:.8;font-size:.78rem}
+@media (max-width:600px){.skname{width:44%}.skdet{margin-left:44%}}
+.tier.lt{background:none;color:var(--accent);border:1px dashed var(--accent)}
+
+.nextrec{max-width:860px;margin:-3.5rem auto 2rem;padding:0 1rem}
+body.stepmode .nextrec{display:none}
+body.dark svg text[data-dk],body.dark svg text[data-dk] tspan{fill:var(--ink)}
+
+/* D57 constellation map */
+.jmain{padding-top:.6rem;padding-bottom:1rem}
+.jmain .rank{padding:.5rem .9rem;margin-bottom:.5rem}.jmain .rank .rkname{font-size:1.15rem}
+.treewrap{position:relative;overflow:auto;border-radius:16px;margin:.4rem 0;max-height:none;background:#080a17;box-shadow:0 4px 24px rgba(10,8,40,.45)}
+.treewrap.zoomed{cursor:grab}.treewrap.grab{cursor:grabbing;user-select:none}
+.treewrap svg{display:block;margin:0 auto}
+.treewrap .node{cursor:pointer;outline:none}
+.treewrap .node:focus-visible circle:nth-child(2),.treewrap .node.sel circle:nth-child(2){stroke:#fff;stroke-width:2}
+.treewrap .node:hover{filter:brightness(1.25)}
+.treewrap .ln.on{stroke:#ffe7a3;opacity:.9;stroke-width:1.4}
+.tctl{position:absolute;top:8px;right:8px;display:flex;gap:4px;z-index:2}
+.tctl button{background:rgba(20,24,50,.75);color:#f1e7c8;border:1px solid rgba(233,214,161,.35);min-width:2rem;padding:.15rem .4rem}
+.tleg{margin:.2rem 0 0;color:var(--muted)}
+#info.pop{position:absolute;z-index:3;width:min(320px,80%);margin:0;background:rgba(24,22,48,.96);color:#eef0fa;border:1px solid rgba(233,214,161,.45);box-shadow:0 6px 30px rgba(0,0,0,.5)}
+#info.pop .small{color:#cfd3e6}
+#info.sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;margin:0;border-radius:16px 16px 0 0;max-height:55vh;overflow:auto;background:rgba(24,22,48,.98);color:#eef0fa;border:1px solid rgba(233,214,161,.45)}
+#info.sheet .small{color:#cfd3e6}
+#info .x{float:right;background:transparent;color:inherit;border:0;font-size:1rem;padding:0 .2rem;min-width:0}
+.jabout{margin-top:.3rem}
+@keyframes twk{0%,100%{opacity:.25}50%{opacity:.95}}
+@keyframes pls{0%,100%{opacity:.35}50%{opacity:.95}}
+.treewrap .tw{animation:twk 4s ease-in-out infinite}.treewrap .tw1{animation-duration:5.5s;animation-delay:1s}.treewrap .tw2{animation-duration:7s;animation-delay:2.2s}
+.treewrap .pulse{animation:pls 3s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.treewrap .tw,.treewrap .pulse{animation:none}}
+
+.treebox{position:relative}
+</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#005A8C"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js")</script></head>
+<body>
+<script>/* Econ-Trade Course common runtime. Offline, no dependencies. */
+var ETC = (function(){
+  var KEY = 'etc.v1';
+  var INTERVALS = [0, 1, 3, 7, 21, 60]; // days for Leitner boxes 1..5 (index = box)
+  function blank(){ return {v:1, units:{}, cards:{}, diag:null, log:[], set:{}}; }
+  function load(){
+    try { var s = JSON.parse(localStorage.getItem(KEY)); return (s && s.v===1) ? s : blank(); }
+    catch(e){ return blank(); }
+  }
+  var S = load();
+  var storageOK = true;
+  function save(){
+    S.t = Date.now();
+    try { localStorage.setItem(KEY, JSON.stringify(S)); }
+    catch(e){ storageOK = false; warnStorage(); }
+    fileQueue();
+  }
+  /* ---------- linked save file (D48): File System Access API, desktop Chrome/Edge only ---------- */
+  var FH = null, fhOK = false, fhTimer = null;
+  var fsSupported = typeof window.showSaveFilePicker === 'function';
+  function idb(fn){
+    try {
+      var rq = indexedDB.open('etc-file', 1);
+      rq.onupgradeneeded = function(){ rq.result.createObjectStore('h'); };
+      rq.onsuccess = function(){ fn(rq.result); };
+      rq.onerror = function(){};
+    } catch(e){}
+  }
+  function idbPut(h){ idb(function(db){ var tx=db.transaction('h','readwrite'); if (h) tx.objectStore('h').put(h,'save'); else tx.objectStore('h').delete('save'); }); }
+  function idbGet(cb){ idb(function(db){ var r=db.transaction('h').objectStore('h').get('save'); r.onsuccess=function(){ cb(r.result||null); }; r.onerror=function(){ cb(null); }; }); }
+  function fileQueue(){
+    if (!FH || !fhOK) return;
+    clearTimeout(fhTimer); fhTimer = setTimeout(fileWrite, 1500);
+  }
+  function fileWrite(){
+    if (!FH || !fhOK) return Promise.resolve();
+    return FH.createWritable().then(function(w){
+      return w.write(JSON.stringify(S, null, 1)).then(function(){ return w.close(); });
+    }).then(function(){ fileLabel('ok'); })
+      .catch(function(){ fhOK = false; fileLabel('need'); });
+  }
+  function fileRead(){
+    return FH.getFile().then(function(f){ return f.text(); }).then(function(txt){
+      if (!txt.trim()) return null;
+      var d = JSON.parse(txt); return (d && d.v===1) ? d : null;
+    }).catch(function(){ return null; });
+  }
+  function fileSync(){
+    // pull: merge the file into this browser, then push the merged state back
+    return fileRead().then(function(d){
+      var changed = false;
+      if (d && (d.t||0) !== (S.t||0)) {
+        var before = JSON.stringify(S);
+        S = merge(S, d);
+        if (d.set) S.set = Object.assign({}, d.set, S.set);
+        if (d.recap && !S.recap) S.recap = d.recap;
+        changed = JSON.stringify(S) !== before;
+        try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){}
+      }
+      return fileWrite().then(function(){ return changed; });
+    });
+  }
+  function fileLabel(st){
+    var b = document.getElementById('btn-file'); if (!b) return;
+    if (st==='ok'){ b.textContent='📁 ✓'; b.title='บันทึกลงไฟล์อัตโนมัติอยู่ ('+(FH&&FH.name)+') — คลิกเพื่อเปลี่ยนไฟล์/เลิกเชื่อม'; }
+    else if (st==='need'){ b.textContent='📁 กดเพื่อเชื่อมไฟล์ต่อ'; b.title='เบราว์เซอร์ต้องขออนุญาตเขียนไฟล์ใหม่ทุกครั้งที่เปิด — คลิกครั้งเดียว'; }
+    else { b.textContent='📁 ไฟล์เซฟ'; b.title='เชื่อมไฟล์เซฟ (save file) — ความก้าวหน้าจะถูกเขียนลงไฟล์ .json อัตโนมัติ ย้ายไปเครื่องอื่นได้'; }
+  }
+  function fileLink(){
+    var opts = {suggestedName:'econ-course-save.json', types:[{description:'Econ course save', accept:{'application/json':['.json']}}]};
+    var pick = (window.confirm('มีไฟล์เซฟอยู่แล้วหรือไม่?\n\nOK = เปิดไฟล์เซฟเดิม (เช่น ที่ย้ายมาจากเครื่องอื่น)\nCancel = สร้างไฟล์เซฟใหม่')
+      ? window.showOpenFilePicker({types:opts.types}).then(function(a){ return a[0]; })
+      : window.showSaveFilePicker(opts));
+    return pick.then(function(h){
+      return h.requestPermission({mode:'readwrite'}).then(function(p){
+        if (p!=='granted') throw new Error('denied');
+        FH = h; fhOK = true; idbPut(h);
+        return fileSync();
+      });
+    }).then(function(changed){
+      alertBox('เชื่อมไฟล์เซฟแล้ว: '+FH.name+(changed?' — รวมความก้าวหน้าจากไฟล์แล้ว หน้าจะโหลดใหม่':''));
+      if (changed) setTimeout(function(){ location.reload(); }, 1200);
+    }).catch(function(e){ if (e && e.name!=='AbortError') alertBox('เชื่อมไฟล์ไม่สำเร็จ'); });
+  }
+  function fileClick(){
+    if (FH && !fhOK){
+      return FH.requestPermission({mode:'readwrite'}).then(function(p){
+        if (p!=='granted') return;
+        fhOK = true; return fileSync().then(function(changed){
+          fileLabel('ok');
+          if (changed){ alertBox('รวมความก้าวหน้าจากไฟล์แล้ว — หน้าจะโหลดใหม่'); setTimeout(function(){ location.reload(); }, 1200); }
+        });
+      }).catch(function(){ fileLabel('need'); });
+    }
+    if (FH && fhOK){
+      if (window.confirm('ตอนนี้บันทึกลงไฟล์ '+FH.name+' อยู่\n\nOK = เลือกไฟล์อื่น\nCancel = ปิด (ไม่เปลี่ยนอะไร)')) return fileLink();
+      return;
+    }
+    return fileLink();
+  }
+  function fileInit(){
+    if (!fsSupported) return;
+    idbGet(function(h){
+      if (!h) return;
+      if (typeof h.queryPermission !== 'function') return;
+      FH = h;
+      h.queryPermission({mode:'readwrite'}).then(function(p){
+        if (p==='granted'){ fhOK = true; fileSync().then(function(ch){ if (ch) location.reload(); }); }
+        else fileLabel('need');
+      }).catch(function(){ fileLabel('need'); });
+    });
+  }
+  function warnStorage(){
+    var el = document.getElementById('storage-warn');
+    if (el) el.style.display = 'block';
+  }
+  function u(id){ if(!S.units[id]) S.units[id] = {secs:{}, mcq:{}, num:{}, text:{}, rub:{}, started:Date.now()}; return S.units[id]; }
+  function today(){ var d=new Date(); d.setHours(0,0,0,0); return d.getTime(); }
+  function addDays(t,n){ return t + n*86400000; }
+  function logStudy(kind){ S.log.push([Date.now(), kind]); if (S.log.length>2000) S.log = S.log.slice(-2000); }
+
+  /* ---------- backup ---------- */
+  function exportData(){
+    var txt = JSON.stringify(S, null, 1);
+    var d = new Date(), p2 = function(n){ return (n<10?'0':'')+n; };
+    var name = 'econ-course-backup-' + d.getFullYear() + '-' + p2(d.getMonth()+1) + '-' + p2(d.getDate()) + '-' + p2(d.getHours()) + p2(d.getMinutes()) + '.json';
+    var blob = new Blob([txt], {type:'application/json'});
+    // phones: offer the share sheet (Drive, LINE, email...) when the browser supports sharing files
+    var mobile = /Android|iPhone|iPad/i.test(navigator.userAgent);
+    if (mobile && navigator.canShare) {
+      try {
+        var f = new File([txt], name, {type:'application/json'});
+        if (navigator.canShare({files:[f]})) {
+          navigator.share({files:[f], title:name}).catch(function(e){ if (e && e.name!=='AbortError') download(); });
+          return;
+        }
+      } catch(e){}
+    }
+    download();
+    function download(){
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = name;
+      document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); }, 100);
+    }
+  }
+  function merge(into, from){
+    // keep the "more progressed" value: union of keys, newer card schedules win
+    Object.keys(from.units||{}).forEach(function(k){
+      var a = into.units[k] || {secs:{},mcq:{},num:{},text:{},rub:{}}, b = from.units[k];
+      ['secs','mcq','num','text','rub'].forEach(function(f){
+        a[f] = a[f] || {};
+        Object.keys(b[f]||{}).forEach(function(x){ if (a[f][x]===undefined || a[f][x]==='' ) a[f][x] = b[f][x]; });
+      });
+      a.started = Math.min(a.started||Infinity, b.started||Infinity);
+      into.units[k] = a;
+    });
+    Object.keys(from.cards||{}).forEach(function(k){
+      var a = into.cards[k], b = from.cards[k];
+      if (!a || (b.last||0) > (a.last||0)) into.cards[k] = b;
+    });
+    if (from.floor) { into.floor = into.floor || {}; Object.keys(from.floor).forEach(function(k){ into.floor[k] = Math.max(into.floor[k]||0, from.floor[k]); }); }
+    if (from.diag && (!into.diag || (from.diag.t||0) > (into.diag.t||0))) into.diag = from.diag;
+    into.log = (into.log||[]).concat(from.log||[]).sort(function(x,y){return x[0]-y[0];});
+    return into;
+  }
+  function applyImport(data, label){
+    choose('นำเข้า '+label, 'จะใช้ข้อมูลนี้อย่างไร?', [
+      ['🔀 รวมกับของเดิม (merge)', function(){ S = merge(load(), data); done(); }],
+      ['↩️ แทนที่ของเดิมด้วยข้อมูลนี้ (replace)', function(){ var keep = S.set; S = data; if (!S.set) S.set = keep; done(); }],
+      ['ยกเลิก', null]]);
+    function done(){ save(); alertBox('นำเข้าข้อมูลสำเร็จ (Import OK) — หน้าจะโหลดใหม่'); setTimeout(function(){ location.reload(); }, 900); }
+  }
+  function importData(file){
+    var r = new FileReader();
+    r.onload = function(){
+      try {
+        var data = JSON.parse(r.result);
+        if (!data || data.v!==1) throw new Error('bad');
+        applyImport(data, 'ไฟล์ '+file.name);
+      } catch(e){ alertBox('ไฟล์ไม่ถูกต้อง (invalid backup file)'); }
+    };
+    r.readAsText(file);
+  }
+  /* ---------- progress code (D50): copy/paste text instead of a file ---------- */
+  function b64(bytes){ var s=''; for (var i=0;i<bytes.length;i+=0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i,i+0x8000)); return btoa(s); }
+  function unb64(t){ var s=atob(t), a=new Uint8Array(s.length); for (var i=0;i<s.length;i++) a[i]=s.charCodeAt(i); return a; }
+  function makeCode(){
+    var d = JSON.parse(JSON.stringify(S)); if (d.log && d.log.length > 400) d.log = d.log.slice(-400);
+    var bytes = new TextEncoder().encode(JSON.stringify(d));
+    if (typeof CompressionStream === 'function') {
+      var cs = new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'));
+      return new Response(cs).arrayBuffer().then(function(buf){ return 'ETCZ1.' + b64(new Uint8Array(buf)); });
+    }
+    return Promise.resolve('ETC1.' + b64(bytes));
+  }
+  function readCode(code){
+    code = (code||'').replace(/\s+/g,'');
+    var m = /^(ETCZ1|ETC1)\.(.+)$/.exec(code); if (!m) return Promise.reject(new Error('format'));
+    var bytes = unb64(m[2]), p;
+    if (m[1]==='ETCZ1') {
+      if (typeof DecompressionStream !== 'function') return Promise.reject(new Error('old'));
+      p = new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    } else p = Promise.resolve(new TextDecoder().decode(bytes));
+    return p.then(function(t){ var d = JSON.parse(t); if (!d || d.v!==1) throw new Error('bad'); return d; });
+  }
+  /* ---------- short code (D51): ~43 characters = level of each unit only ----------
+     level 0 none · 1 started · 2 ≥50% · 3 ≥80% (unlocks next) · 4 ≥90% done.
+     Units are packed base-5 into a big number, written in Crockford base32 (no I L O U),
+     plus a version letter and a check character. Append new units to a new list and bump the version. */
+  var SC_UNITS = {A: 'R1,Q1,M0,M1,M2,Q2,MA1,M3,MA2,T1,D1,D11,D14,M4,M5,M6,D15,F4,F5,PF1,PF2,B1,B6,B7,PF3,PF4,PF5,PF6,PF7,PF8,MA3,D12,MA4,F6,MA5,MA6,Q3,Q4,Q5,T2,T3,T4,G2,G4,G5,T5,F1,F2,F3,T6,T7,T11,T12,T8,K1,K2,K3,K4,D13,T9,T10,D2,D10,D3,D4,B2,G1,G3,D5,D6,D7,B3,B4,D8,D9,B5,C1,P1,P2,P3,P4,MA7,Q6,X1,X2,X3,X4'.split(',')};
+  SC_UNITS.B = SC_UNITS.A.concat('MK1,MK2,MK3,MK4,MK5,MK6,B8,F7,PF9'.split(','));   // D58: marketing track + B8 + F7 + PF9 appended
+  var SC_CUR = 'B', B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  function lvl(p){ return p >= 0.9 ? 4 : p >= 0.8 ? 3 : p >= 0.5 ? 2 : p > 0 ? 1 : 0; }
+  function scCheck(body){ var c = 0; for (var i = 0; i < body.length; i++) c = (c * 7 + B32.indexOf(body[i]) + i) % 32; return B32[c]; }
+  function makeShort(built){
+    var ids = SC_UNITS[SC_CUR], n = 0n;
+    for (var i = ids.length - 1; i >= 0; i--) {
+      var id = ids[i], p = built && built[id] ? unitProgress(id, built[id]) : (S.floor && S.floor[id] ? FLOOR[S.floor[id]] : 0);
+      n = n * 5n + BigInt(lvl(p));
+    }
+    var out = ''; var len = Math.ceil(ids.length * Math.log2(5) / 5);
+    for (var k = 0; k < len; k++) { out += B32[Number(n % 32n)]; n = n / 32n; }
+    var body = SC_CUR + out; return body + scCheck(body);
+  }
+  function readShort(code){
+    code = (code||'').toUpperCase().replace(/[\s\-_.]/g,'').replace(/[IL]/g,'1').replace(/O/g,'0');
+    var ver = code[0], ids = SC_UNITS[ver]; if (!ids) return null;
+    var len = Math.ceil(ids.length * Math.log2(5) / 5);
+    if (code.length !== len + 2) return null;
+    var body = code.slice(0, -1); if (scCheck(body) !== code.slice(-1)) return null;
+    var n = 0n; for (var k = len; k >= 1; k--) { var v = B32.indexOf(body[k]); if (v < 0) return null; n = n * 32n + BigInt(v); }
+    var lv = {}; ids.forEach(function(id){ var v = Number(n % 5n); n = n / 5n; if (v) lv[id] = v; });
+    return lv;
+  }
+  function groupCode(c){ return c.replace(/(.{8})(?=.)/g, '$1-'); }
+  function exportShort(){
+    var built = (typeof BUILT !== 'undefined') ? BUILT : null;
+    if (!built) {
+      choose('🔢 รหัสสั้น', 'รหัสสั้นสร้างได้ที่หน้าหลัก (Hub) เพราะต้องดูความก้าวหน้าของทุกบทพร้อมกัน', [
+        ['ไปหน้าหลัก', function(){ location.href = 'index.html'; }], ['ปิด', null]]);
+      return;
+    }
+    var code = groupCode(makeShort(built));
+    var ta = codeBox(true); ta.rows = 2; ta.style.fontSize = '1.1rem'; ta.value = code;
+    choose('🔢 รหัสสั้น (short code)', 'เก็บระดับความก้าวหน้าของทุกบท (ปลดล็อก แถบความคืบหน้า) แต่ไม่รวมคำตอบที่เขียนและบัตรทบทวน — ถ้าต้องการครบ ใช้ไฟล์หรือรหัสเต็ม', [
+      ['📋 คัดลอก', function(){ copyText(ta); }, true], ['ปิด', null]], ta);
+  }
+  function applyShort(lv){
+    var n = Object.keys(lv).length;
+    choose('🔢 นำเข้ารหัสสั้น', 'พบความก้าวหน้า '+n+' บท ระบบจะยกระดับบทเหล่านี้ขึ้นอย่างน้อยเท่าในรหัส (ของที่มีอยู่ไม่หาย)', [
+      ['⬆ นำเข้า', function(){
+        S.floor = S.floor || {};
+        Object.keys(lv).forEach(function(id){ S.floor[id] = Math.max(S.floor[id]||0, lv[id]); });
+        save(); alertBox('นำเข้าแล้ว — หน้าจะโหลดใหม่'); setTimeout(function(){ location.reload(); }, 900);
+      }], ['ยกเลิก', null]]);
+  }
+  function codeBox(ro){
+    var ta = document.createElement('textarea'); ta.rows = 5; ta.style.cssText = 'width:100%;font-family:monospace;font-size:.8rem;word-break:break-all';
+    if (ro) ta.readOnly = true; else ta.placeholder = 'รหัสสั้น เช่น A1B2C3-… หรือรหัสเต็ม ETCZ1.…';
+    return ta;
+  }
+  function copyText(ta){
+    var t = ta.value;
+    function legacy(){ ta.focus(); ta.select(); var ok=false; try { ok = document.execCommand('copy'); } catch(e){} alertBox(ok ? 'คัดลอกแล้ว ✓' : 'กดค้างที่รหัส → เลือกทั้งหมด → คัดลอก'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ alertBox('คัดลอกแล้ว ✓ นำไปวางในโน้ต/LINE/อีเมลได้'); }, legacy);
+    else legacy();
+  }
+  function exportCode(){
+    makeCode().then(function(code){
+      var ta = codeBox(true); ta.value = code;
+      choose('📋 รหัสความก้าวหน้า (progress code)', 'คัดลอกรหัสนี้ไปเก็บ (เช่น ส่ง LINE ถึงตัวเอง) แล้วไปที่เครื่องอื่น → ⬆ Import → วางรหัส · ยาว '+code.length.toLocaleString()+' ตัวอักษร', [
+        ['📋 คัดลอกรหัส', function(){ copyText(ta); }, true],
+        ['ปิด', null]], ta);
+    });
+  }
+  function importCode(){
+    var ta = codeBox(false);
+    choose('📋 ใส่รหัสความก้าวหน้า', 'พิมพ์รหัสสั้น หรือวางรหัสเต็มที่คัดลอกมาจากอีกเครื่อง แล้วกดนำเข้า', [
+      ['⬆ นำเข้ารหัสนี้', function(){
+        var lv = readShort(ta.value); if (lv) return applyShort(lv);
+        if (ta.value.replace(/[\s-]/g,'').length < 60) return alertBox('รหัสสั้นไม่ถูกต้อง ลองตรวจตัวอักษรอีกครั้ง');
+        readCode(ta.value).then(function(d){ applyImport(d, 'รหัสความก้าวหน้า'); })
+          .catch(function(e){ alertBox(e && e.message==='old' ? 'เบราว์เซอร์นี้เก่าเกินไปสำหรับรหัสแบบย่อ ลองใช้ไฟล์แทน' : 'รหัสไม่ถูกต้องหรือคัดลอกไม่ครบ'); });
+      }],
+      ['ยกเลิก', null]], ta);
+    setTimeout(function(){ ta.focus(); }, 50);
+  }
+  function choose(title, msg, opts, extra){
+    var bg = document.createElement('div');
+    bg.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;display:flex;align-items:center;justify-content:center;padding:1rem';
+    var box = document.createElement('div'); box.className = 'card';
+    box.style.cssText = 'background:var(--card,#fff);color:var(--ink);max-width:26rem;width:100%;padding:1rem 1.2rem;border-radius:10px';
+    var h = document.createElement('h3'); h.textContent = title; h.style.marginTop = '0'; box.appendChild(h);
+    var pm = document.createElement('p'); pm.textContent = msg; box.appendChild(pm);
+    if (extra) box.appendChild(extra);
+    opts.forEach(function(o){
+      var b = document.createElement('button'); b.textContent = o[0];
+      b.style.cssText = 'display:block;width:100%;margin:.4rem 0;text-align:left';
+      if (!o[1]) b.className = 'ghost';
+      b.onclick = function(){ if (!o[2]) bg.remove(); if (o[1]) o[1](); };
+      box.appendChild(b);
+    });
+    bg.appendChild(box); document.body.appendChild(bg);
+  }
+  function resetAll(){
+    choose('🔄 เริ่มใหม่ทั้งหมด (reset progress)', 'ความก้าวหน้าทุกบท บัตรทบทวน และคำตอบที่เขียนไว้จะถูกล้าง ระบบจะดาวน์โหลดไฟล์สำรองให้ก่อน ถ้าเปลี่ยนใจภายหลังให้ Import ไฟล์นั้นแบบ "แทนที่"', [
+      ['ดาวน์โหลดสำรอง แล้วเริ่มใหม่', function(){
+        exportData();
+        setTimeout(function(){ var keep = S.set; S = blank(); S.set = keep; save(); alertBox('เริ่มใหม่แล้ว — หน้าจะโหลดใหม่'); setTimeout(function(){ location.reload(); }, 900); }, 800);
+      }],
+      ['ยกเลิก', null]]);
+  }
+  function alertBox(msg){
+    var d = document.createElement('div');
+    d.textContent = msg;
+    d.style.cssText = 'position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:#1f2328;color:#fff;padding:.6rem 1rem;border-radius:8px;z-index:99';
+    document.body.appendChild(d); setTimeout(function(){ d.remove(); }, 2500);
+  }
+  function header(homeHref){
+    var h = document.createElement('header'); h.className='top';
+    h.innerHTML = (homeHref ? '<a href="'+homeHref+'">← หน้าหลัก (Hub)</a>' : '<b>Econ-Trade Course</b>') +
+      '<span class="sp"></span><span class="tools"><button class="ghost" id="btn-fs-" title="ตัวอักษรเล็กลง">ก−</button><button class="ghost" id="btn-fs" title="ตัวอักษรใหญ่ขึ้น">ก+</button><button class="ghost" id="btn-dark" title="โหมดกลางคืน">🌙</button><button class="ghost" id="btn-snd" title="เสียงตอบสนอง (ปิดเป็นค่าเริ่มต้น)">🔕</button></span>' +
+      (fsSupported ? '<button class="ghost" id="btn-file"></button>' : '') +
+      (homeHref ? '' : '<button class="ghost" id="btn-reset" title="เริ่มใหม่ทั้งหมด (ดาวน์โหลดสำรองให้ก่อน)">🔄</button>') +
+      '<button class="ghost" id="btn-exp" title="บันทึกความก้าวหน้าเป็นไฟล์">⬇ Export</button>' +
+      '<button class="ghost" id="btn-impc" title="นำเข้าความก้าวหน้า: จากไฟล์ หรือวางรหัส">⬆ Import</button><input type="file" accept=".json,application/json" id="btn-imp" style="display:none">';
+    document.body.insertBefore(h, document.body.firstChild);
+    // phones: one compact sticky row; the other tools fold behind ⚙️
+    var more = document.createElement('button'); more.className = 'ghost'; more.id = 'btn-more'; more.textContent = '⚙️';
+    more.title = 'เครื่องมือ: ขนาดตัวอักษร โหมดมืด เสียง บันทึก/สำรอง';
+    more.onclick = function(){ var o = h.classList.toggle('open'); more.textContent = o ? '✕' : '⚙️'; };
+    h.appendChild(more);
+    document.getElementById('btn-exp').onclick = function(){
+      choose('⬇ Export ความก้าวหน้า', 'เลือกรูปแบบที่สะดวก — ทั้งสองแบบนำเข้าได้ที่ปุ่ม ⬆ Import ทุกเครื่อง', [
+        ['📄 ไฟล์ .json (เก็บเป็นไฟล์สำรอง)', exportData],
+        ['🔢 รหัสสั้น ~45 ตัว (ระดับของแต่ละบท)', exportShort],
+        ['📋 รหัสเต็ม (ครบทุกอย่าง แต่ยาว)', exportCode],
+        ['ยกเลิก', null]]);
+    };
+    document.getElementById('btn-impc').onclick = function(){
+      choose('⬆ Import ความก้าวหน้า', 'นำเข้าจากไฟล์หรือรหัสที่ Export ไว้', [
+        ['📄 เลือกไฟล์ .json', function(){ var f = document.getElementById('btn-imp'); f.value = ''; f.click(); }],
+        ['🔢 ใส่รหัส (สั้นหรือเต็ม)', importCode],
+        ['ยกเลิก', null]]);
+    };
+    if (!homeHref) document.getElementById('btn-reset').onclick = resetAll;
+    if (fsSupported){ fileLabel(''); document.getElementById('btn-file').onclick = fileClick; fileInit(); }
+    S.set = S.set || {};
+    function applySet(){ document.body.classList.toggle('dark', !!S.set.dark); document.documentElement.style.setProperty('--fs', (S.set.fs||17)+'px'); }
+    applySet();
+    document.getElementById('btn-dark').onclick = function(){ S.set.dark = !S.set.dark; applySet(); save(); };
+    document.getElementById('btn-fs').onclick = function(){ S.set.fs = Math.min((S.set.fs||17)+1, 24); applySet(); save(); };
+    document.getElementById('btn-fs-').onclick = function(){ S.set.fs = Math.max((S.set.fs||17)-1, 14); applySet(); save(); };
+    var sb = document.getElementById('btn-snd');
+    function sndLabel(){ sb.textContent = S.set.snd ? '🔔' : '🔕'; }
+    sndLabel(); sb.onclick = function(){ S.set.snd = !S.set.snd; sndLabel(); save(); if (S.set.snd) tone('ok'); };
+    addSpeech();
+    ambButton();
+    document.getElementById('btn-imp').onchange = function(e){ if (e.target.files[0]) importData(e.target.files[0]); };
+    var w = document.createElement('div'); w.id='storage-warn'; w.className='flag';
+    w.style.cssText='display:none;margin:.5rem 1rem';
+    w.textContent = 'เบราว์เซอร์นี้บันทึกความก้าวหน้าไม่ได้ (localStorage ถูกปิด) — ให้กด Export บ่อย ๆ หรือเปิดด้วย Chrome/Edge';
+    h.after(w);
+    try { localStorage.setItem('etc.test','1'); localStorage.removeItem('etc.test'); } catch(e){ storageOK=false; w.style.display='block'; }
+  }
+
+
+  /* optional ambient background sound (generated with Web Audio: no files, no lyrics, off by default) */
+  var amb = {ctx:null, nodes:[], timer:null};
+  function ambStop(){ amb.nodes.forEach(function(n){ try{ n.stop ? n.stop() : 0; }catch(e){} try{ n.disconnect(); }catch(e){} }); amb.nodes=[]; if (amb.timer){ clearInterval(amb.timer); amb.timer=null; } }
+  function ambStart(kind){
+    ambStop(); if (!kind) return;
+    try {
+      amb.ctx = amb.ctx || new (window.AudioContext||window.webkitAudioContext)(); var c = amb.ctx; if (c.state==='suspended') c.resume();
+      var master = c.createGain(); master.gain.value = (S.set.ambVol||0.5) * 0.12; master.connect(c.destination); amb.nodes.push(master);
+      if (kind === 'rain'){
+        var len = c.sampleRate*4, buf = c.createBuffer(1,len,c.sampleRate), d = buf.getChannelData(0), last = 0;
+        for (var i=0;i<len;i++){ var w = Math.random()*2-1; last = (last + 0.02*w)/1.02; d[i] = last*3.5; }
+        var src = c.createBufferSource(); src.buffer = buf; src.loop = true;
+        var lp = c.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value = 900;
+        src.connect(lp); lp.connect(master); src.start(); amb.nodes.push(src, lp);
+      } else if (kind === 'pad'){
+        var chords = [[220,277.18,329.63],[196,246.94,293.66],[174.61,220,261.63],[196,246.94,329.63]], k = 0;
+        var lp2 = c.createBiquadFilter(); lp2.type='lowpass'; lp2.frequency.value = 1200; lp2.connect(master); amb.nodes.push(lp2);
+        function play(){
+          var t = c.currentTime;
+          chords[k%chords.length].forEach(function(f){
+            var o = c.createOscillator(), g = c.createGain(); o.type='sine'; o.frequency.value=f;
+            g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(0.25,t+3); g.gain.linearRampToValueAtTime(0.0001,t+9.5);
+            o.connect(g); g.connect(lp2); o.start(t); o.stop(t+10);
+          }); k++;
+        }
+        play(); amb.timer = setInterval(play, 8000);
+      }
+    } catch(e){}
+  }
+  function ambButton(){
+    var tools = document.querySelector('header.top .tools'); if (!tools) return;
+    var b = document.createElement('button'); b.className='ghost'; b.id='btn-amb';
+    var order = ['', 'rain', 'pad'], lab = {'':'🎵 ปิด', rain:'🌧️ ฝน', pad:'🎹 ambient'};
+    function label(){ b.textContent = lab[S.set.amb||'']; b.title = 'เสียงพื้นหลัง (ปิดเป็นค่าเริ่มต้น) · งานวิจัยพบว่าเพลงพื้นหลังทำให้อ่านเข้าใจลดลงเล็กน้อย จึงแนะนำใช้ตอนทบทวนบัตรหรือพัก ไม่ใช่ตอนอ่านเนื้อหาใหม่'; }
+    b.onclick = function(){ var i = order.indexOf(S.set.amb||''); S.set.amb = order[(i+1)%order.length]; save(); label(); ambStart(S.set.amb); };
+    label(); tools.appendChild(b);
+    if (S.set.amb){ var go = function(){ ambStart(S.set.amb); document.removeEventListener('pointerdown', go); document.removeEventListener('keydown', go); }; document.addEventListener('pointerdown', go); document.addEventListener('keydown', go); }
+  }
+
+  /* optional feedback sounds (Web Audio, no files, off by default) */
+  var actx = null;
+  function tone(kind){
+    if (!S.set || !S.set.snd) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      var seq = kind==='ok' ? [[660,0],[880,0.09]] : kind==='no' ? [[220,0],[196,0.11]] : [[1200,0]];
+      seq.forEach(function(n){
+        var o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + n[1];
+        o.type = 'sine'; o.frequency.value = n[0];
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.12, t+0.01); g.gain.exponentialRampToValueAtTime(0.0001, t+(kind==='tick'?0.05:0.16));
+        o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+0.2);
+      });
+    } catch(e){}
+  }
+
+  /* optional pronunciation: browser's built-in offline voices, never autoplay */
+  function speak(text){
+    if (!('speechSynthesis' in window)) return;
+    var u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = 0.9;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }
+  function addSpeech(){
+    if (!('speechSynthesis' in window)) return;
+    /* run now (not after a delay) so step mode measures table rows with their 🔊 buttons */
+    (function(){
+      document.querySelectorAll('table.vocab tr').forEach(function(tr){
+        var td = tr.children[1]; if (!td || td.tagName!=='TD' || td.querySelector('.speak')) return;
+        var txt = td.textContent; var b = document.createElement('button'); b.className='speak'; b.title='ฟังการออกเสียง (ต้องเปิดเสียง)'; b.textContent='🔊';
+        b.onclick = function(){ speak(txt.replace(/\(.*?\)/g,'')); }; td.appendChild(b);
+        var ex = tr.children[2]; if (ex && /[A-Za-z]{3}/.test(ex.textContent)){ var b2=b.cloneNode(true); b2.onclick=function(){ speak(ex.textContent); }; ex.appendChild(b2); }
+      });
+    })();
+  }
+
+  /* ---------- cards / spaced review ---------- */
+  function cardState(id){ return S.cards[id]; }
+  function gradeCard(id, grade){ // grade: 0 forgot, 1 unsure, 2 knew
+    var c = S.cards[id] || {box:0};
+    if (grade===2) c.box = Math.min((c.box||0)+1, 5);
+    else if (grade===1) c.box = Math.max(c.box||1, 1);
+    else c.box = 1;
+    c.last = Date.now(); tone('tick');
+    c.due = addDays(today(), INTERVALS[c.box]);
+    S.cards[id] = c; logStudy('card'); save();
+    return c;
+  }
+  function dueCards(all){
+    var t = today();
+    return all.filter(function(c){ var st=S.cards[c.id]; return st && st.due <= t; });
+  }
+
+  /* ---------- unit page widgets ---------- */
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  function renderMCQ(el, unitId, q, qid){
+    var st = u(unitId);
+    var name = 'mcq-'+qid;
+    var html = '<div class="q"><b>'+q.q+'</b></div><div class="opts">';
+    q.opts.forEach(function(o,i){ html += '<label><input type="radio" name="'+name+'" value="'+i+'"> '+o+'</label>'; });
+    html += '</div><div class="fb"></div>';
+    el.innerHTML = html; el.classList.add('card');
+    var fb = el.querySelector('.fb');
+    function show(i, record){
+      var labels = el.querySelectorAll('.opts label');
+      labels.forEach(function(l){ l.classList.remove('correct','wrong'); });
+      labels[q.ans].classList.add('correct');
+      if (i!==q.ans) labels[i].classList.add('wrong');
+      var why = typeof q.why === 'string' ? '<div><b>'+q.why+'</b></div>' : (q.why && q.why[i]) ? '<div>'+q.why[i]+'</div>' : '';
+      fb.className = 'fb show ' + (i===q.ans?'ok':'no'); if (record) tone(i===q.ans?'ok':'no');
+      fb.innerHTML = (i===q.ans ? '✓ ถูกต้อง. ' : '✗ ยังไม่ใช่. ') + why + '<div>'+ (q.ex||'') +'</div>';
+      if (record){ if (st.mcq[qid]===undefined) st.mcq[qid] = (i===q.ans?1:0); logStudy('mcq'); save(); updateProgress(unitId); }
+    }
+    el.querySelectorAll('input').forEach(function(inp){ inp.onchange = function(){ show(+inp.value, true); }; });
+    if (st.mcq[qid]!==undefined){ el.insertAdjacentHTML('beforeend','<div class="src">ตอบไปแล้ว: '+(st.mcq[qid]?'ครั้งแรกถูก':'ครั้งแรกผิด')+' (ลองใหม่ได้)</div>'); }
+  }
+
+  function renderNum(el, unitId, q, qid){
+    var st = u(unitId);
+    var html = '<div class="q"><b>'+q.q+'</b></div>' +
+      '<div><input type="number" step="any" style="width:10rem"> '+(q.unit||'')+' <button>ตรวจคำตอบ</button> <button class="ghost hint">ขอคำใบ้</button></div>' +
+      '<div class="hints"></div><div class="fb"></div>';
+    el.innerHTML = html; el.classList.add('card');
+    var inp = el.querySelector('input'), fb = el.querySelector('.fb'), hb = el.querySelector('.hints');
+    var hintN = 0, tries = 0;
+    el.querySelector('button').onclick = function(){
+      var v = parseFloat(inp.value); if (isNaN(v)) return;
+      tries++;
+      var ok = Math.abs(v - q.ans) <= (q.tol!==undefined ? q.tol : Math.abs(q.ans)*0.01 + 1e-9);
+      fb.className = 'fb show ' + (ok?'ok':'no'); tone(ok?'ok':'no');
+      if (ok){ fb.innerHTML = '✓ ถูกต้อง (' + q.ans + ' ' + (q.unit||'') + ')' + (q.sol? '<details><summary>ดูวิธีทำเต็ม</summary>'+q.sol+'</details>' : ''); }
+      else {
+        var extra = '';
+        (q.traps||[]).forEach(function(t){ if (Math.abs(v-t.v) <= Math.abs(t.v)*0.01+1e-9) extra = '<div>'+t.msg+'</div>'; });
+        fb.innerHTML = '✗ ยังไม่ใช่' + extra + (tries>=2 && q.sol ? '<details><summary>ดูวิธีทำเต็ม</summary>'+q.sol+'</details>' : '<div class="small">ลองใหม่ หรือกด "ขอคำใบ้"</div>');
+      }
+      if (st.num[qid]===undefined){ st.num[qid] = ok?1:0; }
+      else if (ok && st.num[qid]===0) st.num[qid]=0.5;
+      logStudy('num'); save(); updateProgress(unitId);
+    };
+    el.querySelector('.hint').onclick = function(){
+      if (!q.hints || hintN>=q.hints.length){ this.disabled = true; return; }
+      hb.insertAdjacentHTML('beforeend','<div class="fb show info">คำใบ้ '+(hintN+1)+': '+q.hints[hintN]+'</div>');
+      hintN++; if (hintN>=q.hints.length) this.disabled = true;
+    };
+  }
+
+  function renderText(el, unitId, tid){
+    var st = u(unitId);
+    var ta = document.createElement('textarea');
+    ta.placeholder = el.getAttribute('data-ph') || 'พิมพ์คำตอบของคุณที่นี่ (บันทึกอัตโนมัติ)';
+    ta.value = st.text[tid] || '';
+    if (el.getAttribute('data-rows')) ta.style.minHeight = el.getAttribute('data-rows')+'rem';
+    ta.oninput = function(){ st.text[tid] = ta.value; save(); gate(); };
+    el.appendChild(ta);
+    var minc = +(el.getAttribute('data-min')||0);
+    var target = el.getAttribute('data-reveal');
+    function gate(){
+      if (!target) return;
+      var t = document.getElementById(target); if (!t) return;
+      var ok = (ta.value.trim().length >= minc);
+      t.querySelectorAll('button.reveal').forEach(function(b){ b.disabled = !ok; });
+      var note = t.querySelector('.gate-note'); if (note) note.style.display = ok?'none':'block';
+    }
+    setTimeout(gate, 0);
+  }
+
+
+  /* capstones: gather every draft box on the page into one document to copy, download or print */
+  function renderCompile(el, U){
+    el.classList.add('card');
+    el.innerHTML = '<b>📄 รวมงานทั้งหมดเป็นเอกสารเดียว</b><div class="small">ดึงทุกช่องที่คุณเขียนในหน้านี้มาเรียงตามลำดับ เพื่อคัดลอกไปวางใน Word/Google Docs หรือบันทึกเป็นไฟล์ .txt</div>' +
+      '<button class="cmp-go">รวมงาน</button><div class="cmp-out" style="display:none"><textarea readonly style="min-height:14rem"></textarea>' +
+      '<button class="ghost cmp-copy">📋 คัดลอก</button><button class="ghost cmp-dl">💾 บันทึกเป็น .txt</button> <span class="small cmp-msg"></span></div>';
+    var out = el.querySelector('.cmp-out'), ta = out.querySelector('textarea'), msg = el.querySelector('.cmp-msg');
+    function build(){
+      var st = u(U.id), parts = [U.title, 'วันที่ ' + new Date().toLocaleDateString('th-TH'), ''];
+      document.querySelectorAll('[data-text]').forEach(function(t){
+        var id = t.getAttribute('data-text'), lab = t.getAttribute('data-label'); if (!lab) return;
+        parts.push('■ ' + lab); parts.push((st.text[id] || '(ยังไม่ได้เขียน)').trim()); parts.push('');
+      });
+      return parts.join('\n');
+    }
+    el.querySelector('.cmp-go').onclick = function(){ ta.value = build(); out.style.display = 'block'; };
+    el.querySelector('.cmp-copy').onclick = function(){ ta.select(); try { document.execCommand('copy'); msg.textContent = 'คัดลอกแล้ว'; } catch(e) { msg.textContent = 'กด Ctrl/Cmd+C เพื่อคัดลอก'; } };
+    el.querySelector('.cmp-dl').onclick = function(){ var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ta.value], {type:'text/plain;charset=utf-8'})); a.download = U.id + '-my-work.txt'; document.body.appendChild(a); a.click(); a.remove(); };
+  }
+
+  function renderReveal(el){
+    var inner = el.innerHTML;
+    el.innerHTML = '<div class="gate-note small">ลองเขียนคำตอบของตัวเองก่อน แล้วปุ่มนี้จะกดได้ (การลองก่อนช่วยให้จำและเข้าใจดีขึ้น)</div><button class="reveal">เปิดดูคำตอบตัวอย่าง</button><div class="hidden-body" style="display:none"></div>';
+    el.querySelector('.hidden-body').innerHTML = inner;
+    el.querySelector('button.reveal').onclick = function(){ el.querySelector('.hidden-body').style.display='block'; this.style.display='none'; };
+  }
+
+  function renderRubric(el, unitId, rid){
+    var st = u(unitId);
+    var items = el.querySelectorAll('li');
+    items.forEach(function(li, i){
+      var key = rid+'-'+i;
+      var cb = document.createElement('input'); cb.type='checkbox'; cb.checked = !!st.rub[key];
+      cb.onchange = function(){ st.rub[key] = cb.checked; save(); updateProgress(unitId); };
+      li.insertBefore(cb, li.firstChild);
+    });
+  }
+
+  function renderDone(el, unitId, sec){
+    var st = u(unitId);
+    el.className = 'done-row';
+    el.innerHTML = '<label><input type="checkbox"> ทำส่วนนี้เสร็จแล้ว</label>';
+    var cb = el.querySelector('input'); cb.checked = !!st.secs[sec];
+    cb.onchange = function(){ st.secs[sec] = cb.checked; logStudy('sec'); save(); updateProgress(unitId); };
+  }
+
+  function renderCards(el, unitId, cards){
+    var i = 0;
+    el.classList.add('card');
+    function draw(){
+      if (!cards.length) return;
+      var c = cards[i], cs = S.cards[c.id];
+      el.innerHTML = '<div class="small">บัตร '+(i+1)+' / '+cards.length + (cs? ' · กล่อง '+cs.box+' · ทบทวนครั้งถัดไป '+new Date(cs.due).toLocaleDateString('th-TH') : ' · ยังไม่เคยทบทวน')+'</div>' +
+        '<div class="q"><b>'+c.q+'</b></div>' +
+        '<div class="small">ตอบในใจหรือเขียนลงกระดาษก่อน แล้วค่อยเปิดเฉลย</div>' +
+        '<button class="flip">เปิดเฉลย</button><div class="ans" style="display:none"><div class="fb show info">'+c.a+'</div>' +
+        '<div style="margin-top:.4rem">ฉันตอบได้: <button data-g="2">ได้ครบ</button><button data-g="1" class="ghost">ได้บางส่วน</button><button data-g="0" class="ghost">ตอบไม่ได้</button></div></div>' +
+        '<div style="margin-top:.4rem"><button class="ghost prev">‹ ก่อนหน้า</button><button class="ghost next">ถัดไป ›</button></div>';
+      el.querySelector('.flip').onclick = function(){ el.querySelector('.ans').style.display='block'; this.style.display='none'; };
+      el.querySelectorAll('[data-g]').forEach(function(b){ b.onclick = function(){ gradeCard(c.id, +b.getAttribute('data-g')); updateProgress(unitId); i = (i+1)%cards.length; draw(); }; });
+      el.querySelector('.prev').onclick = function(){ i = (i-1+cards.length)%cards.length; draw(); };
+      el.querySelector('.next').onclick = function(){ i = (i+1)%cards.length; draw(); };
+    }
+    draw();
+  }
+
+  var FLOOR = [0, 0.25, 0.5, 0.8, 1];
+  function unitProgress(unitId, meta){
+    var fl = (S.floor && S.floor[unitId]) ? FLOOR[S.floor[unitId]] || 0 : 0;
+    return Math.max(fl, unitProgress0(unitId, meta));
+  }
+  function unitProgress0(unitId, meta){
+    var st = S.units[unitId]; if (!st) return 0;
+    var nSec = meta.secs||0, nQ = meta.nq||0, nC = meta.nc||0;
+    var doneSec = Object.keys(st.secs).filter(function(k){return st.secs[k];}).length;
+    var doneQ = Object.keys(st.mcq).length + Object.keys(st.num).length;
+    var doneC = (meta.cardIds||[]).filter(function(id){ return S.cards[id]; }).length;
+    var tot = nSec + nQ + nC; if (!tot) return 0;
+    return Math.min(1, (Math.min(doneSec,nSec) + Math.min(doneQ,nQ) + Math.min(doneC,nC)) / tot);
+  }
+  var META = null;
+  function updateProgress(unitId){
+    if (!META) return;
+    var p = unitProgress(unitId, META);
+    var b = document.getElementById('unit-progress');
+    if (b) b.innerHTML = '<div class="bar"><i style="width:'+Math.round(p*100)+'%"></i></div><div class="small">ความก้าวหน้าบทนี้ '+Math.round(p*100)+'%</div>' +
+      (p >= 0.9 && META.cando ? '<div class="card win"><b>จบบทนี้แล้ว!</b> ตอนนี้คุณ'+META.cando+' — บัตรทบทวนของบทนี้จะกลับมาตามกำหนดในหน้าหลัก</div>' : '');
+  }
+
+
+  /* step-by-step ("one screen at a time") mode — learner-paced segments (Mayer's segmenting principle) */
+  function setupPages(U){
+    var main = document.querySelector('main'); if (!main) return;
+    var kids = Array.prototype.slice.call(main.children), pages = [], cur = null, lastQuiz = false, fitted = null;
+    function isQuiz(el){ return el.hasAttribute && (el.hasAttribute('data-num') || el.hasAttribute('data-mcq')); }
+    function brk(el, prev){
+      if (el.tagName === 'H2') return true;
+      if (el.hasAttribute('data-text') && prev && prev.tagName === 'P') return false;
+      if (el.tagName === 'SCRIPT' || el.hasAttribute('data-done') || el.hasAttribute('data-rubric') || el.hasAttribute('data-reveal-body')) return false;
+      if (el.matches('.card.steps, .sim, [data-text], .persp, .gl, .law, #cards')) return !(cur && cur._fresh);
+      if (isQuiz(el)) return !lastQuiz && !(cur && cur._fresh);
+      return false;
+    }
+    var groups = [];
+    kids.forEach(function(el, i){
+      if (!cur || (i > 0 && brk(el, kids[i-1]))) { cur = []; cur._fresh = true; groups.push(cur); }
+      cur.push(el);
+      if (el.tagName !== 'H2' && el.tagName !== 'SCRIPT') cur._fresh = false;
+      if (el.tagName === 'H2') cur._fresh = true;
+      lastQuiz = isQuiz(el) ? true : (el.tagName === 'SCRIPT' || el.hasAttribute('data-done') ? lastQuiz : false);
+    });
+    if (!groups.length) return;
+    var sb = document.createElement('button'); sb.className = 'startbtn big'; sb.textContent = '▶ เริ่มเรียนทีละหน้า';
+    groups[0].push(sb);
+    function availH(){
+      var h = document.querySelector('header.top'), n = document.querySelector('.stepnav');
+      return Math.max(260, window.innerHeight - (h ? h.offsetHeight : 0) - (n ? n.offsetHeight : 64) - 36);
+    }
+    /* build pages: semantic groups, then split any group that is taller than one screen (step mode only) */
+    function paginate(fit){
+      pages.forEach(function(p){ if (p.parentNode) p.parentNode.removeChild(p); });
+      pages = [];
+      var H0 = availH(), H = H0 - 14;
+      document.documentElement.style.setProperty('--pgH', H0 + 'px');
+      var cs = getComputedStyle(main); document.documentElement.style.setProperty('--pgW', (main.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) + 'px');
+      main.classList.add('measuring');
+      groups.forEach(function(g, gi){
+        var pg = null;
+        function fresh(){ pg = document.createElement('div'); pg.className = 'pg'; if (gi === 0 && !pages.length) pg.classList.add('cover'); pages.push(pg); main.appendChild(pg); }
+        fresh();
+        function splittable(el){ return el && el.nodeType === 1 && el.matches('.card, .hist, .worked, table, ul, ol') && !el.matches('.sim, .toc') && rowsOf(el).length > 1; }
+        function rowsOf(el){ if (el.tagName === 'TABLE') { var rs = Array.prototype.slice.call(el.querySelectorAll('tr')); return rs.slice(1); } return Array.prototype.slice.call(el.children); }
+        function split(el){
+          /* move trailing children of an over-tall box into a continuation copy on a new page */
+          var rows = rowsOf(el), shell = el.cloneNode(false), body = shell;
+          if (el.tagName === 'TABLE') { var hr = el.querySelector('tr'); var tb = document.createElement('tbody'); tb.appendChild(hr.cloneNode(true)); shell.appendChild(tb); body = tb; }
+          shell.classList.add('cont'); shell.removeAttribute('id');
+          var moved = [];
+          while (pg.scrollHeight > H && rows.length > 1) { var r = rows.pop(); moved.unshift(r); r.parentNode.removeChild(r); }
+          if (!moved.length) return null;
+          moved.forEach(function(r){ body.appendChild(r); });
+          fresh(); pg.appendChild(shell); return shell;
+        }
+        g.forEach(function(el, k){
+          pg.appendChild(el);
+          if (!fit || el.tagName === 'SCRIPT') return;
+          /* a lone "done" checkbox never gets its own page: let the page scroll a little instead */
+          if (el.classList && el.classList.contains('done-row')) return;
+          if (!el.textContent.trim() && !(el.querySelector && el.querySelector('svg,input,textarea,select,canvas,img,button'))) return;
+          if (pg.scrollHeight > H && pg.children.length > 1) {
+            var prev = g[k-1], keep = [el];
+            /* keep a prompt paragraph together with its answer box, and a heading with what follows */
+            if (prev && pg.children.length > 2 && ((el.hasAttribute('data-text') && prev.tagName === 'P') || /^H[23]$/.test(prev.tagName))) keep.unshift(prev);
+            fresh(); keep.forEach(function(x){ pg.appendChild(x); });
+          }
+          var cur = el, guard = 0;
+          while (pg.scrollHeight > H && splittable(cur) && guard++ < 12) { cur = split(cur); if (!cur) break; }
+        });
+      });
+      /* fold pages that hold nothing to read (only a "done" tick or empty leftovers) into the page before */
+      var lastKept = null;
+      pages = pages.filter(function(p, i){
+        if (!i) { lastKept = p; return true; }
+        var real = Array.prototype.some.call(p.children, function(c){
+          return !c.classList.contains('done-row') && (c.textContent.trim() || c.querySelector('svg,input,textarea,select,canvas,img,button'));
+        });
+        if (real) { lastKept = p; return true; }
+        while (p.firstChild) lastKept.appendChild(p.firstChild); p.remove(); return false;
+      });
+      pages.forEach(function(p){ p.classList.toggle('scrolly', !!fit && p.scrollHeight > H0 + 2); });
+      main.classList.remove('measuring');
+    }
+    var st = u(U.id);
+    var nav = document.createElement('div'); nav.className = 'stepnav';
+    nav.innerHTML = '<button class="ghost" id="pg-prev">◀ ก่อนหน้า</button><span class="bar"><i></i></span><span class="small" id="pg-n"></span><button id="pg-next">ถัดไป ▶</button>';
+    document.body.appendChild(nav);
+    var idx = 0;
+    function show(i, scroll){
+      idx = Math.max(0, Math.min(pages.length - 1, i)); st.pg = idx; save();
+      pages.forEach(function(p, k){ p.classList.toggle('on', k === idx); });
+      nav.querySelector('.bar i').style.width = Math.round(100 * idx / Math.max(1, pages.length - 1)) + '%';
+      if (pages[idx]) pages[idx].scrollTop = 0;
+      document.getElementById('pg-n').textContent = (idx + 1) + ' / ' + pages.length;
+      document.getElementById('pg-prev').disabled = idx === 0;
+      var nx = document.getElementById('pg-next');
+      nx.textContent = idx === pages.length - 1 ? '▶ บทที่แนะนำต่อไป' : 'ถัดไป ▶';
+      nx.title = idx === pages.length - 1 ? 'ไปบทถัดไปที่ระบบแนะนำ (ตามเส้นทางที่เลือก) โดยไม่ต้องเลือกเอง' : '';
+      if (scroll !== false) window.scrollTo(0, 0);
+    }
+    sb.onclick = function(){ if (!document.body.classList.contains('stepmode')) setStep(true); show(idx || 1); };
+    document.getElementById('pg-prev').onclick = function(){ show(idx - 1); };
+    document.getElementById('pg-next').onclick = function(){ if (idx === pages.length - 1) location.href = 'index.html?go=next&from=' + U.id; else { show(idx + 1); tone('tick'); } };
+    document.addEventListener('keydown', function(e){
+      if (!document.body.classList.contains('stepmode')) return;
+      var t = e.target.tagName; if (t === 'TEXTAREA' || t === 'INPUT' || t === 'SELECT') return;
+      if (e.key === 'ArrowRight') show(idx + 1); if (e.key === 'ArrowLeft') show(idx - 1);
+    });
+    main.addEventListener('click', function(e){
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a || !document.body.classList.contains('stepmode')) return;
+      var tgt = document.getElementById(a.getAttribute('href').slice(1)); if (!tgt) return;
+      var k = pages.indexOf(tgt.closest('.pg')); if (k >= 0) { e.preventDefault(); show(k); }
+    });
+    var tb = document.createElement('button'); tb.className = 'ghost'; tb.id = 'btn-step';
+    var tools = document.querySelector('header.top .tools'); if (tools) tools.insertBefore(tb, tools.firstChild);
+    function setStep(on){ S.set.step = on; save(); document.body.classList.toggle('stepmode', on);
+      if (on !== fitted) { var anchor = pages[idx] && pages[idx].firstElementChild; paginate(on); fitted = on; if (anchor) { var k = pages.indexOf(anchor.closest('.pg')); if (k >= 0) idx = k; } idx = Math.min(idx, pages.length - 1); }
+      tb.textContent = on ? '📜 เลื่อนอ่าน' : '🎴 ทีละหน้า'; tb.title = on ? 'กลับไปแบบเลื่อนอ่านทั้งหน้า' : 'เรียนทีละหน้าจอ กดถัดไปเรื่อย ๆ'; if (on) show(idx, false); }
+    tb.onclick = function(){ setStep(!S.set.step); };
+    paginate(false); idx = Math.min(st.pg || 0, pages.length - 1);
+    setStep(!!S.set.step);
+    var rt = null;
+    window.addEventListener('resize', function(){ if (!S.set.step) return; clearTimeout(rt); rt = setTimeout(function(){ var a = pages[idx] && pages[idx].firstElementChild; paginate(true); if (a) { var k = pages.indexOf(a.closest('.pg')); if (k >= 0) idx = k; } show(idx, false); }, 250); });
+  }
+
+
+  /* fast-changing tags: add "latest news" search + official source links (open only when online) */
+  // D57: dark-ink figure text (fill #333 etc.) turns light in dark mode, unless it sits on a light-filled box
+  function markDarkText(root){
+    function lum(c){ if (!c) return -1; c = c.trim().toLowerCase(); if (c === 'none' || c === 'transparent') return -1;
+      var m = c.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/); if (!m) return c === 'white' ? 1 : c === 'black' ? 0 : 0.5;
+      var h = m[1].length === 3 ? m[1].replace(/(.)/g, '$1$1') : m[1];
+      var r = parseInt(h.substr(0,2),16), g = parseInt(h.substr(2,2),16), b = parseInt(h.substr(4,2),16);
+      return (0.2126*r + 0.7152*g + 0.0722*b) / 255; }
+    function fillOf(el){ while (el && el.getAttribute){ var f = el.getAttribute('fill'); if (f) return f; el = el.parentNode; if (el && el.tagName && el.tagName.toLowerCase() === 'svg') return el.getAttribute('fill'); } return null; }
+    (root || document).querySelectorAll('svg').forEach(function(svg){
+      if (svg.closest('.sim') || svg.classList.contains('map')) return;
+      var boxes = [].slice.call(svg.querySelectorAll('rect')).map(function(r){
+        return {x:+r.getAttribute('x')||0, y:+r.getAttribute('y')||0, w:+r.getAttribute('width')||0, h:+r.getAttribute('height')||0, l:lum(fillOf(r))}; })
+        .filter(function(b){ return b.l > 0.35 && b.w > 0 && b.h > 0; });
+      svg.querySelectorAll('text').forEach(function(t){
+        var l = lum(fillOf(t)); if (l < 0 || l > 0.35) return;
+        var x = parseFloat(t.getAttribute('x'))||0, y = parseFloat(t.getAttribute('y'))||0;
+        var onLight = boxes.some(function(b){ return x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h + 4; });
+        if (!onLight) t.setAttribute('data-dk', '');
+      });
+    });
+  }
+  function renderLive(){
+    document.querySelectorAll('.live[data-q]').forEach(function(el){
+      var q = el.getAttribute('data-q'), src = el.getAttribute('data-src');
+      var w = document.createElement('span'); w.className = 'live-links';
+      w.innerHTML = '<a target="_blank" rel="noopener" href="https://www.google.com/search?tbs=qdr:m&q='+encodeURIComponent(q)+'" title="เปิด Google ค้นข่าว 1 เดือนล่าสุด (ต้องต่ออินเทอร์เน็ต)">🔎 เช็กข่าวล่าสุด</a>' +
+        (src ? ' <a target="_blank" rel="noopener" href="'+src+'" title="เว็บไซต์หน่วยงานที่เป็นแหล่งข้อมูลทางการ">🏛️ แหล่งทางการ</a>' : '');
+      el.after(w);
+    });
+  }
+
+
+  /* prerequisite gate on unit pages (only when lock mode is on and the unit has not been started) */
+  function gateUnit(U){
+    if (!U.pre || (S.set && S.set.lock === false)) return;
+    var st = S.units[U.id]; if (st && (Object.keys(st.secs).length || Object.keys(st.mcq).length || Object.keys(st.num).length)) return;
+    var lt = (S.set && S.set.light) || [];
+    var miss = Object.keys(U.pre).filter(function(k){ var m = U.pre[k]; return !(m && unitProgress(k, m) >= (lt.indexOf(k) >= 0 ? 0.3 : 0.8)); });
+    if (!miss.length) return;
+    var o = document.createElement('div'); o.className = 'gate';
+    o.innerHTML = '<div class="card"><h2 style="border:0;margin-top:0">🔒 บทนี้ยังล็อกอยู่</h2><p>บทนี้ใช้ความรู้จาก <b>'+miss.join(', ')+'</b> เรียนบทนั้นให้ได้อย่างน้อย 80% แล้วบทนี้จะปลดล็อกเอง</p>' +
+      miss.filter(function(k){ return U.pre[k]; }).map(function(k){ return '<a class="btn big" href="'+U.pre[k].file+'">▶ ไปเรียน '+k+'</a> '; }).join('') +
+      '<p class="small" style="margin-top:1rem">อยากเลือกเรียนเองโดยไม่ต้องรอ? <button class="ghost" id="gate-off">🔓 ปลดล็อกทุกบท</button> (เปลี่ยนกลับได้ที่หน้าหลัก)</p><p><a href="index.html">← กลับหน้าหลัก</a></p></div>';
+    document.body.appendChild(o); document.body.classList.add('gated');
+    document.getElementById('gate-off').onclick = function(){ S.set.lock = false; save(); o.remove(); document.body.classList.remove('gated'); };
+  }
+
+  function initUnit(U){
+    header('index.html');
+    var st = u(U.id); save();
+    META = {secs: document.querySelectorAll('[data-done]').length,
+            nq: Object.keys(U.mcq||{}).length + Object.keys(U.num||{}).length,
+            cando: U.cando||'', nc: (U.cards||[]).length, cardIds: (U.cards||[]).map(function(c){return c.id;})};
+    document.querySelectorAll('[data-mcq]').forEach(function(el){ var id=el.getAttribute('data-mcq'); renderMCQ(el, U.id, U.mcq[id], id); });
+    document.querySelectorAll('[data-num]').forEach(function(el){ var id=el.getAttribute('data-num'); renderNum(el, U.id, U.num[id], id); });
+    document.querySelectorAll('[data-reveal-body]').forEach(renderReveal);
+    document.querySelectorAll('[data-text]').forEach(function(el){ renderText(el, U.id, el.getAttribute('data-text')); });
+    document.querySelectorAll('[data-rubric]').forEach(function(el){ renderRubric(el, U.id, el.getAttribute('data-rubric')); });
+    document.querySelectorAll('[data-done]').forEach(function(el){ renderDone(el, U.id, el.getAttribute('data-done')); });
+    document.querySelectorAll('[data-compile]').forEach(function(el){ renderCompile(el, U); });
+    var cel = document.getElementById('cards'); if (cel) renderCards(cel, U.id, U.cards||[]);
+    updateProgress(U.id);
+    renderLive();
+    markDarkText();
+    var main = document.querySelector('main');
+    if (main){ var nr = document.createElement('div'); nr.className = 'nextrec';
+      nr.innerHTML = '<a class="btn" href="index.html?go=next&from='+U.id+'">▶ ไปบทที่แนะนำต่อไป</a> <span class="small">ไม่ต้องเลือกเอง ระบบเลือกตามเส้นทางที่ตั้งไว้ที่หน้าหลัก</span>';
+      main.parentNode.insertBefore(nr, main.nextSibling); }
+    setupPages(U);
+    gateUnit(U);
+  }
+
+  return {_short:{make:function(b){return makeShort(b);},read:readShort}, S:function(){return S;}, save:save, header:header, initUnit:initUnit, unitProgress:unitProgress,
+          gradeCard:gradeCard, speak:speak, tone:tone, dueCards:dueCards, today:today, exportData:exportData, esc:esc, logStudy:logStudy,
+          setDiag:function(d){ S.diag=d; S.diagHist=(S.diagHist||[]).concat([d]); save(); }, getDiag:function(){ return S.diag; }};
+})();
+</script>
+<main><div class="small"><span class="pill W">W ควรรู้ใช้งานได้</span> Track F · ประมาณ 5 ชม. (แบ่ง 2–3 ครั้ง)</div>
+<div class="small" style="margin-top:.6rem">💰 การคลังและหนี้สาธารณะ (Public finance)</div><h1>F1 กระบวนการงบประมาณ สถาบันการคลังไทย และบทบาท สศค. <span class="en">(Budget process and fiscal institutions)</span></h1>
+<div class="small">ควรเรียนก่อน: MA4 (ถ้ายังไม่ได้เรียน ยังเรียนบทนี้ได้ แต่อาจต้องย้อนไปดูบางส่วน)</div><div id="unit-progress"></div>
+<div class="card toc"><b>ในบทนี้</b>
+<ol><li><a href="#s1">กรณีเปิด: เงินพักหนี้ 60,000 ล้านบาทจะมาจากไหน</a></li>
+<li><a href="#s2">ใครทำอะไร: สายพานการคลังของไทย</a></li><li><a href="#s3">วงจรงบประมาณปีงบ 2570</a></li>
+<li><a href="#s4">กติกาวินัยการคลัง: ตรวจด้วยตัวเลขจริง</a></li><li><a href="#s5">นอกงบประมาณ: มาตรา 28 และความเสี่ยง</a></li>
+<li><a href="#s6">งานจริง: บันทึกเสนอแหล่งเงินของมาตรการ</a></li><li><a href="#s7">ดึงความจำ + ศัพท์</a></li></ol>
+<p class="small"><b>เป้าหมายการเรียนรู้:</b> (1) เล่าวงจรงบประมาณและบทบาทแต่ละหน่วยงาน (2) แยกอำนาจของ ครม. สภาผู้แทนฯ และวุฒิสภา (3) ตรวจกติกาวินัยการคลังด้วยตัวเลขปีงบ 2570 (4) อธิบายว่าภาระตามมาตรา 28 คืออะไรและเสี่ยงอย่างไร (5) เสนอแหล่งเงินของมาตรการพร้อมเหตุผล</p>
+<p class="why">เชื่อมกับงานของคุณ: ที่ สศค. คำถามที่ได้ยินบ่อยที่สุดไม่ใช่ "มาตรการดีไหม" แต่คือ "เงินมาจากไหน ผิดกติกาวินัยการคลังหรือเปล่า" ส่วนทูตพาณิชย์ต้องขอและใช้งบของ สคต. ตามปีงบประมาณ จึงต้องเข้าใจจังหวะและเงื่อนไขของงบเช่นกัน</p>
+</div>
+
+<h2 id="s1"><span class="ic" aria-hidden="true">📌</span> 1. กรณีเปิด</h2>
+<div class="card case">
+<p>สมมติ ต.ค. 2569 ราคาผลผลิตเกษตรตกหนัก รัฐมนตรีต้องการมาตรการพักชำระหนี้และลดดอกเบี้ยให้เกษตรกรผ่าน ธ.ก.ส. วงเงินราว 60,000 ล้านบาท เริ่มภายใน 1 เดือน ผู้อำนวยการกองของคุณใน สศค. ถามว่า "เงินก้อนนี้จะมาจากไหนได้บ้าง แต่ละทางติดกติกาอะไร" ทางเลือกที่มีบนโต๊ะ: (ก) ใช้งบกลางรายการเงินสำรองจ่ายเพื่อกรณีฉุกเฉินหรือจำเป็น (ข) ให้ ธ.ก.ส. ใช้เงินตนเองไปก่อนตามมาตรา 28 แล้วรัฐชดเชยภายหลัง (ค) ตั้งงบในปีงบ 2571 (ง) ออก พ.ร.ก. กู้เงิน</p>
+</div>
+<p><b>ทายก่อนเรียน:</b> คุณคิดว่าทางไหนเร็วที่สุด ทางไหน "ถูกที่สุด" ในระยะยาว และทางไหนโปร่งใสที่สุด? เขียนสั้น ๆ ไม่ต้องกลัวผิด การทายก่อนช่วยให้จำได้ดีขึ้น (pretesting effect)</p>
+<div data-text="predict" data-rows="5"></div>
+<div data-done="s1"></div>
+
+<h2 id="s2"><span class="ic" aria-hidden="true">📘</span> 2. ใครทำอะไร: สายพานการคลังของไทย</h2>
+<div class="card intuition">
+<p><b>สัญชาตญาณ:</b> ลองนึกถึงงบประมาณเหมือนครัวเรือนที่มีหลายคนถือกระเป๋าเงินคนละใบ คนหนึ่งคาดว่าเดือนหน้าจะมีรายได้เท่าไร (สศค.) คนหนึ่งแบ่งว่าจะจ่ายอะไรเท่าไร (สำนักงบประมาณ) คนหนึ่งไปกู้มาเติมส่วนที่ขาด (สบน.) คนหนึ่งถือบัตรจ่ายเงินจริงและจดบัญชี (กรมบัญชีกลาง) แล้วมีผู้ตรวจจากภายนอกมาดูทีหลังว่าใช้ตามที่บอกไว้ไหม (สตง.) โดยมีสภาเป็นผู้อนุมัติว่าครัวเรือนนี้จะใช้จ่ายได้เท่าไร</p></div>
+<table><caption>หน่วยงานหลักในการบริหารการเงินภาครัฐ (Public Financial Management, PFM) ของไทย</caption>
+<tr><th>หน่วยงาน</th><th>หน้าที่หลักในวงจรงบประมาณ</th></tr>
+<tr><td>สำนักงานเศรษฐกิจการคลัง (สศค.) กระทรวงการคลัง</td><td>เสนอนโยบายการคลัง ภาษี และสถาบันการเงิน (รวมสถาบันการเงินเฉพาะกิจและการเงินฐานราก) ประมาณการเศรษฐกิจและรายได้ จัดทำและติดตามแผนการคลังระยะปานกลาง ประเมินความเสี่ยงทางการคลัง เป็นฝ่ายเลขานุการของคณะกรรมการนโยบายการเงินการคลังของรัฐ</td></tr>
+<tr><td>สำนักงบประมาณ (สงป.) สังกัดสำนักนายกรัฐมนตรี</td><td>รวบรวมคำขอ จัดสรรรายจ่าย จัดทำร่าง พ.ร.บ.งบประมาณ อนุมัติเงินประจำงวด</td></tr>
+<tr><td>สำนักงานบริหารหนี้สาธารณะ (สบน.)</td><td>กู้เงินชดเชยการขาดดุล บริหารหนี้ จัดทำแผนบริหารหนี้สาธารณะ</td></tr>
+<tr><td>กรมบัญชีกลาง</td><td>เบิกจ่ายเงินแผ่นดิน ระบบ GFMIS บัญชีภาครัฐ การจัดซื้อจัดจ้าง</td></tr>
+<tr><td>กรมสรรพากร กรมสรรพสามิต กรมศุลกากร</td><td>จัดเก็บรายได้ (F2)</td></tr>
+<tr><td>สศช. และ ธปท.</td><td>ร่วมกำหนดกรอบเศรษฐกิจมหภาคและวงเงิน ดูความสอดคล้องกับแผนพัฒนาฯ และนโยบายการเงิน (MA5)</td></tr>
+<tr><td>สภาผู้แทนราษฎร / วุฒิสภา</td><td>อนุมัติกฎหมายงบประมาณ ตรวจสอบผ่านกรรมาธิการ</td></tr>
+<tr><td>สำนักงานการตรวจเงินแผ่นดิน (สตง.)</td><td>องค์กรอิสระ ตรวจการใช้จ่ายและรายงานการเงินแผ่นดินหลังสิ้นปี</td></tr></table>
+<p>เหนือหน่วยงานทั้งหมดคือ <b>คณะกรรมการนโยบายการเงินการคลังของรัฐ</b> ตาม พ.ร.บ.วินัยการเงินการคลังของรัฐ พ.ศ. 2561 ซึ่งมีนายกรัฐมนตรีเป็นประธาน รัฐมนตรีว่าการกระทรวงการคลัง หัวหน้าหน่วยงานข้างต้น และผู้ว่าการ ธปท. เป็นกรรมการ คณะกรรมการนี้กำหนดสัดส่วนเพดานต่าง ๆ (ส่วนที่ 4) และให้ความเห็นต่อแผนการคลังระยะปานกลาง (องค์ประกอบละเอียดดูมาตรา 10 ของ พ.ร.บ.)</p>
+<div data-mcq="m4"></div>
+<div data-done="s2"></div>
+
+<h2 id="s3"><span class="ic" aria-hidden="true">📘</span> 3. วงจรงบประมาณปีงบ 2570</h2>
+<p>ปีงบประมาณไทยเริ่ม 1 ต.ค. และสิ้นสุด 30 ก.ย. ของปีถัดไป ปีงบ 2570 จึงคือ 1 ต.ค. 2569 – 30 ก.ย. 2570 แต่การเตรียมเริ่มก่อนหน้านั้นเกือบปี และการตรวจสอบจบหลังจากนั้นอีกเกือบปี วงจรหนึ่งจึงยาวราว 2–3 ปี และในเวลาเดียวกันจะมีงบ 3 ปีซ้อนกันอยู่เสมอ (ปีที่กำลังตรวจ ปีที่กำลังใช้ ปีที่กำลังจัดทำ)</p>
+<figure class="viz">
+<svg viewBox="0 0 660 230" role="img" aria-label="วงจรงบประมาณปีงบ 2570">
+<g stroke="#1565C0" stroke-width="1.5" fill="none">
+<rect x="6" y="20" width="100" height="78" rx="6"/><rect x="116" y="20" width="100" height="78" rx="6"/><rect x="226" y="20" width="100" height="78" rx="6"/><rect x="336" y="20" width="100" height="78" rx="6"/><rect x="446" y="20" width="100" height="78" rx="6"/><rect x="556" y="20" width="98" height="78" rx="6"/></g>
+<g stroke="#888" stroke-width="1.5"><line x1="106" y1="59" x2="116" y2="59"/><line x1="216" y1="59" x2="226" y2="59"/><line x1="326" y1="59" x2="336" y2="59"/><line x1="436" y1="59" x2="446" y2="59"/><line x1="546" y1="59" x2="556" y2="59"/></g>
+<text x="56" y="14" font-size="11" text-anchor="middle" fill="#333">18 พ.ย. 68</text>
+<text x="56" y="42" font-size="12" text-anchor="middle" font-weight="bold" fill="#333">1. แผนการคลัง</text>
+<text x="56" y="58" font-size="11" text-anchor="middle" fill="#333">ระยะปานกลาง</text>
+<text x="56" y="74" font-size="11" text-anchor="middle" fill="#333">2570–2573</text>
+<text x="56" y="90" font-size="10" text-anchor="middle" fill="#333">ครม. อนุมัติ</text>
+<text x="166" y="14" font-size="11" text-anchor="middle" fill="#333">22–28 เม.ย. 69</text>
+<text x="166" y="42" font-size="12" text-anchor="middle" font-weight="bold" fill="#333">2. กรอบวงเงิน</text>
+<text x="166" y="58" font-size="11" text-anchor="middle" fill="#333">4 หน่วยงาน</text>
+<text x="166" y="74" font-size="11" text-anchor="middle" fill="#333">→ ครม. อนุมัติ</text>
+<text x="166" y="90" font-size="10" text-anchor="middle" fill="#333">3,788,000 ล้าน</text>
+<text x="276" y="14" font-size="11" text-anchor="middle" fill="#333">ก.ค. – 10 ก.ย. 69</text>
+<text x="276" y="42" font-size="12" text-anchor="middle" font-weight="bold" fill="#333">3. สภาผู้แทนฯ</text>
+<text x="276" y="58" font-size="11" text-anchor="middle" fill="#333">วาระ 1 รับหลักการ</text>
+<text x="276" y="74" font-size="11" text-anchor="middle" fill="#333">กมธ. 72 คน แปรญัตติ</text>
+<text x="276" y="90" font-size="10" text-anchor="middle" fill="#333">วาระ 2–3 (≤105 วัน)</text>
+<text x="386" y="14" font-size="11" text-anchor="middle" fill="#333">11 ก.ย. 69</text>
+<text x="386" y="42" font-size="12" text-anchor="middle" font-weight="bold" fill="#333">4. วุฒิสภา</text>
+<text x="386" y="58" font-size="11" text-anchor="middle" fill="#333">เห็นชอบ/ไม่</text>
+<text x="386" y="74" font-size="11" text-anchor="middle" fill="#333">แก้ไขไม่ได้</text>
+<text x="386" y="90" font-size="10" text-anchor="middle" fill="#333">(≤20 วัน)</text>
+<text x="496" y="14" font-size="11" text-anchor="middle" fill="#333">1 ต.ค. 69 – 30 ก.ย. 70</text>
+<text x="496" y="42" font-size="12" text-anchor="middle" font-weight="bold" fill="#333">5. ใช้จ่าย</text>
+<text x="496" y="58" font-size="11" text-anchor="middle" fill="#333">เงินประจำงวด</text>
+<text x="496" y="74" font-size="11" text-anchor="middle" fill="#333">เบิกจ่าย (บัญชีกลาง)</text>
+<text x="496" y="90" font-size="10" text-anchor="middle" fill="#333">ติดตามผล</text>
+<text x="605" y="14" font-size="11" text-anchor="middle" fill="#333">หลัง ก.ย. 70</text>
+<text x="605" y="42" font-size="12" text-anchor="middle" font-weight="bold" fill="#333">6. ตรวจสอบ</text>
+<text x="605" y="58" font-size="11" text-anchor="middle" fill="#333">รายงานการเงิน</text>
+<text x="605" y="74" font-size="11" text-anchor="middle" fill="#333">แผ่นดิน · สตง.</text>
+<text x="605" y="90" font-size="10" text-anchor="middle" fill="#333">→ บทเรียนปีถัดไป</text>
+<path d="M605 104 C605 150 56 150 56 104" fill="none" stroke="#888" stroke-dasharray="4 3"/>
+<text x="330" y="166" font-size="11" text-anchor="middle" fill="#333">ผลการตรวจและผลการใช้จ่ายย้อนกลับไปเป็นข้อมูลของแผนการคลังรอบถัดไป</text>
+<text x="330" y="196" font-size="11" text-anchor="middle" fill="#333">ตัวเลขปีงบ 2570: รายจ่าย 3,788,000 · รายได้สุทธิ 3,000,000 · ขาดดุล 788,000 ล้านบาท (≈3.9% ของ GDP)</text>
+<text x="330" y="216" font-size="10" text-anchor="middle" fill="#333">ที่มา: Thai PBS Policy Watch (เม.ย. 2569), InfoQuest (2 ก.ค. 2569), แนวหน้า (11 ก.ย. 2569)</text>
+</svg>
+<figcaption>วงจรงบประมาณ ใช้ปีงบ 2570 เป็นตัวอย่าง วันที่ตามรายงานข่าวที่อ้าง</figcaption></figure>
+<p><b>อำนาจของแต่ละฝ่ายต่างกันมาก</b> ครม. เป็นผู้เสนอร่างฝ่ายเดียว สภาผู้แทนฯ ลงมติรับหลักการในวาระแรก (ปีงบ 2570: 288 ต่อ 119 งดออกเสียง 86 ตามรายงาน InfoQuest 2 ก.ค. 2569) แล้วตั้งกรรมาธิการวิสามัญพิจารณารายละเอียด ซึ่งตัดลดได้แต่เพิ่มรายการใหม่ไม่ได้ และรัฐธรรมนูญ 2560 มาตรา 144 ห้าม ส.ส. และกรรมาธิการมีส่วนในการใช้งบที่ตนแปรญัตติ วุฒิสภาเห็นชอบหรือไม่เห็นชอบทั้งฉบับเท่านั้น</p>
+<div data-mcq="m1"></div>
+<div data-mcq="m2"></div>
+<div class="hist"><p><b>📜 ประวัติศาสตร์: จากกฎหมายปี 2502 สู่กฎหมายวินัยการคลังปี 2561</b></p>
+<p>ไทยใช้ พ.ร.บ.วิธีการงบประมาณ พ.ศ. 2502 อยู่เกือบหกทศวรรษ บทเรียนจากวิกฤตต้มยำกุ้ง 2540 ที่ภาระของกองทุนฟื้นฟูฯ กลายเป็นหนี้สาธารณะก้อนใหญ่ และโครงการนอกงบประมาณที่สะสมภาระไว้กับสถาบันการเงินของรัฐในทศวรรษต่อมา ทำให้รัฐธรรมนูญ 2560 มาตรา 62 กำหนดให้รัฐต้องรักษาวินัยการเงินการคลังอย่างเคร่งครัดและให้มีกฎหมายว่าด้วยเรื่องนี้ ปี 2561 จึงมีทั้ง พ.ร.บ.วินัยการเงินการคลังของรัฐ และ พ.ร.บ.วิธีการงบประมาณฉบับใหม่ ซึ่งวางกติกาเรื่องแผนการคลังระยะปานกลาง เพดานต่าง ๆ และการรายงานภาระนอกงบประมาณ</p>
+<p>ปีที่มีการเลือกตั้งมักทำให้งบล่าช้า เช่น งบปี 2563 และปี 2567 ประกาศใช้หลังเริ่มปีงบหลายเดือน ระหว่างนั้นหน่วยงานใช้งบปีก่อนไปพลาง ทำให้เบิกจ่ายลงทุนใหม่ไม่ได้ ซึ่งเห็นได้ในตัวเลขการลงทุนภาครัฐที่หดตัวช่วงต้นปีเหล่านั้น</p></div>
+<div data-mcq="m3"></div>
+<div data-done="s3"></div>
+
+<h2 id="s4"><span class="ic" aria-hidden="true">📘</span> 4. กติกาวินัยการคลัง: ตรวจด้วยตัวเลขจริง</h2>
+<div class="card intuition">
+<p><b>สัญชาตญาณ:</b> กติกาวินัยการคลัง (fiscal rules) เหมือนข้อตกลงที่คนในบ้านทำไว้ล่วงหน้าตอนใจเย็น เพื่อกันไม่ให้ตัดสินใจใช้เงินตอนใจร้อน งานวิจัยของ IMF พบว่ากติกาที่บังคับใช้ได้จริงช่วยให้ขาดดุลน้อยลง แต่ถ้ามีช่องให้ย้ายรายจ่ายไปไว้นอกงบ (เช่น ผ่านรัฐวิสาหกิจ) กติกาจะอ่อนแรงลง จึงต้องดูทั้งตัวเลขในงบและนอกงบ</p></div>
+<div class="formula">
+ขาดดุล = รายจ่าย − รายได้สุทธิ<br>
+สัดส่วนต่อ GDP = ขาดดุล ÷ GDP ตามราคาตลาด (nominal GDP)<br>
+หนี้/GDP ปีหน้า ≈ (หนี้/GDP ปีนี้ + ขาดดุล/GDP) ÷ (1 + การเติบโตของ GDP ตามราคาตลาด)</div>
+<table><caption>กติกาหลักที่ใช้ตรวจ (as of ธ.ค. 2569 · ตรวจตัวเลขล่าสุดก่อนใช้งาน)</caption>
+<tr><th>กติกา</th><th>เกณฑ์</th><th>ปีงบ 2570</th><th>ที่มา</th></tr>
+<tr><td>งบลงทุน ≥ ส่วนที่ขาดดุล</td><td>พ.ร.บ.วินัยฯ มาตรา 20</td><td>789,171.5 ≥ 788,000 ✓ (เฉียดฉิว)</td><td>Thai PBS; Posttoday 16 มี.ค. 2564</td></tr>
+<tr><td>งบลงทุน ≥ 20% ของงบรายจ่าย</td><td>ตามกรอบที่ใช้จัดทำงบ</td><td>20.8% ✓</td><td>คำนวณจากตัวเลขร่าง</td></tr>
+<tr><td>หนี้สาธารณะ / GDP</td><td>≤ 70% (ประกาศ 22 ก.ย. 2564)</td><td>66.82% (31 พ.ค. 2569) · ประมาณการราว 69.4–69.9% ช่วงปีงบ 2570–2572 (ต่างกันตามฉบับของแผนและการกู้ตาม พ.ร.ก. 4 แสนล้านบาท ดู F3)</td><td>Thai PBS Policy Watch; ไทยพับลิก้า 22 พ.ค. 2569</td></tr>
+<tr><td>ภาระหนี้รัฐบาล / ประมาณการรายได้</td><td>≤ 35% (ประกาศ 2561) · เสนอขยายเป็น 50% ครม. รับทราบ 9 ก.ย. 2568</td><td>35.14% (ก.ย. 2567) เกินเพดานเดิมแล้ว</td><td>Thai PBS Policy Watch; ไทยรัฐ</td></tr>
+<tr><td>ภาระตามมาตรา 28 / งบประมาณ</td><td>≤ 32%</td><td>30.21% (มี.ค. 2569)</td><td>ไทยพับลิก้า 14 ส.ค. 2569</td></tr>
+<tr><td>หนี้ต่างประเทศ / หนี้สาธารณะ</td><td>≤ 10%</td><td>1.05% (ก.ย. 2567)</td><td>Thai PBS Policy Watch</td></tr></table>
+<p class="src">กติกาและตัวเลขเหล่านี้ทบทวนเป็นระยะ <span class="live" data-q="คณะกรรมการนโยบายการเงินการคลังของรัฐ สัดส่วนภาระหนี้ต่อประมาณการรายได้ ประกาศ ล่าสุด" data-src="https://www.fpo.go.th">สัดส่วนเพดานล่าสุด</span> <span class="live" data-q="แผนการคลังระยะปานกลาง ล่าสุด ครม. อนุมัติ ขาดดุล" data-src="https://www.fpo.go.th">แผนการคลังระยะปานกลางล่าสุด</span> <span class="live" data-q="พ.ร.บ.งบประมาณรายจ่ายประจำปีงบประมาณ 2570 ประกาศราชกิจจานุเบกษา" data-src="https://www.bb.go.th">สถานะ พ.ร.บ.งบ 2570</span></p>
+<p>กติกานี้เคยใช้จริง: ร่างงบปี 2565 (มี.ค. 2564) งบลงทุนราว 620,000 ล้านบาท ต่ำกว่าส่วนขาดดุล 700,000 ล้านบาท ไม่ผ่านมาตรา 20 ครม. จึงต้องชี้แจงเหตุผลและเสนอทางชดเชย เช่น การร่วมลงทุนกับเอกชน (PPP) กองทุนรวมโครงสร้างพื้นฐานเพื่ออนาคตประเทศไทย และการกู้เพื่อลงทุนนอกงบ (Posttoday 16 มี.ค. 2564)</p>
+<div class="worked"><p><b>✅ ตัวอย่างทำทีละขั้น: ตรวจงบปี 2570 กับกติกา</b></p>
+<ol><li>ขาดดุล = 3,788,000 − 3,000,000 = <b>788,000 ล้านบาท</b> (20.80% ของงบรายจ่าย)</li>
+<li>เทียบงบลงทุน: 789,171.5 − 788,000 = <b>+1,171.5 ล้านบาท</b> → ผ่านมาตรา 20 แต่ถ้ารัฐบาลอยากเพิ่มรายจ่ายประจำโดยไม่เพิ่มรายได้ จะผิดกติกาทันที</li>
+<li>สัดส่วนงบลงทุน: 789,171.5 ÷ 3,788,000 = <b>20.83%</b> → ผ่านเกณฑ์ 20%</li>
+<li>ขาดดุลต่อ GDP: แผนการคลังระบุ 3.9% ซึ่งสูงกว่าเป้าลงต่ำกว่า 3% ภายในปีงบ 2572 แผนจึงวางเส้นทางลดลงเป็น 3.3%, 2.7% และ 2.1% ในปี 2571–2573</li>
+<li>สรุป: ปีนี้ "ผ่านกติกา" แต่ไม่มีพื้นที่เหลือมาก ข้อเสนอใดที่เพิ่มรายจ่ายต้องตอบว่าจะลดอะไร หรือหาเงินจากไหน</li></ol></div>
+<div data-num="n1"></div>
+<div data-num="n2"></div>
+<div class="sim" id="sim-bud">
+<b>เครื่องจำลอง: จัดงบแล้วตรวจกติกา</b> <span class="small">ค่าเริ่มต้นคือปีงบ 2570 · GDP ตั้งไว้ราว 20.2 ล้านล้านบาท ซึ่งคำนวณย้อนจากขาดดุล 788,000 = 3.9% ของ GDP เป็นสมมติฐานเพื่อฝึกคิด · การคาดหนี้ปีหน้าใช้สูตรอย่างง่าย ไม่รวมหนี้รัฐวิสาหกิจและการกู้นอกงบ</span>
+<svg id="bud-svg" viewBox="0 0 580 150" role="img" aria-label="รายได้ รายจ่าย และหนี้"></svg>
+<div class="ctrl">
+<label>รายจ่ายรวม (พันล้านบาท) <input type="range" id="bud-e" min="3400" max="4200" step="1" value="3788"> <b id="bud-ev"></b></label>
+<label>รายได้สุทธิ (พันล้านบาท) <input type="range" id="bud-r" min="2600" max="3400" step="1" value="3000"> <b id="bud-rv"></b></label>
+<label>สัดส่วนงบลงทุน (%) <input type="range" id="bud-k" min="15" max="30" step="0.01" value="20.83"> <b id="bud-kv"></b></label>
+<label>GDP ตามราคาตลาดโต (%) <input type="range" id="bud-g" min="0" max="8" step="0.5" value="4"> <b id="bud-gv"></b></label></div>
+<div id="bud-out" class="small"></div>
+</div>
+<script>
+(function(){
+  function g(i){ return document.getElementById(i); }
+  var GDP=20200, D0=0.6609;
+  function f(x){ return Math.round(x).toLocaleString('th-TH'); }
+  function draw(){
+    var e=+g('bud-e').value, r=+g('bud-r').value, k=+g('bud-k').value, gr=+g('bud-g').value;
+    g('bud-ev').textContent=f(e); g('bud-rv').textContent=f(r); g('bud-kv').textContent=k.toFixed(2); g('bud-gv').textContent=gr;
+    var def=e-r, cap=e*k/100, dg=def/GDP*100, debtNext=(D0*GDP+Math.max(def,0))/(GDP*(1+gr/100))*100;
+    var W=function(v){ return v/4400*360; }, s='';
+    var rows=[['รายได้สุทธิ',r,'#2E7D32'],['รายจ่ายรวม',e,'#1565C0'],['  ในนั้นงบลงทุน',cap,'#6A1B9A'],['ส่วนที่ขาดดุล',Math.max(def,0),'#C62828']];
+    rows.forEach(function(x,i){ var y=8+i*26;
+      s+='<text class="vt" x="0" y="'+(y+14)+'" font-size="11">'+x[0]+'</text>';
+      s+='<rect x="110" y="'+y+'" width="'+W(x[1]).toFixed(1)+'" height="18" fill="'+x[2]+'"/>';
+      s+='<text class="vt" x="'+(114+W(x[1])).toFixed(1)+'" y="'+(y+14)+'" font-size="11">'+f(x[1])+'</text>'; });
+    var gx=function(p){ return 110+(p-55)/20*360; }, gy=124;
+    s+='<text class="vt" x="0" y="'+(gy+12)+'" font-size="11">หนี้/GDP ปีหน้า</text>';
+    s+='<rect x="110" y="'+gy+'" width="360" height="16" fill="none" stroke="#888"/>';
+    var dw=Math.max(0,Math.min(360,gx(debtNext)-110));
+    s+='<rect x="110" y="'+gy+'" width="'+dw.toFixed(1)+'" height="16" fill="'+(debtNext>70?'#C62828':'#F9A825')+'"/>';
+    s+='<line x1="'+gx(70)+'" y1="'+(gy-4)+'" x2="'+gx(70)+'" y2="'+(gy+20)+'" stroke="#C62828" stroke-width="2"/>';
+    s+='<text class="vt" x="'+(gx(70)+4)+'" y="'+(gy-4)+'" font-size="10">เพดาน 70%</text>';
+    s+='<text class="vt" x="476" y="'+(gy+12)+'" font-size="11">'+debtNext.toFixed(1)+'%</text>';
+    g('bud-svg').innerHTML=s;
+    function ok(b){ return b?'<span style="color:#2E7D32">✓ ผ่าน</span>':'<span style="color:#C62828">✗ ไม่ผ่าน</span>'; }
+    var out='ขาดดุล <b>'+f(def)+'</b> พันล้านบาท = '+(def/e*100).toFixed(1)+'% ของงบรายจ่าย = <b>'+dg.toFixed(1)+'% ของ GDP</b><br>';
+    out+='งบลงทุน '+f(cap)+' ≥ ส่วนขาดดุล (มาตรา 20): '+ok(cap>=def)+' · งบลงทุน ≥ 20%: '+ok(k>=20)+' · ขาดดุล &lt; 3% ของ GDP (เป้าปี 2572): '+ok(dg<3)+' · หนี้/GDP ปีหน้า ≤ 70%: '+ok(debtNext<=70);
+    var stab=D0*100*(gr/100)/(1+gr/100);
+    out+='<br>การเติบโต '+gr+'% "ละลาย" หนี้ได้ราว '+stab.toFixed(1)+'% ของ GDP ต่อปี ถ้าขาดดุลมากกว่านี้ สัดส่วนหนี้จะเพิ่ม';
+    g('bud-out').innerHTML=out;
+  }
+  ['bud-e','bud-r','bud-k','bud-g'].forEach(function(i){ g(i).oninput=draw; }); draw();
+})();
+</script>
+<p><b>ลองทำ:</b> (1) เพิ่มรายจ่าย 60 พันล้านบาท (กรณีเปิด) โดยไม่แตะอย่างอื่น กติกาข้อไหนพังก่อน? (2) ตั้งการเติบโตเป็น 2% หนี้ปีหน้าเป็นเท่าไร? (3) ต้องเพิ่มรายได้เท่าไรจึงขาดดุลต่ำกว่า 3% ของ GDP?</p>
+<div data-num="n4"></div>
+<div data-num="n5"></div>
+<div data-done="s4"></div>
+
+<h2 id="s5"><span class="ic" aria-hidden="true">📘</span> 5. นอกงบประมาณ: มาตรา 28 และความเสี่ยง</h2>
+<p>มาตรา 28 ของ พ.ร.บ.วินัยการเงินการคลังฯ อนุญาตให้ ครม. มอบให้รัฐวิสาหกิจหรือสถาบันการเงินเฉพาะกิจ (เช่น ธ.ก.ส. ธนาคารออมสิน) ทำโครงการแทนรัฐไปก่อน โดยต้องประมาณการค่าใช้จ่ายและความเสียหาย และรัฐตั้งงบชดเชยในปีต่อ ๆ ไป ยอดคงค้างทั้งหมดต้องไม่เกินเพดานร้อยละของงบประมาณที่คณะกรรมการฯ กำหนด (ปัจจุบัน 32%)</p>
+<p>ณ 31 มี.ค. 2569 ยอดคงค้างรวม <b>1,133,751 ล้านบาท</b> หรือ 30.21% ของงบปี 2568 ราว 78% (826,862 ล้านบาท) เป็นของ ธ.ก.ส. ส่วนใหญ่มาจากโครงการด้านเกษตรและการพักหนี้ (ไทยพับลิก้า 14 ส.ค. 2569)</p>
+<div data-num="n3"></div>
+<div class="gl">
+<p><b>⚖️ ใครได้ ใครเสีย: ใช้มาตรา 28 แทนการตั้งงบ</b></p>
+<table><tr><th>กลุ่ม</th><th>ได้</th><th>เสีย / เสี่ยง</th></tr>
+<tr><td>เกษตรกรและลูกหนี้ที่ได้รับความช่วยเหลือ</td><td>ได้เร็ว ไม่ต้องรอปีงบใหม่</td><td>ถ้าออกแบบไม่ดี อาจเกิดพฤติกรรมรอพักหนี้ (moral hazard) ปัญหาหนี้ไม่ถูกแก้ที่ต้นเหตุ</td></tr>
+<tr><td>รัฐบาลในปีนั้น</td><td>ทำนโยบายได้โดยไม่เพิ่มตัวเลขขาดดุลในปีเดียวกัน</td><td>ความน่าเชื่อถือด้านวินัยการคลัง</td></tr>
+<tr><td>สถาบันการเงินของรัฐ (เช่น ธ.ก.ส.)</td><td>ได้บทบาทเชิงนโยบาย</td><td>สภาพคล่องถูกผูกไว้ ต้องรอเงินชดเชยหลายปี ลดความสามารถปล่อยกู้ตามปกติ</td></tr>
+<tr><td>ผู้เสียภาษีในอนาคต และรัฐบาลถัดไป</td><td>-</td><td>รับภาระจ่ายคืนซึ่งเบียดงบใหม่ทุกปี</td></tr></table></div>
+<div data-mcq="m5"></div>
+<div class="law" id="law-F1-1" data-agency="FPO" data-law="พ.ร.บ.วินัยการเงินการคลังของรัฐ พ.ศ. 2561"><dl>
+<dt>กฎหมายและมาตรา</dt><dd>พ.ร.บ.วินัยการเงินการคลังของรัฐ พ.ศ. 2561 · มาตรา 28</dd>
+<dt>ใครมีอำนาจ</dt><dd>ครม. สั่งให้หน่วยงานรัฐทำมาตรการแทนไปก่อนแล้วชดเชยภายหลัง คณะกรรมการนโยบายการเงินการคลังของรัฐกำหนดเพดาน (สศค. ทำหน้าที่ฝ่ายเลขานุการ ⚠️ ตรวจ)</dd>
+<dt>เครื่องมือ</dt><dd>ภาระตามมาตรา 28 ที่ค้างอยู่ต้องไม่เกินสัดส่วนที่คณะกรรมการกำหนดเทียบกับงบประมาณ ข้อมูลในบท F1: เพดาน 32% ใช้ไปแล้ว 30.21% (มี.ค. 2569)</dd>
+<dt>ถ้าไม่มีกฎหมายรองรับ</dt><dd>รัฐบาลจะใช้ธนาคารรัฐทำมาตรการนอกงบได้ไม่จำกัด ภาระที่ซ่อนอยู่จะโตจนกระทบงบประมาณในอนาคต</dd></dl>
+<p class="small">หน่วยงาน: สศค. / กระทรวงการคลัง · แหล่ง: พ.ร.บ.วินัยการเงินการคลังของรัฐ พ.ศ. 2561 มาตรา 28 · ไทยพับลิก้า (14 ส.ค. 2569) · ข้อมูล ณ 9 ธ.ค. 2569</p></div>
+<div class="persp">
+<dl>
+<dt>🏛️ รัฐ</dt><dd>สศค. ประเมินผลกระทบและความเสี่ยงทางการคลังของมาตรการ และเป็นฝ่ายเลขาฯ ของคณะกรรมการที่กำหนดเพดาน สำนักงบประมาณต้องหาที่ว่างในงบปีต่อ ๆ ไปเพื่อชดเชย สบน. ต้องนับรวมในภาพความเสี่ยงหนี้ ในต่างประเทศ ทูตพาณิชย์ก็อยู่ใต้กติกาเดียวกัน: งบกิจกรรมส่งเสริมการค้าของ สคต. ผูกกับปีงบประมาณและต้องเบิกจ่ายตามแผน</dd>
+<dt>🏭 ผู้ประกอบการ / ประชาชน</dt><dd>ผู้รับเหมาและผู้ขายให้รัฐรู้ดีว่างบล่าช้าหมายถึงรายได้ล่าช้า เกษตรกรและลูกหนี้ได้ประโยชน์จากมาตรการเร็ว แต่ต้นทุนถูกส่งต่อไปยังผู้เสียภาษีในอนาคต ภาคเอกชนติดตามงบผ่านเอกสารงบประมาณ (ขาวคาดแดง) ที่เผยแพร่สาธารณะ</dd>
+<dt>🌐 องค์การระหว่างประเทศ / ภาคประชาสังคม</dt><dd>IMF และธนาคารโลกประเมินระบบบริหารการเงินภาครัฐด้วยกรอบ PEFA และแนะนำให้รายงานภาระนอกงบอย่างครบถ้วน การสำรวจความเปิดเผยของงบประมาณ (Open Budget Survey) ของ International Budget Partnership วัดว่าประชาชนเข้าถึงเอกสารงบได้แค่ไหน ภาคประชาสังคมไทย เช่น กลุ่มติดตามงบประมาณ ใช้ข้อมูลเปิดตรวจรายการที่น่าสงสัย</dd>
+</dl></div>
+<div data-done="s5"></div>
+
+<h2 id="s6"><span class="ic" aria-hidden="true">📘</span> 6. งานจริง: บันทึกเสนอแหล่งเงินของมาตรการ</h2>
+<div class="card task">
+<p>เขียนบันทึกราว 1 หน้าถึงผู้อำนวยการกองใน สศค. เรื่องมาตรการพักหนี้ 60,000 ล้านบาทในกรณีเปิด: (1) เปรียบเทียบทางเลือก (ก)–(ง) ในด้านความเร็ว ต้นทุนระยะยาว ความโปร่งใส และกติกาที่เกี่ยวข้อง (ใช้ตัวเลขในบทนี้ เช่น พื้นที่มาตรา 28 ที่เหลือ) (2) ระบุผู้ได้และผู้เสีย (3) เสนอทางเลือกหรือการผสม พร้อมเงื่อนไขที่ช่วยลดความเสี่ยง (4) ระบุข้อมูลที่ต้องขอเพิ่มก่อนตัดสินใจ</p>
+<div data-text="task1" data-min="200" data-reveal="model1" data-rows="12"></div>
+<ul data-rubric="r1" class="rubric">
+<li>เปรียบเทียบครบสี่ทาง และอ้างกติกาถูกข้อ (งบกลาง มาตรา 28 เพดาน 32% กฎหมายกู้เงิน)</li>
+<li>ใช้ตัวเลขถูกต้อง เช่น 60,000 ล้านบาทเกือบเท่าพื้นที่มาตรา 28 ที่เหลือ (67,113 ล้านบาท)</li>
+<li>มีมุมผู้ได้ผู้เสียและผลต่อ ธ.ก.ส.</li>
+<li>ข้อเสนอทำได้จริง มีเงื่อนไข (เจาะกลุ่ม ระยะเวลา การประเมินผล) และขอข้อมูลที่ตรงประเด็น</li></ul>
+<div id="model1" data-reveal-body><div class="card">
+<p><b>ตัวอย่างคำตอบ (ย่อ):</b> (1) (ก) งบกลางฉุกเฉิน: เร็ว โปร่งใสเพราะอยู่ในงบ แต่วงเงินสำรองทั้งปีมีจำกัดและต้องเก็บไว้สำหรับภัยพิบัติ การใช้ 60,000 ล้านบาทอาจไม่พอหรือเบียดเหตุฉุกเฉินอื่น (ข) มาตรา 28: เร็วที่สุด แต่ใช้พื้นที่เกือบทั้งหมดที่เหลือ (67,113 ล้านบาท ณ มี.ค. 2569) ทำให้สัดส่วนเข้าใกล้เพดาน 32% และผูกสภาพคล่อง ธ.ก.ส. ต้องตั้งงบชดเชยในปีหลัง (ค) ตั้งงบปี 2571: โปร่งใสที่สุดและผ่านสภา แต่ช้าเกือบปี ไม่ทันวิกฤต (ง) พ.ร.ก. กู้เงิน: ต้องอ้างความจำเป็นเร่งด่วนตามรัฐธรรมนูญ เพิ่มหนี้ทันทีในช่วงที่หนี้/GDP ใกล้ 70% และเสี่ยงต่อความน่าเชื่อถือ (2) ผู้ได้: ลูกหนี้ที่ลำบากจริง ผู้เสีย: ธ.ก.ส. (สภาพคล่อง) ผู้เสียภาษีในอนาคต และลูกหนี้ที่ชำระตรงหากเกิดพฤติกรรมรอพักหนี้ (3) เสนอผสม: ใช้ (ข) ในวงเงินที่เล็กลง เช่น 30,000–40,000 ล้านบาท เจาะกลุ่มที่รายได้ลดจริง มีกำหนดสิ้นสุด และผูกกับการปรับโครงสร้างหนี้และอบรมการเงิน แล้วตั้งงบชดเชยตามแผนใน (ค) พร้อมประเมินผลหลัง 6 เดือน (4) ข้อมูลที่ต้องขอ: จำนวนลูกหนี้และยอดหนี้แยกตามระดับรายได้ ผลประเมินโครงการพักหนี้รอบก่อน ภาระมาตรา 28 ล่าสุด และวงเงินงบกลางที่ยังเหลือ</p></div></div>
+</div>
+<div data-done="s6"></div>
+
+<h2 id="s7"><span class="ic" aria-hidden="true">🧠</span> 7. ดึงความจำ + ศัพท์</h2>
+<div id="cards"></div>
+<h3>ศัพท์ไทย–อังกฤษ</h3>
+<table class="terms vocab"><tr><th>ไทย</th><th>English</th><th>ใช้ในประโยค / หมายเหตุ</th></tr><tr><td>ปีงบประมาณ</td><td>fiscal year (FY)</td><td class="small">1 ต.ค. – 30 ก.ย.</td></tr><tr><td>พ.ร.บ.งบประมาณรายจ่ายประจำปี</td><td>Annual Appropriations Act</td><td class="small"></td></tr><tr><td>แผนการคลังระยะปานกลาง</td><td>Medium-Term Fiscal Framework (MTFF)</td><td class="small">ทบทวนทุกปี 4 ปีล่วงหน้า</td></tr><tr><td>ประมาณการรายได้</td><td>revenue estimate</td><td class="small">นำโดย สศค.</td></tr><tr><td>ขาดดุลงบประมาณ</td><td>budget deficit</td><td class="small"></td></tr><tr><td>รายจ่ายประจำ / รายจ่ายลงทุน</td><td>current / capital expenditure</td><td class="small"></td></tr><tr><td>งบกลาง</td><td>central fund</td><td class="small">รวมเงินสำรองจ่ายเพื่อกรณีฉุกเฉิน</td></tr><tr><td>การแปรญัตติ</td><td>committee amendment (budget scrutiny)</td><td class="small">ตัดลดได้ เพิ่มไม่ได้</td></tr><tr><td>ภาระตามมาตรา 28</td><td>quasi-fiscal obligations</td><td class="small">หนี้แฝงต่อสถาบันการเงินของรัฐ</td></tr><tr><td>ภาระหนี้ต่อประมาณการรายได้</td><td>debt service to revenue ratio</td><td class="small"></td></tr><tr><td>วินัยการเงินการคลัง</td><td>fiscal discipline / fiscal rules</td><td class="small">พ.ร.บ. 2561</td></tr><tr><td>การตรวจเงินแผ่นดิน</td><td>state audit</td><td class="small">สตง.</td></tr><tr><td>หนี้สาธารณะ</td><td>public debt</td><td class="small">บริหารโดย สบน.</td></tr><tr><td>การบริหารการเงินภาครัฐ</td><td>Public Financial Management (PFM)</td><td class="small"></td></tr></table>
+<div class="more"><p><b>📺 สื่อเสริม (ไม่บังคับ)</b></p><ul>
+<li><b>สำนักงบประมาณ</b> (bb.go.th) เอกสาร "งบประมาณโดยสังเขป" อ่านภาพรวมงบแต่ละปีได้ใน 20 นาที</li>
+<li><b>สศค.</b> (fpo.go.th) แผนการคลังระยะปานกลาง รายงานความเสี่ยงทางการคลัง และสถานะการคลัง</li>
+<li><b>สบน.</b> (pdmo.go.th) รายงานหนี้สาธารณะรายเดือน</li>
+<li><b>IMF Online Learning</b> คอร์สฟรีด้านการบริหารการเงินภาครัฐและกรอบการคลัง</li>
+<li><b>CORE Econ</b> (core-econ.org) บทว่าด้วยรัฐบาลและนโยบายการคลัง</li></ul></div>
+<h3>แหล่งข้อมูลของบทนี้</h3>
+<ul class="src"><li>รัฐธรรมนูญแห่งราชอาณาจักรไทย พ.ศ. 2560 มาตรา 62, 140–144</li>
+<li>พ.ร.บ.วินัยการเงินการคลังของรัฐ พ.ศ. 2561 (มาตรา 10, 20, 28, 50) · พ.ร.บ.วิธีการงบประมาณ พ.ศ. 2561</li>
+<li>Thai PBS Policy Watch: กรอบงบประมาณปี 2570 (ครม. 28 เม.ย. 2569); แผนการคลังระยะปานกลาง 2570–2573 (ครม. 18 พ.ย. 2568); การทบทวนสัดส่วนตามมาตรา 50</li>
+<li>InfoQuest (2 ก.ค. 2569) มติวาระแรก 288:119 · แนวหน้า (11 ก.ย. 2569) วุฒิสภาเห็นชอบ 145 เสียง</li>
+<li>ไทยรัฐ (10 ก.ย. 2568) ข้อเสนอขยายสัดส่วนภาระหนี้ต่อรายได้เป็น 50% · ไทยพับลิก้า (14 ส.ค. 2569) ภาระมาตรา 28</li>
+<li>Posttoday (16 มี.ค. 2564) กรณีงบปี 2565 งบลงทุนต่ำกว่าส่วนขาดดุล</li>
+<li>IMF (2018). <i>How to Calibrate Fiscal Rules</i>; Eyraud, L. et al. (2018). Second-Generation Fiscal Rules. IMF Staff Discussion Note 18/04</li>
+<li>PEFA Secretariat (2016). <i>Framework for Assessing Public Financial Management</i></li></ul>
+<div data-done="s7"></div>
+<p><a href="index.html">← กลับหน้าหลัก</a> · บทถัดไปที่แนะนำ: F2 ภาษีอากรและผลกระทบ</p>
+</main>
+<script>var U={"id": "F1", "title": "F1 กระบวนการงบประมาณ สถาบันการคลังไทย และบทบาท สศค.", "mcq": {"m1": {"q": "หน่วยงานใดบ้างที่ร่วมกันกำหนดวงเงินงบประมาณรายจ่ายและประมาณการรายได้ก่อนเสนอ ครม. (ที่สื่อมักเรียกว่า 4 หน่วยงานเศรษฐกิจ หรือจตุรภาคี)?", "opts": ["สำนักงบประมาณ กรมสรรพากร กรมศุลกากร กรมสรรพสามิต", "สำนักงบประมาณ กระทรวงการคลัง สศช. และ ธปท.", "รัฐสภา วุฒิสภา ศาลรัฐธรรมนูญ และ สตง.", "สศค. สบน. กรมบัญชีกลาง และกรมธนารักษ์"], "ans": 1, "ex": "ปีงบ 2570 ทั้งสี่หน่วยงานประชุมเมื่อ 22 เม.ย. 2569 ก่อน ครม. อนุมัติกรอบวงเงิน 3,788,000 ล้านบาทเมื่อ 28 เม.ย. 2569 (Thai PBS Policy Watch) กระทรวงการคลังเข้าร่วมโดยมี สศค. เป็นหน่วยประมาณการรายได้และเศรษฐกิจมหภาค ธปท. ให้มุมมองด้านการเงินและเสถียรภาพ สศช. ให้ภาพแผนพัฒนาและเศรษฐกิจ สำนักงบประมาณดูความต้องการใช้จ่าย", "why": {"0": "นี่คือกรมจัดเก็บรายได้ ทำหน้าที่เก็บภาษี ไม่ได้กำหนดวงเงินรวม", "2": "รัฐสภาพิจารณาหลังจาก ครม. เสนอร่าง สตง. ตรวจหลังใช้จ่าย", "3": "ทั้งหมดอยู่ในกระทรวงการคลัง จึงเป็นเพียงหนึ่งในสี่ฝ่าย"}}, "m2": {"q": "เมื่อสภาผู้แทนราษฎรผ่านร่าง พ.ร.บ.งบประมาณแล้ว วุฒิสภามีอำนาจอะไร?", "opts": ["แก้ไขเพิ่มหรือลดวงเงินรายกระทรวงได้", "เห็นชอบหรือไม่เห็นชอบทั้งฉบับ ภายใน 20 วัน โดยแก้ไขเพิ่มเติมไม่ได้", "ไม่มีบทบาทใดเลย", "ตั้งกรรมาธิการแปรญัตติใหม่และส่งกลับไปให้ ครม."], "ans": 1, "ex": "รัฐธรรมนูญ 2560 มาตรา 143 ให้วุฒิสภาพิจารณาภายใน 20 วันและแก้ไขไม่ได้ ปีงบ 2570 วุฒิสภาเห็นชอบ 145 ต่อ 5 งดออกเสียง 12 เมื่อ 11 ก.ย. 2569 และส่งข้อสังเกตไปยัง ครม. (แนวหน้า) อำนาจที่แท้จริงในการปรับตัวเลขอยู่ที่กรรมาธิการวิสามัญของสภาผู้แทนฯ (ปีนี้ 72 คน) ซึ่งตัดลดได้แต่เพิ่มไม่ได้", "why": {"0": "วุฒิสภาแก้ไขร่างงบประมาณไม่ได้", "2": "วุฒิสภาต้องเห็นชอบหรือไม่เห็นชอบ และส่งข้อสังเกตได้", "3": "การแปรญัตติเป็นงานของกรรมาธิการในสภาผู้แทนฯ"}}, "m3": {"q": "ถ้า พ.ร.บ.งบประมาณปีใหม่ประกาศใช้ไม่ทัน 1 ต.ค. (เช่น ปีที่มีการเลือกตั้ง) หน่วยงานรัฐทำอย่างไร?", "opts": ["หยุดจ่ายเงินเดือนข้าราชการจนกว่ากฎหมายผ่าน", "ใช้งบประมาณปีก่อนไปพลางก่อนตามหลักเกณฑ์ที่สำนักงบประมาณกำหนด แต่โครงการใหม่และงบลงทุนใหม่เริ่มไม่ได้", "ใช้งบประมาณตามร่างที่ ครม. เสนอได้ทันที", "กู้เงินนอกงบประมาณได้ไม่จำกัด"], "ans": 1, "ex": "รัฐธรรมนูญให้ใช้กฎหมายงบประมาณปีก่อนไปพลาง จึงไม่เกิดการ \"ปิดหน่วยงาน\" (shutdown) แบบสหรัฐฯ แต่การลงทุนใหม่ชะลอ ตัวอย่าง: ปีงบ 2563 และ 2567 งบประกาศใช้ล่าช้าหลายเดือนหลังเลือกตั้ง ทำให้การเบิกจ่ายลงทุนและการเติบโตช่วงต้นปีชะลอ", "why": {"0": "รายจ่ายประจำ เช่น เงินเดือน ยังจ่ายได้ตามงบปีก่อน", "2": "ร่างยังไม่เป็นกฎหมาย ใช้จ่ายตามร่างไม่ได้", "3": "การกู้ต้องเป็นไปตาม พ.ร.บ.การบริหารหนี้สาธารณะ และมีเพดาน"}}, "m4": {"q": "ข้อใดจับคู่หน่วยงานกับหน้าที่ถูกต้อง?", "opts": ["สศค.: เบิกจ่ายเงินให้ส่วนราชการ", "สบน.: ประมาณการรายได้ภาษี", "สศค.: เสนอนโยบายการคลัง ภาษี และสถาบันการเงิน ประมาณการเศรษฐกิจและรายได้ ประเมินความเสี่ยงทางการคลัง · สบน.: กู้และบริหารหนี้สาธารณะ · กรมบัญชีกลาง: เบิกจ่ายและบัญชีภาครัฐ", "สำนักงบประมาณ: ตรวจเงินแผ่นดินหลังสิ้นปี"], "ans": 2, "ex": "จำง่าย ๆ เป็นสายพาน: สศค. คิดนโยบายและประมาณการรายได้ → สำนักงบประมาณจัดสรรรายจ่าย → สบน. หาเงินกู้มาปิดส่วนขาดดุล → กรมบัญชีกลางจ่ายเงินและทำบัญชี → สตง. ตรวจ สศค. ยังดูแลนโยบายสถาบันการเงินเฉพาะกิจและการเงินฐานราก ซึ่งตรงกับหัวข้อฝึกงานของคุณ (F5)", "why": {"0": "การเบิกจ่ายเป็นงานของกรมบัญชีกลาง", "1": "สบน. บริหารหนี้ การประมาณการรายได้นำโดย สศค. ร่วมกับกรมจัดเก็บ", "3": "การตรวจเงินแผ่นดินเป็นงานของ สตง. ซึ่งเป็นองค์กรอิสระ"}}, "m5": {"q": "ทำไมนักวิเคราะห์จึงมองว่าภาระตามมาตรา 28 เป็นความเสี่ยงทางการคลัง?", "opts": ["เพราะเป็นเงินที่เอกชนต้องจ่ายให้รัฐ", "เพราะรัฐสั่งให้รัฐวิสาหกิจหรือสถาบันการเงินของรัฐ (เช่น ธ.ก.ส.) ใช้เงินของตนทำโครงการไปก่อน แล้วรัฐชดเชยภายหลัง จึงเป็นภาระผูกพันที่ไม่ปรากฏเป็นรายจ่ายในปีที่ทำโครงการ", "เพราะเป็นหนี้ต่างประเทศทั้งหมด", "เพราะไม่ต้องรายงานต่อใครเลย"], "ans": 1, "ex": "ภาระนี้ทำให้ทำนโยบายได้เร็วโดยไม่ต้องรอ พ.ร.บ.งบประมาณ แต่ผลักต้นทุนไปปีหลัง และกระทบสภาพคล่องของสถาบันการเงินของรัฐ ณ 31 มี.ค. 2569 ยอดคงค้างรวม 1,133,751 ล้านบาท ราว 78% เป็นของ ธ.ก.ส. (ไทยพับลิก้า) IMF และบริษัทจัดอันดับเครดิตจับตาเพราะเป็นหนี้แฝงของรัฐ (contingent / quasi-fiscal liabilities)", "why": {"0": "กลับด้าน รัฐเป็นผู้ค้างจ่าย", "2": "เกือบทั้งหมดเป็นภาระในประเทศ", "3": "ต้องรายงานต่อคณะกรรมการนโยบายการเงินการคลังของรัฐ ครม. และมีเพดาน"}}}, "num": {"n1": {"q": "ปีงบประมาณ 2570 วงเงินรายจ่าย 3,788,000 ล้านบาท ประมาณการรายได้สุทธิ 3,000,000 ล้านบาท ส่วนที่ขาดดุลคิดเป็นกี่เปอร์เซ็นต์ของวงเงินรายจ่าย? (ทศนิยม 2 ตำแหน่ง)", "ans": 20.8, "tol": 0.02, "unit": "%", "hints": ["ขาดดุล = รายจ่าย − รายได้", "แล้วหารด้วยรายจ่าย × 100"], "sol": "ขาดดุล = 3,788,000 − 3,000,000 = 788,000 ล้านบาท → 788,000 ÷ 3,788,000 × 100 = <b>20.80%</b> แปลว่าทุก 100 บาทที่รัฐบาลตั้งจ่าย ราว 21 บาทมาจากการกู้ ตัวเลขนี้ต่างจาก \"ขาดดุล 3.9% ของ GDP\" เพราะตัวหารคนละตัว เวลาอ่านข่าวต้องดูตัวหารเสมอ", "traps": [{"v": 26.27, "msg": "หารด้วยรายได้ (3,000,000) ต้องหารด้วยรายจ่าย"}, {"v": 3.9, "msg": "นั่นคือเทียบกับ GDP คำถามนี้เทียบกับวงเงินรายจ่าย"}]}, "n2": {"q": "กติกาตาม พ.ร.บ.วินัยการเงินการคลังฯ มาตรา 20 กำหนดว่างบลงทุนต้องไม่น้อยกว่าส่วนที่ขาดดุล ปีงบ 2570 งบลงทุน 789,171.5 ล้านบาท ขาดดุล 788,000 ล้านบาท งบลงทุนสูงกว่าส่วนขาดดุลกี่ล้านบาท?", "ans": 1171.5, "tol": 0.5, "unit": "ล้านบาท", "hints": ["ลบกันตรง ๆ: งบลงทุน − ส่วนที่ขาดดุล"], "sol": "789,171.5 − 788,000 = <b>1,171.5 ล้านบาท</b> ผ่านเกณฑ์แบบเฉียดฉิว (ราว 0.15% ของส่วนขาดดุล) เหตุผลของกติกา: เงินกู้ควรไปสร้างสินทรัพย์ที่ให้ผลในอนาคต ไม่ใช่จ่ายเงินเดือนหรือค่าใช้จ่ายประจำ การที่ผ่านแบบเฉียดฉิวบอกว่ารายจ่ายประจำกินพื้นที่งบไปมาก (ราว 73.6%)", "traps": [{"v": -1171.5, "msg": "ลบกลับด้าน งบลงทุนมากกว่าส่วนขาดดุล ผลต้องเป็นบวก"}]}, "n3": {"q": "ยอดภาระที่รัฐต้องชดเชยตามมาตรา 28 (เช่น โครงการที่ให้ ธ.ก.ส. ทำแทนรัฐก่อน) ณ 31 มี.ค. 2569 = 1,133,751 ล้านบาท เทียบกับงบปี 2568 วงเงิน 3,752,700 ล้านบาท ถ้าเพดานคือ 32% ของงบประมาณ ยังเหลือพื้นที่อีกกี่ล้านบาท?", "ans": 67113, "tol": 5, "unit": "ล้านบาท", "hints": ["เพดานเป็นบาท = 32% × 3,752,700", "พื้นที่เหลือ = เพดาน − ยอดคงค้าง"], "sol": "เพดาน = 0.32 × 3,752,700 = 1,200,864 ล้านบาท → พื้นที่เหลือ = 1,200,864 − 1,133,751 = <b>67,113 ล้านบาท</b> (สัดส่วนปัจจุบัน 30.21%) พื้นที่นี้น้อยเมื่อเทียบกับโครงการพักหนี้หรือประกันรายได้รอบหนึ่ง ซึ่งมักใช้หลายหมื่นถึงแสนล้านบาท", "traps": [{"v": 1200864, "msg": "นั่นคือเพดานทั้งหมด ต้องลบยอดคงค้างออก"}, {"v": 66.0, "msg": "ตอบเป็นล้านบาท ไม่ใช่เปอร์เซ็นต์"}]}, "n4": {"q": "สมมติหนี้สาธารณะต้นปี = 66% ของ GDP รัฐบาลขาดดุล 3.9% ของ GDP (และสมมติว่าหนี้เพิ่มเท่ากับส่วนขาดดุลพอดี) GDP ตามราคาตลาด (nominal) โต 4% หนี้ต่อ GDP สิ้นปีเป็นกี่เปอร์เซ็นต์? (ทศนิยม 1 ตำแหน่ง)", "ans": 67.2, "tol": 0.1, "unit": "%", "hints": ["ตัวตั้งใหม่ = หนี้เดิม + ขาดดุล (คิดเป็นสัดส่วนของ GDP ปีก่อน)", "ตัวหารใหม่ = GDP ปีก่อน × 1.04"], "sol": "(66 + 3.9) ÷ 1.04 = 69.9 ÷ 1.04 = <b>67.2%</b> สัญชาตญาณ: ตัวตั้งโตเพราะกู้เพิ่ม ตัวหารโตเพราะเศรษฐกิจโต ถ้าขาดดุลมากกว่าที่การเติบโต \"ละลาย\" หนี้ได้ (66% × 4% ≈ 2.6% ของ GDP) สัดส่วนจะขึ้น ปีงบ 2570 ขาดดุล 3.9% จึงทำให้สัดส่วนหนี้ขึ้นต่อ รายละเอียดเชิงลึกอยู่ใน F3", "traps": [{"v": 69.9, "msg": "ลืมหารด้วยการเติบโตของ GDP"}, {"v": 72.7, "msg": "คูณ 1.04 แทนการหาร"}]}, "n5": {"q": "ตัวอย่างสมมติ: ภาระหนี้ของรัฐบาล (ต้นเงิน + ดอกเบี้ยที่ต้องจ่ายจากงบ) ปีหนึ่ง 1,050,000 ล้านบาท ประมาณการรายได้ 3,000,000 ล้านบาท ถ้าเพดานสัดส่วนภาระหนี้ต่อรายได้ถูกขยายเป็น 50% ภาระหนี้เพิ่มได้อีกกี่ล้านบาทก่อนชนเพดาน?", "ans": 450000, "tol": 1, "unit": "ล้านบาท", "hints": ["สัดส่วนตอนนี้ = 1,050,000 ÷ 3,000,000 = 35%", "เพดานเป็นบาท = 50% × รายได้"], "sol": "เพดาน = 0.50 × 3,000,000 = 1,500,000 → เพิ่มได้ = 1,500,000 − 1,050,000 = <b>450,000 ล้านบาท</b> ตัวเลขนี้สมมติเพื่อฝึกคิด แต่สะท้อนประเด็นจริง: สัดส่วนนี้ชนเพดานเดิม 35% แล้ว คณะกรรมการนโยบายการเงินการคลังของรัฐจึงเสนอขยายเป็น 50% สศช. เตือนว่าควรเป็นการชั่วคราว เพราะยิ่งจ่ายหนี้มาก เงินเหลือไปลงทุนและบริการประชาชนยิ่งน้อย", "traps": [{"v": 1500000, "msg": "นั่นคือเพดานทั้งหมด ต้องลบภาระปัจจุบันออก"}, {"v": 15, "msg": "ตอบเป็นล้านบาท ไม่ใช่จุดเปอร์เซ็นต์"}]}}, "cards": [{"id": "F1-c1", "q": "ปีงบประมาณไทยเริ่ม-สิ้นสุดเมื่อไร?", "a": "1 ต.ค. – 30 ก.ย. ปีงบ 2570 = 1 ต.ค. 2569 – 30 ก.ย. 2570", "unit": "F1"}, {"id": "F1-c2", "q": "4 หน่วยงานที่กำหนดวงเงินงบประมาณและรายได้?", "a": "สำนักงบประมาณ · กระทรวงการคลัง (สศค.) · สศช. · ธปท.", "unit": "F1"}, {"id": "F1-c3", "q": "ลำดับวงจรงบประมาณ?", "a": "แผนการคลังระยะปานกลาง → กรอบวงเงิน (4 หน่วยงาน) → ครม. → สภาฯ 3 วาระ (105 วัน) → วุฒิสภา (20 วัน แก้ไม่ได้) → ใช้จ่าย (กรมบัญชีกลาง) → ตรวจสอบ (สตง.)", "unit": "F1"}, {"id": "F1-c4", "q": "กติกางบลงทุนกับส่วนขาดดุล?", "a": "งบลงทุนต้องไม่น้อยกว่าส่วนที่ขาดดุล (พ.ร.บ.วินัยฯ มาตรา 20) ปีงบ 2570: 789,171.5 > 788,000 ล้านบาท", "unit": "F1"}, {"id": "F1-c5", "q": "มาตรา 28 คืออะไร เพดานเท่าไร?", "a": "รัฐให้หน่วยงาน/สถาบันการเงินของรัฐทำโครงการแทนแล้วชดเชยภายหลัง ยอดคงค้างไม่เกิน 32% ของงบประมาณ (ณ มี.ค. 2569 = 30.21%)", "unit": "F1"}, {"id": "F1-c6", "q": "เพดานหนี้สาธารณะต่อ GDP และภาระหนี้ต่อรายได้?", "a": "หนี้/GDP ≤ 70% · ภาระหนี้/รายได้ เดิม ≤ 35% ครม. รับทราบข้อเสนอขยายเป็น 50% (9 ก.ย. 2568) ตรวจสถานะล่าสุด", "unit": "F1"}, {"id": "F1-law1", "q": "⚖️ ภาระตามมาตรา 28 คืออะไร และมีเพดานไหม?", "a": "พ.ร.บ.วินัยการเงินการคลัง 2561 ม.28: มาตรการที่ ครม. สั่งหน่วยงานรัฐทำแทนแล้วชดเชยภายหลัง ภาระค้างต้องไม่เกินเพดานเทียบงบ (32%; ใช้ 30.21% มี.ค. 69)", "unit": "F1"}], "cando": "อธิบายวงจรงบประมาณของไทยตั้งแต่แผนการคลังระยะปานกลางจนถึงการตรวจสอบ ระบุว่าหน่วยงานใดทำอะไร (สศค. สำนักงบประมาณ สบน. กรมบัญชีกลาง สศช. ธปท. สตง. รัฐสภา) ตรวจกรอบวินัยการคลัง (ขาดดุล งบลงทุนเทียบส่วนขาดดุล ภาระตามมาตรา 28 เพดานหนี้) ด้วยตัวเลขจริงปีงบ 2570 และเขียนบันทึกเสนอแหล่งเงินของมาตรการหนึ่งอย่างมีเหตุผล"};U.pre={"MA4": {"file": "MA4-ad-as-fiscal-policy.html", "secs": 7, "nq": 10, "nc": 10, "cardIds": ["MA4-c1", "MA4-c2", "MA4-c3", "MA4-c4", "MA4-c5", "MA4-c6", "MA4-c7", "MA4-c8", "MA4-c9", "MA4-c10"]}};ETC.initUnit(U);</script>
+</body></html>

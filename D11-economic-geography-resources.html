@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>D11 ภูมิศาสตร์เศรษฐกิจและทรัพยากร: ใครมีอะไร ใครต้องการอะไร</title><style>:root{--fs:17px;--bg:#fbfaf7;--card:#fff;--ink:#1f2328;--muted:#5b6470;--line:#e3e0d8;--accent:#005A8C;--accent2:#9A4A00;--ok:#007A55;--bad:#C62828;--soft:#eef4f8;--warn:#fff6e5;--btntext:#fff}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+a{color:var(--accent)}a:visited{color:var(--accent)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Sarabun","Thonburi","Leelawadee UI","Tahoma",system-ui,sans-serif;line-height:1.75}
+header.top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);padding:.5rem 1rem;display:flex;gap:.75rem;align-items:center;flex-wrap:wrap}
+header.top a{color:var(--accent);text-decoration:none;font-weight:600}
+header.top .sp{flex:1}
+main{max-width:860px;margin:0 auto;padding:1.25rem 1rem 5rem}
+h1{font-size:1.7rem;line-height:1.3;margin:.5rem 0}
+h2{font-size:1.3rem;margin-top:2.2rem;padding-top:.6rem;border-top:2px solid var(--line)}
+h3{font-size:1.08rem;margin-top:1.5rem}
+.en{color:var(--muted);font-style:italic}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem 1.1rem;margin:1rem 0}
+.case{background:var(--warn);border-left:5px solid var(--accent2)}
+.intuition{background:var(--soft);border-left:5px solid var(--accent)}
+.formula{background:#fff;border:2px dashed var(--accent);text-align:center;font-size:1.15rem;padding:.8rem;border-radius:10px;margin:1rem 0;font-family:"Cambria Math","STIX Two Math",serif}
+.sym{width:100%;border-collapse:collapse;margin:.5rem 0}
+.sym td,.sym th{border:1px solid var(--line);padding:.35rem .55rem;vertical-align:top}
+.sym th{background:#f4f2ec;text-align:left}
+.step{counter-increment:st;margin:.45rem 0;padding-left:2.1rem;position:relative}
+.step::before{content:counter(st);position:absolute;left:0;top:.1rem;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--accent);color:#fff;text-align:center;font-size:.85rem;line-height:1.5rem}
+.steps{counter-reset:st}
+.src{font-size:.85rem;color:var(--muted)}
+.flag{background:#fdecea;border-left:4px solid var(--bad);padding:.5rem .8rem;border-radius:6px;font-size:.92rem}
+.why{font-size:.9rem;color:var(--muted);border-left:3px solid var(--line);padding-left:.7rem}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--btntext);border-radius:8px;padding:.35rem .9rem;margin:.2rem .2rem .2rem 0}
+button.ghost{background:#fff;color:var(--accent)}
+button:disabled{opacity:.5;cursor:default}
+input[type=number],input[type=text],textarea,select{font:inherit;border:1px solid #bbb;border-radius:6px;padding:.3rem .5rem}
+textarea{width:100%;min-height:8rem}
+.q{margin:.6rem 0}
+.opts label{display:block;padding:.35rem .6rem;border:1px solid var(--line);border-radius:8px;margin:.3rem 0;cursor:pointer;background:#fff}
+.opts label:hover{background:#f6f8fa}
+.opts label.correct{border-color:var(--ok);background:#e8f5e9}
+.opts label.wrong{border-color:var(--bad);background:#ffebee}
+.fb{margin-top:.4rem;padding:.5rem .75rem;border-radius:8px;display:none}
+.fb.show{display:block}
+.fb.ok{background:#e8f5e9;border-left:4px solid var(--ok)}
+.fb.no{background:#ffebee;border-left:4px solid var(--bad)}
+.fb.info{background:var(--soft);border-left:4px solid var(--accent)}
+details{margin:.5rem 0}
+summary{cursor:pointer;color:var(--accent);font-weight:600}
+.done-row{display:flex;justify-content:flex-end;margin-top:.6rem}
+.done-row label{font-size:.9rem;color:var(--muted)}
+.terms{width:100%;border-collapse:collapse}
+.terms td,.terms th{border-bottom:1px solid var(--line);padding:.35rem .4rem;text-align:left;vertical-align:top}
+.pill{display:inline-block;font-size:.78rem;padding:.05rem .55rem;border-radius:999px;background:#eee;color:#333;margin-right:.3rem}
+.pill.M{background:#1f5f8b;color:#fff}.pill.W{background:#6c8ebf;color:#fff}.pill.A{background:#ccc}
+.bar{height:10px;background:#eee;border-radius:6px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--ok)}
+.sim{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.8rem;margin:1rem 0}
+.sim svg{width:100%;height:auto;display:block}
+.sim .ctrl{display:flex;flex-wrap:wrap;gap:.8rem 1.5rem;margin-top:.5rem;font-size:.92rem}
+.sim .ctrl label{display:flex;align-items:center;gap:.4rem}
+.toc{font-size:.95rem}
+.toc a{color:var(--accent)}
+.rubric td{font-size:.92rem}
+.small{font-size:.88rem}
+@media print{header.top,button{display:none}}
+.sim svg text{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+
+/* signaling: label each block type so the eye knows what kind of content it is */
+.case::before,.intuition::before,.formula::before{display:block;font-size:.75rem;font-weight:700;letter-spacing:.04em;margin-bottom:.3rem;font-family:"Sarabun","Thonburi",system-ui,sans-serif}
+.case::before{content:"📌 กรณีจริง (CASE)";color:var(--accent2)}
+.intuition::before{content:"💡 สัญชาตญาณ (INTUITION)";color:var(--accent)}
+.formula::before{content:"∑ สูตร (FORMULA)";color:var(--accent);text-align:left}
+.steps>b:first-child,.steps>p:first-child{display:block}
+h2{color:#173f5f}
+.card{box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.speak{border:none;background:none;color:var(--accent);padding:0 .2rem;margin:0;cursor:pointer;font-size:1rem}
+.tools{display:flex;gap:.3rem;align-items:center}
+.tools button{padding:.2rem .55rem}
+/* dark mode for night study: dark grey (not pure black) + desaturated light accents, all text >= 4.5:1 contrast (WCAG AA) */
+body.dark{--bg:#121417;--card:#1c2026;--ink:#e6e6e6;--muted:#b0b8c2;--line:#323843;--soft:#1a2733;--warn:#2b2416;--accent:#7CC4F0;--accent2:#F0B44C;--ok:#6FD3A0;--bad:#FF8A80;--btntext:#0d1b26}
+body.dark header.top{background:#1c2026}
+body.dark .formula,body.dark .opts label{background:#1c2026}
+body.dark .sym th{background:#232831}
+body.dark .opts label.correct{background:#173327}body.dark .opts label.wrong{background:#3a1f1f}
+body.dark .fb.ok{background:#173327}body.dark .fb.no{background:#3a1f1f}body.dark .fb.info{background:#1a2733}
+body.dark input,body.dark textarea,body.dark select{background:#121417;color:#e6e6e6;border-color:#4a515c}
+body.dark button.ghost,body.dark label.btn{background:#1c2026!important;color:var(--accent)!important}
+body.dark h2{color:#a9d6f5}
+body.dark .flag{background:#3a1f1f}
+body.dark .bar{background:#323843}
+body.dark .pill{background:#323843;color:#e6e6e6}body.dark .pill.M{background:#7CC4F0;color:#0d1b26}body.dark .pill.W{background:#4b7fa6;color:#fff}
+/* charts keep a light "paper" panel in dark mode so their colours stay readable */
+body.dark .sim{background:#eceae4;color:#1f2328;border-color:#4a515c}
+body.dark .sim .small,body.dark .sim b{color:#1f2328}
+body.dark .sim input{background:#fff;color:#1f2328}
+body.dark .sim button.ghost{background:#fff!important;color:#005A8C!important}
+@media (max-width:600px){html{font-size:calc(var(--fs) - 1px)}main{padding:.8rem .6rem 4rem}.formula{font-size:1rem}}
+.win{background:#eef7ee;border-left:5px solid var(--ok)}
+.win::before{content:"🎉 ความสำเร็จ (ACHIEVEMENTS)";display:block;font-size:.75rem;font-weight:700;color:var(--ok);margin-bottom:.3rem}
+body.dark .win{background:#1d3321}
+.persp{background:var(--card);border:1px solid var(--line,#ccc);border-left:5px solid var(--accent2);border-radius:8px;padding:.8rem 1rem;margin:1rem 0}
+.persp::before{content:"👥 หลายมุมมอง (PERSPECTIVES): รัฐ · ผู้ประกอบการ · NGO/องค์การระหว่างประเทศ";display:block;font-size:.75rem;font-weight:700;color:var(--accent2);margin-bottom:.3rem}
+.persp dl{display:grid;grid-template-columns:fit-content(40%) minmax(0,1fr);gap:.3rem .8rem;margin:0}.persp dt{font-weight:700}.persp dd{margin:0}
+
+/* hub hero + simple mode */
+.hero{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:.6rem}
+a.btn.big,.btn.big{display:inline-block;font-size:1.1rem;padding:.8rem 1.2rem;border-radius:12px;text-decoration:none;background:var(--accent);color:var(--btntext);font-weight:700}
+a.btn.big.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+body.simple main > :not(#today){display:none}
+body.simple main{display:flex;flex-direction:column;justify-content:center;min-height:70vh}
+body.simple #today{font-size:1.1rem;padding:2rem}
+/* fast-changing info tag */
+.live{display:inline-block;font-size:.78rem;font-weight:700;color:var(--accent2);border:1px solid var(--accent2);border-radius:999px;padding:.05rem .55rem;margin:.1rem .2rem;white-space:nowrap}
+.live::before{content:"⏳ ข้อมูลเปลี่ยนเร็ว · "}
+/* step-by-step mode */
+body.stepmode main{max-width:760px}
+body.stepmode .pg{display:none}
+body.stepmode .pg.on{display:block;animation:pgin .18s ease-out;max-height:var(--pgH,70vh);overflow-y:auto;overflow-x:hidden}
+html:has(body.stepmode),body.stepmode{overflow:hidden;height:100%}
+body.stepmode main.measuring .pg{display:block!important;visibility:hidden;position:absolute;left:-9999px;width:var(--pgW,min(760px,100vw - 32px))}
+body.stepmode .pg.scrolly{box-shadow:inset 0 -14px 10px -10px rgba(0,0,0,.18)}
+@keyframes pgin{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){body.stepmode .pg.on{animation:none}}
+.stepnav{display:none}
+body.stepmode .stepnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;gap:.6rem;align-items:center;justify-content:center;padding:.6rem;background:var(--card);border-top:1px solid var(--line)}
+body.stepmode{padding-bottom:70px}
+.stepnav button{font-size:1.05rem;padding:.6rem 1.2rem}
+.stepnav .bar{flex:0 1 260px;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.stepnav .bar i{display:block;height:100%;background:var(--accent)}
+.pg.cover .startbtn{margin-top:1rem}
+.live-links{font-size:.8rem;white-space:nowrap}.live-links a{margin-left:.35rem;text-decoration:none;border-bottom:1px dotted var(--accent)}
+.hist{background:var(--card);border:1px solid var(--line);border-left:5px solid #7A5C99;border-radius:8px;padding:.8rem 1rem;margin:1rem 0}
+.hist::before{content:"📜 บริบทประวัติศาสตร์ (HISTORY)";display:block;font-size:.75rem;font-weight:700;color:#7A5C99;margin-bottom:.3rem}
+body.dark .hist{border-left-color:#C3A6E0}body.dark .hist::before{color:#C3A6E0}
+.worked{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:8px;padding:.8rem 1rem;margin:1rem 0}
+.worked::before{content:"✅ มาตรการที่ได้ผล และเงื่อนไขที่ทำให้ได้ผล (WHAT WORKED)";display:block;font-size:.75rem;font-weight:700;color:var(--ok);margin-bottom:.3rem}
+/* recap page */
+.tabs{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.6rem}
+.tab{background:transparent;color:var(--accent)}.tab.on{background:var(--accent);color:var(--btntext)}
+table.recap{width:100%;border-collapse:collapse}table.recap td,table.recap th{border-bottom:1px solid var(--line);padding:.35rem .4rem;vertical-align:top;text-align:left}
+table.recap.hide tr:not(:first-child) td.ans{color:transparent;text-shadow:none;cursor:pointer;background:repeating-linear-gradient(45deg,var(--line),var(--line) 4px,transparent 4px,transparent 8px)}
+table.recap.hide tr:not(:first-child) td.ans *{visibility:hidden}
+table.recap.hide tr.show td.ans{color:inherit;background:none}table.recap.hide tr.show td.ans *{visibility:visible}
+.pill.ok{background:var(--ok);color:var(--btntext)}.pill.mid{background:var(--accent2);color:var(--btntext)}.pill.no{background:transparent;color:var(--muted);border:1px solid var(--muted)}
+ul.stat li.muted{color:var(--muted)}ul.keys li{margin:.4rem 0}
+.gate{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:1rem}
+.gate .card{max-width:560px;background:var(--card)}
+body.gated{overflow:hidden}
+.locked{color:var(--muted)}.lockbar{margin:.3rem 0 .8rem}
+.pill.ready{background:#e8f5e9;color:#1b5e20}body.dark .pill.ready{background:#1d3321;color:#6FD3A0}
+/* journey / skill tree */
+main.wide{max-width:1200px}
+.treewrap{overflow:auto;border-radius:14px;margin:1rem 0;max-height:75vh;box-shadow:0 2px 14px rgba(0,0,0,.25)}
+.treewrap svg{display:block}
+.node:focus circle{stroke:#F0B44C;stroke-width:3}
+.rank{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center;background:linear-gradient(120deg,#1d2a3a,#2b2140);color:#eef2f7;border:0}
+.rank .small,.rank .muted{color:#cfd8e3}.rank .rkname{font-size:1.4rem;font-weight:700;color:#F0B44C}.rank .bar{flex:1 1 200px}
+.dot{display:inline-block;width:.8rem;height:.8rem;border-radius:50%;vertical-align:middle;border:1px solid #888}
+.dot.d0{background:#3a3f4b}.dot.d1{background:#565d6b}.dot.d2{background:#7CC4F0}.dot.d3{background:#F0B44C}.dot.d4{background:#6FD3A0}
+.rank .bar{background:rgba(255,255,255,.15)}.rank .bar i{background:#F0B44C}
+.node{outline:none}
+img.cflag{height:.95em;width:1.27em;object-fit:cover;vertical-align:-.1em;border:1px solid var(--line);border-radius:2px;margin-right:.2em}
+.more{background:var(--card);border:1px dashed var(--accent);border-radius:8px;padding:.8rem 1rem;margin:1rem 0}
+.more::before{content:"📺 สื่อเสริม (ออนไลน์ · ไม่บังคับ)";display:block;font-size:.75rem;font-weight:700;color:var(--accent);margin-bottom:.3rem}
+figure.viz{margin:1rem 0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.6rem}
+figure.viz svg{width:100%;height:auto;display:block}
+figure.viz figcaption{font-size:.85rem;color:var(--muted);margin-top:.3rem}
+svg.map .sea{fill:#d7e8f3}svg.map .land{fill:#e8e1cf;stroke:#a89a7a;stroke-width:.6}svg.map .land.hl{fill:#f2c46d;stroke:#9A4A00;stroke-width:1}svg.map .land.hl2{fill:#005A8C}
+svg.map .route{fill:none;stroke:#C62828;stroke-width:3;stroke-linejoin:round}svg.map .route.alt{stroke:#9A4A00;stroke-width:2;stroke-dasharray:6 5}svg.map .route.kra{stroke:#7A5C99;stroke-width:4;stroke-dasharray:3 3}
+svg.map .mk{fill:#C62828;stroke:#fff;stroke-width:1.5}svg.map .mk.alt{fill:#9A4A00}svg.map .mk.sg{fill:#005A8C}svg.map .mknum{fill:#fff;font-size:10px;font-weight:700;text-anchor:middle}
+svg.map .lb{font-size:13px;font-weight:700;fill:#1f2328;paint-order:stroke;stroke:#fff;stroke-width:3px}svg.map .lb.s{font-size:11px;font-weight:600}svg.map .lb.b{font-size:15px}svg.map .lb.sea{font-size:12px;font-style:italic;fill:#4a6a85;font-weight:400}
+body.dark svg.map .sea{fill:#1b2a38}body.dark svg.map .land{fill:#3a3a33;stroke:#6b6450}body.dark svg.map .lb{fill:#e6e6e6;stroke:#121417}body.dark svg.map .lb.sea{fill:#8fb3cf}
+.sim svg text:not([fill]),.vt text:not([fill]){fill:var(--ink)}
+body.dark .sim svg text:not([fill]),body.dark .sim .vt text:not([fill]){fill:#1f2328}
+body.dark svg.map .land.hl{fill:#9a7a2e;stroke:#F0B44C}body.dark svg.map .land.hl2{fill:#7CC4F0}
+svg.tl .axis{stroke:var(--muted);stroke-width:3}svg.tl .stem{stroke:var(--line);stroke-width:1.5}svg.tl .yr{font-size:14px;font-weight:700;text-anchor:middle}svg.tl .ev{font-size:11px;fill:var(--ink);text-anchor:middle}svg.tl .lg{font-size:12px;fill:var(--ink)}
+
+body.stepmode .cont::before{opacity:.6}
+.live{white-space:normal}
+body.stepmode .sim svg,body.stepmode figure.viz svg{max-height:38vh}body.stepmode .toc{margin-top:0}
+/* D36 who gains / who loses lens */
+.gl{background:var(--card);border:1px solid var(--line);border-left:5px solid #B8860B;border-radius:8px;padding:.8rem 1rem;margin:1rem 0}
+.gl::before{content:"⚖️ ใครได้ ใครเสีย (WHO GAINS, WHO LOSES)";display:block;font-size:.75rem;font-weight:700;color:#8A6400;margin-bottom:.3rem}
+body.dark .gl{border-left-color:#E0B84A}body.dark .gl::before{color:#E0B84A}
+.gl table{width:100%}
+
+body.dark figure text[fill="#222"],body.dark figure text[fill="#333"],body.dark figure text[fill="#555"],body.dark figure text[fill="#666"],body.dark figure text[fill="#777"],body.dark figure text[fill="#173f5f"],body.dark figure text[fill="#1f5f8b"]{fill:var(--ink)}
+@media(max-width:560px){.persp dl{grid-template-columns:minmax(0,1fr);gap:.1rem}.persp dd{margin-bottom:.45rem}}
+@media(max-width:900px){main table{display:block;overflow-x:auto;max-width:100%}}
+select{max-width:100%}
+main{overflow-wrap:break-word}.sim .ctrl label{max-width:100%;flex-wrap:wrap}.sim .ctrl select{min-width:0;max-width:100%}
+body.dark .sim .sym th{background:#f4f2ec;color:#1f2328}body.dark .sim select{background:#fff;color:#1f2328}
+.law{background:var(--card);border:1px solid var(--line);border-left:5px solid #37474F;border-radius:8px;padding:.8rem 1rem;margin:1rem 0}
+.law::before{content:"⚖️ ฐานอำนาจตามกฎหมาย (LEGAL BASIS)";display:block;font-size:.75rem;font-weight:700;color:#37474F;margin-bottom:.3rem}
+body.dark .law{border-left-color:#90A4AE}body.dark .law::before{color:#B0BEC5}
+.law dl{display:grid;grid-template-columns:fit-content(34%) minmax(0,1fr);gap:.2rem .7rem;margin:.2rem 0}.law dt{font-weight:700}.law dd{margin:0}
+@media(max-width:560px){.law dl{grid-template-columns:minmax(0,1fr);gap:.1rem}.law dd{margin-bottom:.45rem}}
+a.srcchip{display:inline-block;font-size:.78rem;padding:.05rem .45rem;border:1px solid var(--line);border-radius:999px;text-decoration:none;white-space:nowrap}
+table.recap tr.grp td{background:var(--line);font-weight:700;font-size:.85rem}
+.agmap.hide li .ans{color:transparent;background:repeating-linear-gradient(45deg,var(--line),var(--line) 4px,transparent 4px,transparent 8px);cursor:pointer}
+.agmap.hide li.show .ans{color:inherit;background:none}
+
+.ckgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.6rem}.ckgrid .law{margin:.3rem 0;font-size:.9rem}.ckgrid .law dl{grid-template-columns:minmax(0,1fr)}.ckset summary{cursor:pointer}
+
+/* D49 phones/tablets/landscape: compact header (tools fold behind ⚙️) */
+#btn-more{display:none}
+@media (max-width:900px), (max-height:500px){
+  header.top{padding:.35rem .6rem;gap:.4rem}
+  header.top button,header.top label.btn{padding:.3rem .55rem;min-height:36px}
+  #btn-more{display:inline-block}
+  header.top:not(.open) > button:not(#btn-more),header.top:not(.open) > label.btn,
+  header.top:not(.open) .tools > :not(#btn-step){display:none}
+  header.top.open .tools,header.top.open > button,header.top.open > label.btn{display:inline-flex;flex-wrap:wrap;gap:.4rem}
+  body.stepmode .stepnav{gap:.45rem;padding:.5rem .6rem}
+  .stepnav button{white-space:nowrap;padding:.55rem .8rem;font-size:1rem}
+  .stepnav .bar{flex:1 1 auto;min-width:40px}
+  #pg-n{white-space:nowrap}
+}
+@media (pointer:coarse){main input[type=checkbox],main input[type=radio]{width:1.25rem;height:1.25rem;vertical-align:-.2rem}}
+
+/* D52–D54 focus tiers + skill profile */
+.tier{display:inline-block;min-width:1.3em;padding:0 .3em;border-radius:6px;font-size:.85em;font-weight:700;text-align:center;line-height:1.4;border:1px solid var(--line)}
+.tier.t1{background:var(--accent);color:var(--btntext,#fff);border-color:var(--accent)}
+.tier.t2{color:var(--accent);border-color:var(--accent)}
+.tier.t3{color:var(--muted)}
+.tier.t4{color:var(--muted);border-style:dashed}
+.skrow{display:flex;align-items:center;gap:.6rem;margin:.45rem 0 0}
+.skname{width:38%}
+.skbar{flex:1;position:relative;overflow:visible}
+.skbar .past{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--muted);transform:translateX(-1px)}
+.sknum{width:4.2rem;text-align:right}
+.skdet{margin:0 0 .2rem 38%;padding-left:.6rem;opacity:.8;font-size:.78rem}
+@media (max-width:600px){.skname{width:44%}.skdet{margin-left:44%}}
+.tier.lt{background:none;color:var(--accent);border:1px dashed var(--accent)}
+
+.nextrec{max-width:860px;margin:-3.5rem auto 2rem;padding:0 1rem}
+body.stepmode .nextrec{display:none}
+body.dark svg text[data-dk],body.dark svg text[data-dk] tspan{fill:var(--ink)}
+
+/* D57 constellation map */
+.jmain{padding-top:.6rem;padding-bottom:1rem}
+.jmain .rank{padding:.5rem .9rem;margin-bottom:.5rem}.jmain .rank .rkname{font-size:1.15rem}
+.treewrap{position:relative;overflow:auto;border-radius:16px;margin:.4rem 0;max-height:none;background:#080a17;box-shadow:0 4px 24px rgba(10,8,40,.45)}
+.treewrap.zoomed{cursor:grab}.treewrap.grab{cursor:grabbing;user-select:none}
+.treewrap svg{display:block;margin:0 auto}
+.treewrap .node{cursor:pointer;outline:none}
+.treewrap .node:focus-visible circle:nth-child(2),.treewrap .node.sel circle:nth-child(2){stroke:#fff;stroke-width:2}
+.treewrap .node:hover{filter:brightness(1.25)}
+.treewrap .ln.on{stroke:#ffe7a3;opacity:.9;stroke-width:1.4}
+.tctl{position:absolute;top:8px;right:8px;display:flex;gap:4px;z-index:2}
+.tctl button{background:rgba(20,24,50,.75);color:#f1e7c8;border:1px solid rgba(233,214,161,.35);min-width:2rem;padding:.15rem .4rem}
+.tleg{margin:.2rem 0 0;color:var(--muted)}
+#info.pop{position:absolute;z-index:3;width:min(320px,80%);margin:0;background:rgba(24,22,48,.96);color:#eef0fa;border:1px solid rgba(233,214,161,.45);box-shadow:0 6px 30px rgba(0,0,0,.5)}
+#info.pop .small{color:#cfd3e6}
+#info.sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;margin:0;border-radius:16px 16px 0 0;max-height:55vh;overflow:auto;background:rgba(24,22,48,.98);color:#eef0fa;border:1px solid rgba(233,214,161,.45)}
+#info.sheet .small{color:#cfd3e6}
+#info .x{float:right;background:transparent;color:inherit;border:0;font-size:1rem;padding:0 .2rem;min-width:0}
+.jabout{margin-top:.3rem}
+@keyframes twk{0%,100%{opacity:.25}50%{opacity:.95}}
+@keyframes pls{0%,100%{opacity:.35}50%{opacity:.95}}
+.treewrap .tw{animation:twk 4s ease-in-out infinite}.treewrap .tw1{animation-duration:5.5s;animation-delay:1s}.treewrap .tw2{animation-duration:7s;animation-delay:2.2s}
+.treewrap .pulse{animation:pls 3s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.treewrap .tw,.treewrap .pulse{animation:none}}
+
+.treebox{position:relative}
+</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#005A8C"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js")</script></head>
+<body>
+<script>/* Econ-Trade Course common runtime. Offline, no dependencies. */
+var ETC = (function(){
+  var KEY = 'etc.v1';
+  var INTERVALS = [0, 1, 3, 7, 21, 60]; // days for Leitner boxes 1..5 (index = box)
+  function blank(){ return {v:1, units:{}, cards:{}, diag:null, log:[], set:{}}; }
+  function load(){
+    try { var s = JSON.parse(localStorage.getItem(KEY)); return (s && s.v===1) ? s : blank(); }
+    catch(e){ return blank(); }
+  }
+  var S = load();
+  var storageOK = true;
+  function save(){
+    S.t = Date.now();
+    try { localStorage.setItem(KEY, JSON.stringify(S)); }
+    catch(e){ storageOK = false; warnStorage(); }
+    fileQueue();
+  }
+  /* ---------- linked save file (D48): File System Access API, desktop Chrome/Edge only ---------- */
+  var FH = null, fhOK = false, fhTimer = null;
+  var fsSupported = typeof window.showSaveFilePicker === 'function';
+  function idb(fn){
+    try {
+      var rq = indexedDB.open('etc-file', 1);
+      rq.onupgradeneeded = function(){ rq.result.createObjectStore('h'); };
+      rq.onsuccess = function(){ fn(rq.result); };
+      rq.onerror = function(){};
+    } catch(e){}
+  }
+  function idbPut(h){ idb(function(db){ var tx=db.transaction('h','readwrite'); if (h) tx.objectStore('h').put(h,'save'); else tx.objectStore('h').delete('save'); }); }
+  function idbGet(cb){ idb(function(db){ var r=db.transaction('h').objectStore('h').get('save'); r.onsuccess=function(){ cb(r.result||null); }; r.onerror=function(){ cb(null); }; }); }
+  function fileQueue(){
+    if (!FH || !fhOK) return;
+    clearTimeout(fhTimer); fhTimer = setTimeout(fileWrite, 1500);
+  }
+  function fileWrite(){
+    if (!FH || !fhOK) return Promise.resolve();
+    return FH.createWritable().then(function(w){
+      return w.write(JSON.stringify(S, null, 1)).then(function(){ return w.close(); });
+    }).then(function(){ fileLabel('ok'); })
+      .catch(function(){ fhOK = false; fileLabel('need'); });
+  }
+  function fileRead(){
+    return FH.getFile().then(function(f){ return f.text(); }).then(function(txt){
+      if (!txt.trim()) return null;
+      var d = JSON.parse(txt); return (d && d.v===1) ? d : null;
+    }).catch(function(){ return null; });
+  }
+  function fileSync(){
+    // pull: merge the file into this browser, then push the merged state back
+    return fileRead().then(function(d){
+      var changed = false;
+      if (d && (d.t||0) !== (S.t||0)) {
+        var before = JSON.stringify(S);
+        S = merge(S, d);
+        if (d.set) S.set = Object.assign({}, d.set, S.set);
+        if (d.recap && !S.recap) S.recap = d.recap;
+        changed = JSON.stringify(S) !== before;
+        try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){}
+      }
+      return fileWrite().then(function(){ return changed; });
+    });
+  }
+  function fileLabel(st){
+    var b = document.getElementById('btn-file'); if (!b) return;
+    if (st==='ok'){ b.textContent='📁 ✓'; b.title='บันทึกลงไฟล์อัตโนมัติอยู่ ('+(FH&&FH.name)+') — คลิกเพื่อเปลี่ยนไฟล์/เลิกเชื่อม'; }
+    else if (st==='need'){ b.textContent='📁 กดเพื่อเชื่อมไฟล์ต่อ'; b.title='เบราว์เซอร์ต้องขออนุญาตเขียนไฟล์ใหม่ทุกครั้งที่เปิด — คลิกครั้งเดียว'; }
+    else { b.textContent='📁 ไฟล์เซฟ'; b.title='เชื่อมไฟล์เซฟ (save file) — ความก้าวหน้าจะถูกเขียนลงไฟล์ .json อัตโนมัติ ย้ายไปเครื่องอื่นได้'; }
+  }
+  function fileLink(){
+    var opts = {suggestedName:'econ-course-save.json', types:[{description:'Econ course save', accept:{'application/json':['.json']}}]};
+    var pick = (window.confirm('มีไฟล์เซฟอยู่แล้วหรือไม่?\n\nOK = เปิดไฟล์เซฟเดิม (เช่น ที่ย้ายมาจากเครื่องอื่น)\nCancel = สร้างไฟล์เซฟใหม่')
+      ? window.showOpenFilePicker({types:opts.types}).then(function(a){ return a[0]; })
+      : window.showSaveFilePicker(opts));
+    return pick.then(function(h){
+      return h.requestPermission({mode:'readwrite'}).then(function(p){
+        if (p!=='granted') throw new Error('denied');
+        FH = h; fhOK = true; idbPut(h);
+        return fileSync();
+      });
+    }).then(function(changed){
+      alertBox('เชื่อมไฟล์เซฟแล้ว: '+FH.name+(changed?' — รวมความก้าวหน้าจากไฟล์แล้ว หน้าจะโหลดใหม่':''));
+      if (changed) setTimeout(function(){ location.reload(); }, 1200);
+    }).catch(function(e){ if (e && e.name!=='AbortError') alertBox('เชื่อมไฟล์ไม่สำเร็จ'); });
+  }
+  function fileClick(){
+    if (FH && !fhOK){
+      return FH.requestPermission({mode:'readwrite'}).then(function(p){
+        if (p!=='granted') return;
+        fhOK = true; return fileSync().then(function(changed){
+          fileLabel('ok');
+          if (changed){ alertBox('รวมความก้าวหน้าจากไฟล์แล้ว — หน้าจะโหลดใหม่'); setTimeout(function(){ location.reload(); }, 1200); }
+        });
+      }).catch(function(){ fileLabel('need'); });
+    }
+    if (FH && fhOK){
+      if (window.confirm('ตอนนี้บันทึกลงไฟล์ '+FH.name+' อยู่\n\nOK = เลือกไฟล์อื่น\nCancel = ปิด (ไม่เปลี่ยนอะไร)')) return fileLink();
+      return;
+    }
+    return fileLink();
+  }
+  function fileInit(){
+    if (!fsSupported) return;
+    idbGet(function(h){
+      if (!h) return;
+      if (typeof h.queryPermission !== 'function') return;
+      FH = h;
+      h.queryPermission({mode:'readwrite'}).then(function(p){
+        if (p==='granted'){ fhOK = true; fileSync().then(function(ch){ if (ch) location.reload(); }); }
+        else fileLabel('need');
+      }).catch(function(){ fileLabel('need'); });
+    });
+  }
+  function warnStorage(){
+    var el = document.getElementById('storage-warn');
+    if (el) el.style.display = 'block';
+  }
+  function u(id){ if(!S.units[id]) S.units[id] = {secs:{}, mcq:{}, num:{}, text:{}, rub:{}, started:Date.now()}; return S.units[id]; }
+  function today(){ var d=new Date(); d.setHours(0,0,0,0); return d.getTime(); }
+  function addDays(t,n){ return t + n*86400000; }
+  function logStudy(kind){ S.log.push([Date.now(), kind]); if (S.log.length>2000) S.log = S.log.slice(-2000); }
+
+  /* ---------- backup ---------- */
+  function exportData(){
+    var txt = JSON.stringify(S, null, 1);
+    var d = new Date(), p2 = function(n){ return (n<10?'0':'')+n; };
+    var name = 'econ-course-backup-' + d.getFullYear() + '-' + p2(d.getMonth()+1) + '-' + p2(d.getDate()) + '-' + p2(d.getHours()) + p2(d.getMinutes()) + '.json';
+    var blob = new Blob([txt], {type:'application/json'});
+    // phones: offer the share sheet (Drive, LINE, email...) when the browser supports sharing files
+    var mobile = /Android|iPhone|iPad/i.test(navigator.userAgent);
+    if (mobile && navigator.canShare) {
+      try {
+        var f = new File([txt], name, {type:'application/json'});
+        if (navigator.canShare({files:[f]})) {
+          navigator.share({files:[f], title:name}).catch(function(e){ if (e && e.name!=='AbortError') download(); });
+          return;
+        }
+      } catch(e){}
+    }
+    download();
+    function download(){
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = name;
+      document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); }, 100);
+    }
+  }
+  function merge(into, from){
+    // keep the "more progressed" value: union of keys, newer card schedules win
+    Object.keys(from.units||{}).forEach(function(k){
+      var a = into.units[k] || {secs:{},mcq:{},num:{},text:{},rub:{}}, b = from.units[k];
+      ['secs','mcq','num','text','rub'].forEach(function(f){
+        a[f] = a[f] || {};
+        Object.keys(b[f]||{}).forEach(function(x){ if (a[f][x]===undefined || a[f][x]==='' ) a[f][x] = b[f][x]; });
+      });
+      a.started = Math.min(a.started||Infinity, b.started||Infinity);
+      into.units[k] = a;
+    });
+    Object.keys(from.cards||{}).forEach(function(k){
+      var a = into.cards[k], b = from.cards[k];
+      if (!a || (b.last||0) > (a.last||0)) into.cards[k] = b;
+    });
+    if (from.floor) { into.floor = into.floor || {}; Object.keys(from.floor).forEach(function(k){ into.floor[k] = Math.max(into.floor[k]||0, from.floor[k]); }); }
+    if (from.diag && (!into.diag || (from.diag.t||0) > (into.diag.t||0))) into.diag = from.diag;
+    into.log = (into.log||[]).concat(from.log||[]).sort(function(x,y){return x[0]-y[0];});
+    return into;
+  }
+  function applyImport(data, label){
+    choose('นำเข้า '+label, 'จะใช้ข้อมูลนี้อย่างไร?', [
+      ['🔀 รวมกับของเดิม (merge)', function(){ S = merge(load(), data); done(); }],
+      ['↩️ แทนที่ของเดิมด้วยข้อมูลนี้ (replace)', function(){ var keep = S.set; S = data; if (!S.set) S.set = keep; done(); }],
+      ['ยกเลิก', null]]);
+    function done(){ save(); alertBox('นำเข้าข้อมูลสำเร็จ (Import OK) — หน้าจะโหลดใหม่'); setTimeout(function(){ location.reload(); }, 900); }
+  }
+  function importData(file){
+    var r = new FileReader();
+    r.onload = function(){
+      try {
+        var data = JSON.parse(r.result);
+        if (!data || data.v!==1) throw new Error('bad');
+        applyImport(data, 'ไฟล์ '+file.name);
+      } catch(e){ alertBox('ไฟล์ไม่ถูกต้อง (invalid backup file)'); }
+    };
+    r.readAsText(file);
+  }
+  /* ---------- progress code (D50): copy/paste text instead of a file ---------- */
+  function b64(bytes){ var s=''; for (var i=0;i<bytes.length;i+=0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i,i+0x8000)); return btoa(s); }
+  function unb64(t){ var s=atob(t), a=new Uint8Array(s.length); for (var i=0;i<s.length;i++) a[i]=s.charCodeAt(i); return a; }
+  function makeCode(){
+    var d = JSON.parse(JSON.stringify(S)); if (d.log && d.log.length > 400) d.log = d.log.slice(-400);
+    var bytes = new TextEncoder().encode(JSON.stringify(d));
+    if (typeof CompressionStream === 'function') {
+      var cs = new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'));
+      return new Response(cs).arrayBuffer().then(function(buf){ return 'ETCZ1.' + b64(new Uint8Array(buf)); });
+    }
+    return Promise.resolve('ETC1.' + b64(bytes));
+  }
+  function readCode(code){
+    code = (code||'').replace(/\s+/g,'');
+    var m = /^(ETCZ1|ETC1)\.(.+)$/.exec(code); if (!m) return Promise.reject(new Error('format'));
+    var bytes = unb64(m[2]), p;
+    if (m[1]==='ETCZ1') {
+      if (typeof DecompressionStream !== 'function') return Promise.reject(new Error('old'));
+      p = new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    } else p = Promise.resolve(new TextDecoder().decode(bytes));
+    return p.then(function(t){ var d = JSON.parse(t); if (!d || d.v!==1) throw new Error('bad'); return d; });
+  }
+  /* ---------- short code (D51): ~43 characters = level of each unit only ----------
+     level 0 none · 1 started · 2 ≥50% · 3 ≥80% (unlocks next) · 4 ≥90% done.
+     Units are packed base-5 into a big number, written in Crockford base32 (no I L O U),
+     plus a version letter and a check character. Append new units to a new list and bump the version. */
+  var SC_UNITS = {A: 'R1,Q1,M0,M1,M2,Q2,MA1,M3,MA2,T1,D1,D11,D14,M4,M5,M6,D15,F4,F5,PF1,PF2,B1,B6,B7,PF3,PF4,PF5,PF6,PF7,PF8,MA3,D12,MA4,F6,MA5,MA6,Q3,Q4,Q5,T2,T3,T4,G2,G4,G5,T5,F1,F2,F3,T6,T7,T11,T12,T8,K1,K2,K3,K4,D13,T9,T10,D2,D10,D3,D4,B2,G1,G3,D5,D6,D7,B3,B4,D8,D9,B5,C1,P1,P2,P3,P4,MA7,Q6,X1,X2,X3,X4'.split(',')};
+  SC_UNITS.B = SC_UNITS.A.concat('MK1,MK2,MK3,MK4,MK5,MK6,B8,F7,PF9'.split(','));   // D58: marketing track + B8 + F7 + PF9 appended
+  var SC_CUR = 'B', B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  function lvl(p){ return p >= 0.9 ? 4 : p >= 0.8 ? 3 : p >= 0.5 ? 2 : p > 0 ? 1 : 0; }
+  function scCheck(body){ var c = 0; for (var i = 0; i < body.length; i++) c = (c * 7 + B32.indexOf(body[i]) + i) % 32; return B32[c]; }
+  function makeShort(built){
+    var ids = SC_UNITS[SC_CUR], n = 0n;
+    for (var i = ids.length - 1; i >= 0; i--) {
+      var id = ids[i], p = built && built[id] ? unitProgress(id, built[id]) : (S.floor && S.floor[id] ? FLOOR[S.floor[id]] : 0);
+      n = n * 5n + BigInt(lvl(p));
+    }
+    var out = ''; var len = Math.ceil(ids.length * Math.log2(5) / 5);
+    for (var k = 0; k < len; k++) { out += B32[Number(n % 32n)]; n = n / 32n; }
+    var body = SC_CUR + out; return body + scCheck(body);
+  }
+  function readShort(code){
+    code = (code||'').toUpperCase().replace(/[\s\-_.]/g,'').replace(/[IL]/g,'1').replace(/O/g,'0');
+    var ver = code[0], ids = SC_UNITS[ver]; if (!ids) return null;
+    var len = Math.ceil(ids.length * Math.log2(5) / 5);
+    if (code.length !== len + 2) return null;
+    var body = code.slice(0, -1); if (scCheck(body) !== code.slice(-1)) return null;
+    var n = 0n; for (var k = len; k >= 1; k--) { var v = B32.indexOf(body[k]); if (v < 0) return null; n = n * 32n + BigInt(v); }
+    var lv = {}; ids.forEach(function(id){ var v = Number(n % 5n); n = n / 5n; if (v) lv[id] = v; });
+    return lv;
+  }
+  function groupCode(c){ return c.replace(/(.{8})(?=.)/g, '$1-'); }
+  function exportShort(){
+    var built = (typeof BUILT !== 'undefined') ? BUILT : null;
+    if (!built) {
+      choose('🔢 รหัสสั้น', 'รหัสสั้นสร้างได้ที่หน้าหลัก (Hub) เพราะต้องดูความก้าวหน้าของทุกบทพร้อมกัน', [
+        ['ไปหน้าหลัก', function(){ location.href = 'index.html'; }], ['ปิด', null]]);
+      return;
+    }
+    var code = groupCode(makeShort(built));
+    var ta = codeBox(true); ta.rows = 2; ta.style.fontSize = '1.1rem'; ta.value = code;
+    choose('🔢 รหัสสั้น (short code)', 'เก็บระดับความก้าวหน้าของทุกบท (ปลดล็อก แถบความคืบหน้า) แต่ไม่รวมคำตอบที่เขียนและบัตรทบทวน — ถ้าต้องการครบ ใช้ไฟล์หรือรหัสเต็ม', [
+      ['📋 คัดลอก', function(){ copyText(ta); }, true], ['ปิด', null]], ta);
+  }
+  function applyShort(lv){
+    var n = Object.keys(lv).length;
+    choose('🔢 นำเข้ารหัสสั้น', 'พบความก้าวหน้า '+n+' บท ระบบจะยกระดับบทเหล่านี้ขึ้นอย่างน้อยเท่าในรหัส (ของที่มีอยู่ไม่หาย)', [
+      ['⬆ นำเข้า', function(){
+        S.floor = S.floor || {};
+        Object.keys(lv).forEach(function(id){ S.floor[id] = Math.max(S.floor[id]||0, lv[id]); });
+        save(); alertBox('นำเข้าแล้ว — หน้าจะโหลดใหม่'); setTimeout(function(){ location.reload(); }, 900);
+      }], ['ยกเลิก', null]]);
+  }
+  function codeBox(ro){
+    var ta = document.createElement('textarea'); ta.rows = 5; ta.style.cssText = 'width:100%;font-family:monospace;font-size:.8rem;word-break:break-all';
+    if (ro) ta.readOnly = true; else ta.placeholder = 'รหัสสั้น เช่น A1B2C3-… หรือรหัสเต็ม ETCZ1.…';
+    return ta;
+  }
+  function copyText(ta){
+    var t = ta.value;
+    function legacy(){ ta.focus(); ta.select(); var ok=false; try { ok = document.execCommand('copy'); } catch(e){} alertBox(ok ? 'คัดลอกแล้ว ✓' : 'กดค้างที่รหัส → เลือกทั้งหมด → คัดลอก'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ alertBox('คัดลอกแล้ว ✓ นำไปวางในโน้ต/LINE/อีเมลได้'); }, legacy);
+    else legacy();
+  }
+  function exportCode(){
+    makeCode().then(function(code){
+      var ta = codeBox(true); ta.value = code;
+      choose('📋 รหัสความก้าวหน้า (progress code)', 'คัดลอกรหัสนี้ไปเก็บ (เช่น ส่ง LINE ถึงตัวเอง) แล้วไปที่เครื่องอื่น → ⬆ Import → วางรหัส · ยาว '+code.length.toLocaleString()+' ตัวอักษร', [
+        ['📋 คัดลอกรหัส', function(){ copyText(ta); }, true],
+        ['ปิด', null]], ta);
+    });
+  }
+  function importCode(){
+    var ta = codeBox(false);
+    choose('📋 ใส่รหัสความก้าวหน้า', 'พิมพ์รหัสสั้น หรือวางรหัสเต็มที่คัดลอกมาจากอีกเครื่อง แล้วกดนำเข้า', [
+      ['⬆ นำเข้ารหัสนี้', function(){
+        var lv = readShort(ta.value); if (lv) return applyShort(lv);
+        if (ta.value.replace(/[\s-]/g,'').length < 60) return alertBox('รหัสสั้นไม่ถูกต้อง ลองตรวจตัวอักษรอีกครั้ง');
+        readCode(ta.value).then(function(d){ applyImport(d, 'รหัสความก้าวหน้า'); })
+          .catch(function(e){ alertBox(e && e.message==='old' ? 'เบราว์เซอร์นี้เก่าเกินไปสำหรับรหัสแบบย่อ ลองใช้ไฟล์แทน' : 'รหัสไม่ถูกต้องหรือคัดลอกไม่ครบ'); });
+      }],
+      ['ยกเลิก', null]], ta);
+    setTimeout(function(){ ta.focus(); }, 50);
+  }
+  function choose(title, msg, opts, extra){
+    var bg = document.createElement('div');
+    bg.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;display:flex;align-items:center;justify-content:center;padding:1rem';
+    var box = document.createElement('div'); box.className = 'card';
+    box.style.cssText = 'background:var(--card,#fff);color:var(--ink);max-width:26rem;width:100%;padding:1rem 1.2rem;border-radius:10px';
+    var h = document.createElement('h3'); h.textContent = title; h.style.marginTop = '0'; box.appendChild(h);
+    var pm = document.createElement('p'); pm.textContent = msg; box.appendChild(pm);
+    if (extra) box.appendChild(extra);
+    opts.forEach(function(o){
+      var b = document.createElement('button'); b.textContent = o[0];
+      b.style.cssText = 'display:block;width:100%;margin:.4rem 0;text-align:left';
+      if (!o[1]) b.className = 'ghost';
+      b.onclick = function(){ if (!o[2]) bg.remove(); if (o[1]) o[1](); };
+      box.appendChild(b);
+    });
+    bg.appendChild(box); document.body.appendChild(bg);
+  }
+  function resetAll(){
+    choose('🔄 เริ่มใหม่ทั้งหมด (reset progress)', 'ความก้าวหน้าทุกบท บัตรทบทวน และคำตอบที่เขียนไว้จะถูกล้าง ระบบจะดาวน์โหลดไฟล์สำรองให้ก่อน ถ้าเปลี่ยนใจภายหลังให้ Import ไฟล์นั้นแบบ "แทนที่"', [
+      ['ดาวน์โหลดสำรอง แล้วเริ่มใหม่', function(){
+        exportData();
+        setTimeout(function(){ var keep = S.set; S = blank(); S.set = keep; save(); alertBox('เริ่มใหม่แล้ว — หน้าจะโหลดใหม่'); setTimeout(function(){ location.reload(); }, 900); }, 800);
+      }],
+      ['ยกเลิก', null]]);
+  }
+  function alertBox(msg){
+    var d = document.createElement('div');
+    d.textContent = msg;
+    d.style.cssText = 'position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:#1f2328;color:#fff;padding:.6rem 1rem;border-radius:8px;z-index:99';
+    document.body.appendChild(d); setTimeout(function(){ d.remove(); }, 2500);
+  }
+  function header(homeHref){
+    var h = document.createElement('header'); h.className='top';
+    h.innerHTML = (homeHref ? '<a href="'+homeHref+'">← หน้าหลัก (Hub)</a>' : '<b>Econ-Trade Course</b>') +
+      '<span class="sp"></span><span class="tools"><button class="ghost" id="btn-fs-" title="ตัวอักษรเล็กลง">ก−</button><button class="ghost" id="btn-fs" title="ตัวอักษรใหญ่ขึ้น">ก+</button><button class="ghost" id="btn-dark" title="โหมดกลางคืน">🌙</button><button class="ghost" id="btn-snd" title="เสียงตอบสนอง (ปิดเป็นค่าเริ่มต้น)">🔕</button></span>' +
+      (fsSupported ? '<button class="ghost" id="btn-file"></button>' : '') +
+      (homeHref ? '' : '<button class="ghost" id="btn-reset" title="เริ่มใหม่ทั้งหมด (ดาวน์โหลดสำรองให้ก่อน)">🔄</button>') +
+      '<button class="ghost" id="btn-exp" title="บันทึกความก้าวหน้าเป็นไฟล์">⬇ Export</button>' +
+      '<button class="ghost" id="btn-impc" title="นำเข้าความก้าวหน้า: จากไฟล์ หรือวางรหัส">⬆ Import</button><input type="file" accept=".json,application/json" id="btn-imp" style="display:none">';
+    document.body.insertBefore(h, document.body.firstChild);
+    // phones: one compact sticky row; the other tools fold behind ⚙️
+    var more = document.createElement('button'); more.className = 'ghost'; more.id = 'btn-more'; more.textContent = '⚙️';
+    more.title = 'เครื่องมือ: ขนาดตัวอักษร โหมดมืด เสียง บันทึก/สำรอง';
+    more.onclick = function(){ var o = h.classList.toggle('open'); more.textContent = o ? '✕' : '⚙️'; };
+    h.appendChild(more);
+    document.getElementById('btn-exp').onclick = function(){
+      choose('⬇ Export ความก้าวหน้า', 'เลือกรูปแบบที่สะดวก — ทั้งสองแบบนำเข้าได้ที่ปุ่ม ⬆ Import ทุกเครื่อง', [
+        ['📄 ไฟล์ .json (เก็บเป็นไฟล์สำรอง)', exportData],
+        ['🔢 รหัสสั้น ~45 ตัว (ระดับของแต่ละบท)', exportShort],
+        ['📋 รหัสเต็ม (ครบทุกอย่าง แต่ยาว)', exportCode],
+        ['ยกเลิก', null]]);
+    };
+    document.getElementById('btn-impc').onclick = function(){
+      choose('⬆ Import ความก้าวหน้า', 'นำเข้าจากไฟล์หรือรหัสที่ Export ไว้', [
+        ['📄 เลือกไฟล์ .json', function(){ var f = document.getElementById('btn-imp'); f.value = ''; f.click(); }],
+        ['🔢 ใส่รหัส (สั้นหรือเต็ม)', importCode],
+        ['ยกเลิก', null]]);
+    };
+    if (!homeHref) document.getElementById('btn-reset').onclick = resetAll;
+    if (fsSupported){ fileLabel(''); document.getElementById('btn-file').onclick = fileClick; fileInit(); }
+    S.set = S.set || {};
+    function applySet(){ document.body.classList.toggle('dark', !!S.set.dark); document.documentElement.style.setProperty('--fs', (S.set.fs||17)+'px'); }
+    applySet();
+    document.getElementById('btn-dark').onclick = function(){ S.set.dark = !S.set.dark; applySet(); save(); };
+    document.getElementById('btn-fs').onclick = function(){ S.set.fs = Math.min((S.set.fs||17)+1, 24); applySet(); save(); };
+    document.getElementById('btn-fs-').onclick = function(){ S.set.fs = Math.max((S.set.fs||17)-1, 14); applySet(); save(); };
+    var sb = document.getElementById('btn-snd');
+    function sndLabel(){ sb.textContent = S.set.snd ? '🔔' : '🔕'; }
+    sndLabel(); sb.onclick = function(){ S.set.snd = !S.set.snd; sndLabel(); save(); if (S.set.snd) tone('ok'); };
+    addSpeech();
+    ambButton();
+    document.getElementById('btn-imp').onchange = function(e){ if (e.target.files[0]) importData(e.target.files[0]); };
+    var w = document.createElement('div'); w.id='storage-warn'; w.className='flag';
+    w.style.cssText='display:none;margin:.5rem 1rem';
+    w.textContent = 'เบราว์เซอร์นี้บันทึกความก้าวหน้าไม่ได้ (localStorage ถูกปิด) — ให้กด Export บ่อย ๆ หรือเปิดด้วย Chrome/Edge';
+    h.after(w);
+    try { localStorage.setItem('etc.test','1'); localStorage.removeItem('etc.test'); } catch(e){ storageOK=false; w.style.display='block'; }
+  }
+
+
+  /* optional ambient background sound (generated with Web Audio: no files, no lyrics, off by default) */
+  var amb = {ctx:null, nodes:[], timer:null};
+  function ambStop(){ amb.nodes.forEach(function(n){ try{ n.stop ? n.stop() : 0; }catch(e){} try{ n.disconnect(); }catch(e){} }); amb.nodes=[]; if (amb.timer){ clearInterval(amb.timer); amb.timer=null; } }
+  function ambStart(kind){
+    ambStop(); if (!kind) return;
+    try {
+      amb.ctx = amb.ctx || new (window.AudioContext||window.webkitAudioContext)(); var c = amb.ctx; if (c.state==='suspended') c.resume();
+      var master = c.createGain(); master.gain.value = (S.set.ambVol||0.5) * 0.12; master.connect(c.destination); amb.nodes.push(master);
+      if (kind === 'rain'){
+        var len = c.sampleRate*4, buf = c.createBuffer(1,len,c.sampleRate), d = buf.getChannelData(0), last = 0;
+        for (var i=0;i<len;i++){ var w = Math.random()*2-1; last = (last + 0.02*w)/1.02; d[i] = last*3.5; }
+        var src = c.createBufferSource(); src.buffer = buf; src.loop = true;
+        var lp = c.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value = 900;
+        src.connect(lp); lp.connect(master); src.start(); amb.nodes.push(src, lp);
+      } else if (kind === 'pad'){
+        var chords = [[220,277.18,329.63],[196,246.94,293.66],[174.61,220,261.63],[196,246.94,329.63]], k = 0;
+        var lp2 = c.createBiquadFilter(); lp2.type='lowpass'; lp2.frequency.value = 1200; lp2.connect(master); amb.nodes.push(lp2);
+        function play(){
+          var t = c.currentTime;
+          chords[k%chords.length].forEach(function(f){
+            var o = c.createOscillator(), g = c.createGain(); o.type='sine'; o.frequency.value=f;
+            g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(0.25,t+3); g.gain.linearRampToValueAtTime(0.0001,t+9.5);
+            o.connect(g); g.connect(lp2); o.start(t); o.stop(t+10);
+          }); k++;
+        }
+        play(); amb.timer = setInterval(play, 8000);
+      }
+    } catch(e){}
+  }
+  function ambButton(){
+    var tools = document.querySelector('header.top .tools'); if (!tools) return;
+    var b = document.createElement('button'); b.className='ghost'; b.id='btn-amb';
+    var order = ['', 'rain', 'pad'], lab = {'':'🎵 ปิด', rain:'🌧️ ฝน', pad:'🎹 ambient'};
+    function label(){ b.textContent = lab[S.set.amb||'']; b.title = 'เสียงพื้นหลัง (ปิดเป็นค่าเริ่มต้น) · งานวิจัยพบว่าเพลงพื้นหลังทำให้อ่านเข้าใจลดลงเล็กน้อย จึงแนะนำใช้ตอนทบทวนบัตรหรือพัก ไม่ใช่ตอนอ่านเนื้อหาใหม่'; }
+    b.onclick = function(){ var i = order.indexOf(S.set.amb||''); S.set.amb = order[(i+1)%order.length]; save(); label(); ambStart(S.set.amb); };
+    label(); tools.appendChild(b);
+    if (S.set.amb){ var go = function(){ ambStart(S.set.amb); document.removeEventListener('pointerdown', go); document.removeEventListener('keydown', go); }; document.addEventListener('pointerdown', go); document.addEventListener('keydown', go); }
+  }
+
+  /* optional feedback sounds (Web Audio, no files, off by default) */
+  var actx = null;
+  function tone(kind){
+    if (!S.set || !S.set.snd) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      var seq = kind==='ok' ? [[660,0],[880,0.09]] : kind==='no' ? [[220,0],[196,0.11]] : [[1200,0]];
+      seq.forEach(function(n){
+        var o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + n[1];
+        o.type = 'sine'; o.frequency.value = n[0];
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.12, t+0.01); g.gain.exponentialRampToValueAtTime(0.0001, t+(kind==='tick'?0.05:0.16));
+        o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+0.2);
+      });
+    } catch(e){}
+  }
+
+  /* optional pronunciation: browser's built-in offline voices, never autoplay */
+  function speak(text){
+    if (!('speechSynthesis' in window)) return;
+    var u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = 0.9;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }
+  function addSpeech(){
+    if (!('speechSynthesis' in window)) return;
+    /* run now (not after a delay) so step mode measures table rows with their 🔊 buttons */
+    (function(){
+      document.querySelectorAll('table.vocab tr').forEach(function(tr){
+        var td = tr.children[1]; if (!td || td.tagName!=='TD' || td.querySelector('.speak')) return;
+        var txt = td.textContent; var b = document.createElement('button'); b.className='speak'; b.title='ฟังการออกเสียง (ต้องเปิดเสียง)'; b.textContent='🔊';
+        b.onclick = function(){ speak(txt.replace(/\(.*?\)/g,'')); }; td.appendChild(b);
+        var ex = tr.children[2]; if (ex && /[A-Za-z]{3}/.test(ex.textContent)){ var b2=b.cloneNode(true); b2.onclick=function(){ speak(ex.textContent); }; ex.appendChild(b2); }
+      });
+    })();
+  }
+
+  /* ---------- cards / spaced review ---------- */
+  function cardState(id){ return S.cards[id]; }
+  function gradeCard(id, grade){ // grade: 0 forgot, 1 unsure, 2 knew
+    var c = S.cards[id] || {box:0};
+    if (grade===2) c.box = Math.min((c.box||0)+1, 5);
+    else if (grade===1) c.box = Math.max(c.box||1, 1);
+    else c.box = 1;
+    c.last = Date.now(); tone('tick');
+    c.due = addDays(today(), INTERVALS[c.box]);
+    S.cards[id] = c; logStudy('card'); save();
+    return c;
+  }
+  function dueCards(all){
+    var t = today();
+    return all.filter(function(c){ var st=S.cards[c.id]; return st && st.due <= t; });
+  }
+
+  /* ---------- unit page widgets ---------- */
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  function renderMCQ(el, unitId, q, qid){
+    var st = u(unitId);
+    var name = 'mcq-'+qid;
+    var html = '<div class="q"><b>'+q.q+'</b></div><div class="opts">';
+    q.opts.forEach(function(o,i){ html += '<label><input type="radio" name="'+name+'" value="'+i+'"> '+o+'</label>'; });
+    html += '</div><div class="fb"></div>';
+    el.innerHTML = html; el.classList.add('card');
+    var fb = el.querySelector('.fb');
+    function show(i, record){
+      var labels = el.querySelectorAll('.opts label');
+      labels.forEach(function(l){ l.classList.remove('correct','wrong'); });
+      labels[q.ans].classList.add('correct');
+      if (i!==q.ans) labels[i].classList.add('wrong');
+      var why = typeof q.why === 'string' ? '<div><b>'+q.why+'</b></div>' : (q.why && q.why[i]) ? '<div>'+q.why[i]+'</div>' : '';
+      fb.className = 'fb show ' + (i===q.ans?'ok':'no'); if (record) tone(i===q.ans?'ok':'no');
+      fb.innerHTML = (i===q.ans ? '✓ ถูกต้อง. ' : '✗ ยังไม่ใช่. ') + why + '<div>'+ (q.ex||'') +'</div>';
+      if (record){ if (st.mcq[qid]===undefined) st.mcq[qid] = (i===q.ans?1:0); logStudy('mcq'); save(); updateProgress(unitId); }
+    }
+    el.querySelectorAll('input').forEach(function(inp){ inp.onchange = function(){ show(+inp.value, true); }; });
+    if (st.mcq[qid]!==undefined){ el.insertAdjacentHTML('beforeend','<div class="src">ตอบไปแล้ว: '+(st.mcq[qid]?'ครั้งแรกถูก':'ครั้งแรกผิด')+' (ลองใหม่ได้)</div>'); }
+  }
+
+  function renderNum(el, unitId, q, qid){
+    var st = u(unitId);
+    var html = '<div class="q"><b>'+q.q+'</b></div>' +
+      '<div><input type="number" step="any" style="width:10rem"> '+(q.unit||'')+' <button>ตรวจคำตอบ</button> <button class="ghost hint">ขอคำใบ้</button></div>' +
+      '<div class="hints"></div><div class="fb"></div>';
+    el.innerHTML = html; el.classList.add('card');
+    var inp = el.querySelector('input'), fb = el.querySelector('.fb'), hb = el.querySelector('.hints');
+    var hintN = 0, tries = 0;
+    el.querySelector('button').onclick = function(){
+      var v = parseFloat(inp.value); if (isNaN(v)) return;
+      tries++;
+      var ok = Math.abs(v - q.ans) <= (q.tol!==undefined ? q.tol : Math.abs(q.ans)*0.01 + 1e-9);
+      fb.className = 'fb show ' + (ok?'ok':'no'); tone(ok?'ok':'no');
+      if (ok){ fb.innerHTML = '✓ ถูกต้อง (' + q.ans + ' ' + (q.unit||'') + ')' + (q.sol? '<details><summary>ดูวิธีทำเต็ม</summary>'+q.sol+'</details>' : ''); }
+      else {
+        var extra = '';
+        (q.traps||[]).forEach(function(t){ if (Math.abs(v-t.v) <= Math.abs(t.v)*0.01+1e-9) extra = '<div>'+t.msg+'</div>'; });
+        fb.innerHTML = '✗ ยังไม่ใช่' + extra + (tries>=2 && q.sol ? '<details><summary>ดูวิธีทำเต็ม</summary>'+q.sol+'</details>' : '<div class="small">ลองใหม่ หรือกด "ขอคำใบ้"</div>');
+      }
+      if (st.num[qid]===undefined){ st.num[qid] = ok?1:0; }
+      else if (ok && st.num[qid]===0) st.num[qid]=0.5;
+      logStudy('num'); save(); updateProgress(unitId);
+    };
+    el.querySelector('.hint').onclick = function(){
+      if (!q.hints || hintN>=q.hints.length){ this.disabled = true; return; }
+      hb.insertAdjacentHTML('beforeend','<div class="fb show info">คำใบ้ '+(hintN+1)+': '+q.hints[hintN]+'</div>');
+      hintN++; if (hintN>=q.hints.length) this.disabled = true;
+    };
+  }
+
+  function renderText(el, unitId, tid){
+    var st = u(unitId);
+    var ta = document.createElement('textarea');
+    ta.placeholder = el.getAttribute('data-ph') || 'พิมพ์คำตอบของคุณที่นี่ (บันทึกอัตโนมัติ)';
+    ta.value = st.text[tid] || '';
+    if (el.getAttribute('data-rows')) ta.style.minHeight = el.getAttribute('data-rows')+'rem';
+    ta.oninput = function(){ st.text[tid] = ta.value; save(); gate(); };
+    el.appendChild(ta);
+    var minc = +(el.getAttribute('data-min')||0);
+    var target = el.getAttribute('data-reveal');
+    function gate(){
+      if (!target) return;
+      var t = document.getElementById(target); if (!t) return;
+      var ok = (ta.value.trim().length >= minc);
+      t.querySelectorAll('button.reveal').forEach(function(b){ b.disabled = !ok; });
+      var note = t.querySelector('.gate-note'); if (note) note.style.display = ok?'none':'block';
+    }
+    setTimeout(gate, 0);
+  }
+
+
+  /* capstones: gather every draft box on the page into one document to copy, download or print */
+  function renderCompile(el, U){
+    el.classList.add('card');
+    el.innerHTML = '<b>📄 รวมงานทั้งหมดเป็นเอกสารเดียว</b><div class="small">ดึงทุกช่องที่คุณเขียนในหน้านี้มาเรียงตามลำดับ เพื่อคัดลอกไปวางใน Word/Google Docs หรือบันทึกเป็นไฟล์ .txt</div>' +
+      '<button class="cmp-go">รวมงาน</button><div class="cmp-out" style="display:none"><textarea readonly style="min-height:14rem"></textarea>' +
+      '<button class="ghost cmp-copy">📋 คัดลอก</button><button class="ghost cmp-dl">💾 บันทึกเป็น .txt</button> <span class="small cmp-msg"></span></div>';
+    var out = el.querySelector('.cmp-out'), ta = out.querySelector('textarea'), msg = el.querySelector('.cmp-msg');
+    function build(){
+      var st = u(U.id), parts = [U.title, 'วันที่ ' + new Date().toLocaleDateString('th-TH'), ''];
+      document.querySelectorAll('[data-text]').forEach(function(t){
+        var id = t.getAttribute('data-text'), lab = t.getAttribute('data-label'); if (!lab) return;
+        parts.push('■ ' + lab); parts.push((st.text[id] || '(ยังไม่ได้เขียน)').trim()); parts.push('');
+      });
+      return parts.join('\n');
+    }
+    el.querySelector('.cmp-go').onclick = function(){ ta.value = build(); out.style.display = 'block'; };
+    el.querySelector('.cmp-copy').onclick = function(){ ta.select(); try { document.execCommand('copy'); msg.textContent = 'คัดลอกแล้ว'; } catch(e) { msg.textContent = 'กด Ctrl/Cmd+C เพื่อคัดลอก'; } };
+    el.querySelector('.cmp-dl').onclick = function(){ var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ta.value], {type:'text/plain;charset=utf-8'})); a.download = U.id + '-my-work.txt'; document.body.appendChild(a); a.click(); a.remove(); };
+  }
+
+  function renderReveal(el){
+    var inner = el.innerHTML;
+    el.innerHTML = '<div class="gate-note small">ลองเขียนคำตอบของตัวเองก่อน แล้วปุ่มนี้จะกดได้ (การลองก่อนช่วยให้จำและเข้าใจดีขึ้น)</div><button class="reveal">เปิดดูคำตอบตัวอย่าง</button><div class="hidden-body" style="display:none"></div>';
+    el.querySelector('.hidden-body').innerHTML = inner;
+    el.querySelector('button.reveal').onclick = function(){ el.querySelector('.hidden-body').style.display='block'; this.style.display='none'; };
+  }
+
+  function renderRubric(el, unitId, rid){
+    var st = u(unitId);
+    var items = el.querySelectorAll('li');
+    items.forEach(function(li, i){
+      var key = rid+'-'+i;
+      var cb = document.createElement('input'); cb.type='checkbox'; cb.checked = !!st.rub[key];
+      cb.onchange = function(){ st.rub[key] = cb.checked; save(); updateProgress(unitId); };
+      li.insertBefore(cb, li.firstChild);
+    });
+  }
+
+  function renderDone(el, unitId, sec){
+    var st = u(unitId);
+    el.className = 'done-row';
+    el.innerHTML = '<label><input type="checkbox"> ทำส่วนนี้เสร็จแล้ว</label>';
+    var cb = el.querySelector('input'); cb.checked = !!st.secs[sec];
+    cb.onchange = function(){ st.secs[sec] = cb.checked; logStudy('sec'); save(); updateProgress(unitId); };
+  }
+
+  function renderCards(el, unitId, cards){
+    var i = 0;
+    el.classList.add('card');
+    function draw(){
+      if (!cards.length) return;
+      var c = cards[i], cs = S.cards[c.id];
+      el.innerHTML = '<div class="small">บัตร '+(i+1)+' / '+cards.length + (cs? ' · กล่อง '+cs.box+' · ทบทวนครั้งถัดไป '+new Date(cs.due).toLocaleDateString('th-TH') : ' · ยังไม่เคยทบทวน')+'</div>' +
+        '<div class="q"><b>'+c.q+'</b></div>' +
+        '<div class="small">ตอบในใจหรือเขียนลงกระดาษก่อน แล้วค่อยเปิดเฉลย</div>' +
+        '<button class="flip">เปิดเฉลย</button><div class="ans" style="display:none"><div class="fb show info">'+c.a+'</div>' +
+        '<div style="margin-top:.4rem">ฉันตอบได้: <button data-g="2">ได้ครบ</button><button data-g="1" class="ghost">ได้บางส่วน</button><button data-g="0" class="ghost">ตอบไม่ได้</button></div></div>' +
+        '<div style="margin-top:.4rem"><button class="ghost prev">‹ ก่อนหน้า</button><button class="ghost next">ถัดไป ›</button></div>';
+      el.querySelector('.flip').onclick = function(){ el.querySelector('.ans').style.display='block'; this.style.display='none'; };
+      el.querySelectorAll('[data-g]').forEach(function(b){ b.onclick = function(){ gradeCard(c.id, +b.getAttribute('data-g')); updateProgress(unitId); i = (i+1)%cards.length; draw(); }; });
+      el.querySelector('.prev').onclick = function(){ i = (i-1+cards.length)%cards.length; draw(); };
+      el.querySelector('.next').onclick = function(){ i = (i+1)%cards.length; draw(); };
+    }
+    draw();
+  }
+
+  var FLOOR = [0, 0.25, 0.5, 0.8, 1];
+  function unitProgress(unitId, meta){
+    var fl = (S.floor && S.floor[unitId]) ? FLOOR[S.floor[unitId]] || 0 : 0;
+    return Math.max(fl, unitProgress0(unitId, meta));
+  }
+  function unitProgress0(unitId, meta){
+    var st = S.units[unitId]; if (!st) return 0;
+    var nSec = meta.secs||0, nQ = meta.nq||0, nC = meta.nc||0;
+    var doneSec = Object.keys(st.secs).filter(function(k){return st.secs[k];}).length;
+    var doneQ = Object.keys(st.mcq).length + Object.keys(st.num).length;
+    var doneC = (meta.cardIds||[]).filter(function(id){ return S.cards[id]; }).length;
+    var tot = nSec + nQ + nC; if (!tot) return 0;
+    return Math.min(1, (Math.min(doneSec,nSec) + Math.min(doneQ,nQ) + Math.min(doneC,nC)) / tot);
+  }
+  var META = null;
+  function updateProgress(unitId){
+    if (!META) return;
+    var p = unitProgress(unitId, META);
+    var b = document.getElementById('unit-progress');
+    if (b) b.innerHTML = '<div class="bar"><i style="width:'+Math.round(p*100)+'%"></i></div><div class="small">ความก้าวหน้าบทนี้ '+Math.round(p*100)+'%</div>' +
+      (p >= 0.9 && META.cando ? '<div class="card win"><b>จบบทนี้แล้ว!</b> ตอนนี้คุณ'+META.cando+' — บัตรทบทวนของบทนี้จะกลับมาตามกำหนดในหน้าหลัก</div>' : '');
+  }
+
+
+  /* step-by-step ("one screen at a time") mode — learner-paced segments (Mayer's segmenting principle) */
+  function setupPages(U){
+    var main = document.querySelector('main'); if (!main) return;
+    var kids = Array.prototype.slice.call(main.children), pages = [], cur = null, lastQuiz = false, fitted = null;
+    function isQuiz(el){ return el.hasAttribute && (el.hasAttribute('data-num') || el.hasAttribute('data-mcq')); }
+    function brk(el, prev){
+      if (el.tagName === 'H2') return true;
+      if (el.hasAttribute('data-text') && prev && prev.tagName === 'P') return false;
+      if (el.tagName === 'SCRIPT' || el.hasAttribute('data-done') || el.hasAttribute('data-rubric') || el.hasAttribute('data-reveal-body')) return false;
+      if (el.matches('.card.steps, .sim, [data-text], .persp, .gl, .law, #cards')) return !(cur && cur._fresh);
+      if (isQuiz(el)) return !lastQuiz && !(cur && cur._fresh);
+      return false;
+    }
+    var groups = [];
+    kids.forEach(function(el, i){
+      if (!cur || (i > 0 && brk(el, kids[i-1]))) { cur = []; cur._fresh = true; groups.push(cur); }
+      cur.push(el);
+      if (el.tagName !== 'H2' && el.tagName !== 'SCRIPT') cur._fresh = false;
+      if (el.tagName === 'H2') cur._fresh = true;
+      lastQuiz = isQuiz(el) ? true : (el.tagName === 'SCRIPT' || el.hasAttribute('data-done') ? lastQuiz : false);
+    });
+    if (!groups.length) return;
+    var sb = document.createElement('button'); sb.className = 'startbtn big'; sb.textContent = '▶ เริ่มเรียนทีละหน้า';
+    groups[0].push(sb);
+    function availH(){
+      var h = document.querySelector('header.top'), n = document.querySelector('.stepnav');
+      return Math.max(260, window.innerHeight - (h ? h.offsetHeight : 0) - (n ? n.offsetHeight : 64) - 36);
+    }
+    /* build pages: semantic groups, then split any group that is taller than one screen (step mode only) */
+    function paginate(fit){
+      pages.forEach(function(p){ if (p.parentNode) p.parentNode.removeChild(p); });
+      pages = [];
+      var H0 = availH(), H = H0 - 14;
+      document.documentElement.style.setProperty('--pgH', H0 + 'px');
+      var cs = getComputedStyle(main); document.documentElement.style.setProperty('--pgW', (main.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) + 'px');
+      main.classList.add('measuring');
+      groups.forEach(function(g, gi){
+        var pg = null;
+        function fresh(){ pg = document.createElement('div'); pg.className = 'pg'; if (gi === 0 && !pages.length) pg.classList.add('cover'); pages.push(pg); main.appendChild(pg); }
+        fresh();
+        function splittable(el){ return el && el.nodeType === 1 && el.matches('.card, .hist, .worked, table, ul, ol') && !el.matches('.sim, .toc') && rowsOf(el).length > 1; }
+        function rowsOf(el){ if (el.tagName === 'TABLE') { var rs = Array.prototype.slice.call(el.querySelectorAll('tr')); return rs.slice(1); } return Array.prototype.slice.call(el.children); }
+        function split(el){
+          /* move trailing children of an over-tall box into a continuation copy on a new page */
+          var rows = rowsOf(el), shell = el.cloneNode(false), body = shell;
+          if (el.tagName === 'TABLE') { var hr = el.querySelector('tr'); var tb = document.createElement('tbody'); tb.appendChild(hr.cloneNode(true)); shell.appendChild(tb); body = tb; }
+          shell.classList.add('cont'); shell.removeAttribute('id');
+          var moved = [];
+          while (pg.scrollHeight > H && rows.length > 1) { var r = rows.pop(); moved.unshift(r); r.parentNode.removeChild(r); }
+          if (!moved.length) return null;
+          moved.forEach(function(r){ body.appendChild(r); });
+          fresh(); pg.appendChild(shell); return shell;
+        }
+        g.forEach(function(el, k){
+          pg.appendChild(el);
+          if (!fit || el.tagName === 'SCRIPT') return;
+          /* a lone "done" checkbox never gets its own page: let the page scroll a little instead */
+          if (el.classList && el.classList.contains('done-row')) return;
+          if (!el.textContent.trim() && !(el.querySelector && el.querySelector('svg,input,textarea,select,canvas,img,button'))) return;
+          if (pg.scrollHeight > H && pg.children.length > 1) {
+            var prev = g[k-1], keep = [el];
+            /* keep a prompt paragraph together with its answer box, and a heading with what follows */
+            if (prev && pg.children.length > 2 && ((el.hasAttribute('data-text') && prev.tagName === 'P') || /^H[23]$/.test(prev.tagName))) keep.unshift(prev);
+            fresh(); keep.forEach(function(x){ pg.appendChild(x); });
+          }
+          var cur = el, guard = 0;
+          while (pg.scrollHeight > H && splittable(cur) && guard++ < 12) { cur = split(cur); if (!cur) break; }
+        });
+      });
+      /* fold pages that hold nothing to read (only a "done" tick or empty leftovers) into the page before */
+      var lastKept = null;
+      pages = pages.filter(function(p, i){
+        if (!i) { lastKept = p; return true; }
+        var real = Array.prototype.some.call(p.children, function(c){
+          return !c.classList.contains('done-row') && (c.textContent.trim() || c.querySelector('svg,input,textarea,select,canvas,img,button'));
+        });
+        if (real) { lastKept = p; return true; }
+        while (p.firstChild) lastKept.appendChild(p.firstChild); p.remove(); return false;
+      });
+      pages.forEach(function(p){ p.classList.toggle('scrolly', !!fit && p.scrollHeight > H0 + 2); });
+      main.classList.remove('measuring');
+    }
+    var st = u(U.id);
+    var nav = document.createElement('div'); nav.className = 'stepnav';
+    nav.innerHTML = '<button class="ghost" id="pg-prev">◀ ก่อนหน้า</button><span class="bar"><i></i></span><span class="small" id="pg-n"></span><button id="pg-next">ถัดไป ▶</button>';
+    document.body.appendChild(nav);
+    var idx = 0;
+    function show(i, scroll){
+      idx = Math.max(0, Math.min(pages.length - 1, i)); st.pg = idx; save();
+      pages.forEach(function(p, k){ p.classList.toggle('on', k === idx); });
+      nav.querySelector('.bar i').style.width = Math.round(100 * idx / Math.max(1, pages.length - 1)) + '%';
+      if (pages[idx]) pages[idx].scrollTop = 0;
+      document.getElementById('pg-n').textContent = (idx + 1) + ' / ' + pages.length;
+      document.getElementById('pg-prev').disabled = idx === 0;
+      var nx = document.getElementById('pg-next');
+      nx.textContent = idx === pages.length - 1 ? '▶ บทที่แนะนำต่อไป' : 'ถัดไป ▶';
+      nx.title = idx === pages.length - 1 ? 'ไปบทถัดไปที่ระบบแนะนำ (ตามเส้นทางที่เลือก) โดยไม่ต้องเลือกเอง' : '';
+      if (scroll !== false) window.scrollTo(0, 0);
+    }
+    sb.onclick = function(){ if (!document.body.classList.contains('stepmode')) setStep(true); show(idx || 1); };
+    document.getElementById('pg-prev').onclick = function(){ show(idx - 1); };
+    document.getElementById('pg-next').onclick = function(){ if (idx === pages.length - 1) location.href = 'index.html?go=next&from=' + U.id; else { show(idx + 1); tone('tick'); } };
+    document.addEventListener('keydown', function(e){
+      if (!document.body.classList.contains('stepmode')) return;
+      var t = e.target.tagName; if (t === 'TEXTAREA' || t === 'INPUT' || t === 'SELECT') return;
+      if (e.key === 'ArrowRight') show(idx + 1); if (e.key === 'ArrowLeft') show(idx - 1);
+    });
+    main.addEventListener('click', function(e){
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a || !document.body.classList.contains('stepmode')) return;
+      var tgt = document.getElementById(a.getAttribute('href').slice(1)); if (!tgt) return;
+      var k = pages.indexOf(tgt.closest('.pg')); if (k >= 0) { e.preventDefault(); show(k); }
+    });
+    var tb = document.createElement('button'); tb.className = 'ghost'; tb.id = 'btn-step';
+    var tools = document.querySelector('header.top .tools'); if (tools) tools.insertBefore(tb, tools.firstChild);
+    function setStep(on){ S.set.step = on; save(); document.body.classList.toggle('stepmode', on);
+      if (on !== fitted) { var anchor = pages[idx] && pages[idx].firstElementChild; paginate(on); fitted = on; if (anchor) { var k = pages.indexOf(anchor.closest('.pg')); if (k >= 0) idx = k; } idx = Math.min(idx, pages.length - 1); }
+      tb.textContent = on ? '📜 เลื่อนอ่าน' : '🎴 ทีละหน้า'; tb.title = on ? 'กลับไปแบบเลื่อนอ่านทั้งหน้า' : 'เรียนทีละหน้าจอ กดถัดไปเรื่อย ๆ'; if (on) show(idx, false); }
+    tb.onclick = function(){ setStep(!S.set.step); };
+    paginate(false); idx = Math.min(st.pg || 0, pages.length - 1);
+    setStep(!!S.set.step);
+    var rt = null;
+    window.addEventListener('resize', function(){ if (!S.set.step) return; clearTimeout(rt); rt = setTimeout(function(){ var a = pages[idx] && pages[idx].firstElementChild; paginate(true); if (a) { var k = pages.indexOf(a.closest('.pg')); if (k >= 0) idx = k; } show(idx, false); }, 250); });
+  }
+
+
+  /* fast-changing tags: add "latest news" search + official source links (open only when online) */
+  // D57: dark-ink figure text (fill #333 etc.) turns light in dark mode, unless it sits on a light-filled box
+  function markDarkText(root){
+    function lum(c){ if (!c) return -1; c = c.trim().toLowerCase(); if (c === 'none' || c === 'transparent') return -1;
+      var m = c.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/); if (!m) return c === 'white' ? 1 : c === 'black' ? 0 : 0.5;
+      var h = m[1].length === 3 ? m[1].replace(/(.)/g, '$1$1') : m[1];
+      var r = parseInt(h.substr(0,2),16), g = parseInt(h.substr(2,2),16), b = parseInt(h.substr(4,2),16);
+      return (0.2126*r + 0.7152*g + 0.0722*b) / 255; }
+    function fillOf(el){ while (el && el.getAttribute){ var f = el.getAttribute('fill'); if (f) return f; el = el.parentNode; if (el && el.tagName && el.tagName.toLowerCase() === 'svg') return el.getAttribute('fill'); } return null; }
+    (root || document).querySelectorAll('svg').forEach(function(svg){
+      if (svg.closest('.sim') || svg.classList.contains('map')) return;
+      var boxes = [].slice.call(svg.querySelectorAll('rect')).map(function(r){
+        return {x:+r.getAttribute('x')||0, y:+r.getAttribute('y')||0, w:+r.getAttribute('width')||0, h:+r.getAttribute('height')||0, l:lum(fillOf(r))}; })
+        .filter(function(b){ return b.l > 0.35 && b.w > 0 && b.h > 0; });
+      svg.querySelectorAll('text').forEach(function(t){
+        var l = lum(fillOf(t)); if (l < 0 || l > 0.35) return;
+        var x = parseFloat(t.getAttribute('x'))||0, y = parseFloat(t.getAttribute('y'))||0;
+        var onLight = boxes.some(function(b){ return x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h + 4; });
+        if (!onLight) t.setAttribute('data-dk', '');
+      });
+    });
+  }
+  function renderLive(){
+    document.querySelectorAll('.live[data-q]').forEach(function(el){
+      var q = el.getAttribute('data-q'), src = el.getAttribute('data-src');
+      var w = document.createElement('span'); w.className = 'live-links';
+      w.innerHTML = '<a target="_blank" rel="noopener" href="https://www.google.com/search?tbs=qdr:m&q='+encodeURIComponent(q)+'" title="เปิด Google ค้นข่าว 1 เดือนล่าสุด (ต้องต่ออินเทอร์เน็ต)">🔎 เช็กข่าวล่าสุด</a>' +
+        (src ? ' <a target="_blank" rel="noopener" href="'+src+'" title="เว็บไซต์หน่วยงานที่เป็นแหล่งข้อมูลทางการ">🏛️ แหล่งทางการ</a>' : '');
+      el.after(w);
+    });
+  }
+
+
+  /* prerequisite gate on unit pages (only when lock mode is on and the unit has not been started) */
+  function gateUnit(U){
+    if (!U.pre || (S.set && S.set.lock === false)) return;
+    var st = S.units[U.id]; if (st && (Object.keys(st.secs).length || Object.keys(st.mcq).length || Object.keys(st.num).length)) return;
+    var lt = (S.set && S.set.light) || [];
+    var miss = Object.keys(U.pre).filter(function(k){ var m = U.pre[k]; return !(m && unitProgress(k, m) >= (lt.indexOf(k) >= 0 ? 0.3 : 0.8)); });
+    if (!miss.length) return;
+    var o = document.createElement('div'); o.className = 'gate';
+    o.innerHTML = '<div class="card"><h2 style="border:0;margin-top:0">🔒 บทนี้ยังล็อกอยู่</h2><p>บทนี้ใช้ความรู้จาก <b>'+miss.join(', ')+'</b> เรียนบทนั้นให้ได้อย่างน้อย 80% แล้วบทนี้จะปลดล็อกเอง</p>' +
+      miss.filter(function(k){ return U.pre[k]; }).map(function(k){ return '<a class="btn big" href="'+U.pre[k].file+'">▶ ไปเรียน '+k+'</a> '; }).join('') +
+      '<p class="small" style="margin-top:1rem">อยากเลือกเรียนเองโดยไม่ต้องรอ? <button class="ghost" id="gate-off">🔓 ปลดล็อกทุกบท</button> (เปลี่ยนกลับได้ที่หน้าหลัก)</p><p><a href="index.html">← กลับหน้าหลัก</a></p></div>';
+    document.body.appendChild(o); document.body.classList.add('gated');
+    document.getElementById('gate-off').onclick = function(){ S.set.lock = false; save(); o.remove(); document.body.classList.remove('gated'); };
+  }
+
+  function initUnit(U){
+    header('index.html');
+    var st = u(U.id); save();
+    META = {secs: document.querySelectorAll('[data-done]').length,
+            nq: Object.keys(U.mcq||{}).length + Object.keys(U.num||{}).length,
+            cando: U.cando||'', nc: (U.cards||[]).length, cardIds: (U.cards||[]).map(function(c){return c.id;})};
+    document.querySelectorAll('[data-mcq]').forEach(function(el){ var id=el.getAttribute('data-mcq'); renderMCQ(el, U.id, U.mcq[id], id); });
+    document.querySelectorAll('[data-num]').forEach(function(el){ var id=el.getAttribute('data-num'); renderNum(el, U.id, U.num[id], id); });
+    document.querySelectorAll('[data-reveal-body]').forEach(renderReveal);
+    document.querySelectorAll('[data-text]').forEach(function(el){ renderText(el, U.id, el.getAttribute('data-text')); });
+    document.querySelectorAll('[data-rubric]').forEach(function(el){ renderRubric(el, U.id, el.getAttribute('data-rubric')); });
+    document.querySelectorAll('[data-done]').forEach(function(el){ renderDone(el, U.id, el.getAttribute('data-done')); });
+    document.querySelectorAll('[data-compile]').forEach(function(el){ renderCompile(el, U); });
+    var cel = document.getElementById('cards'); if (cel) renderCards(cel, U.id, U.cards||[]);
+    updateProgress(U.id);
+    renderLive();
+    markDarkText();
+    var main = document.querySelector('main');
+    if (main){ var nr = document.createElement('div'); nr.className = 'nextrec';
+      nr.innerHTML = '<a class="btn" href="index.html?go=next&from='+U.id+'">▶ ไปบทที่แนะนำต่อไป</a> <span class="small">ไม่ต้องเลือกเอง ระบบเลือกตามเส้นทางที่ตั้งไว้ที่หน้าหลัก</span>';
+      main.parentNode.insertBefore(nr, main.nextSibling); }
+    setupPages(U);
+    gateUnit(U);
+  }
+
+  return {_short:{make:function(b){return makeShort(b);},read:readShort}, S:function(){return S;}, save:save, header:header, initUnit:initUnit, unitProgress:unitProgress,
+          gradeCard:gradeCard, speak:speak, tone:tone, dueCards:dueCards, today:today, exportData:exportData, esc:esc, logStudy:logStudy,
+          setDiag:function(d){ S.diag=d; S.diagHist=(S.diagHist||[]).concat([d]); save(); }, getDiag:function(){ return S.diag; }};
+})();
+</script>
+<main><div class="small"><span class="pill M">M ต้องเชี่ยวชาญ</span> Track D · ประมาณ 5 ชม. (แบ่ง 3 ครั้ง)</div>
+<div class="small" style="margin-top:.6rem">🤝 การทูตเศรษฐกิจและการส่งเสริมการค้า (Economic diplomacy)</div><h1>D11 ภูมิศาสตร์เศรษฐกิจและทรัพยากร: ใครมีอะไร ใครต้องการอะไร <span class="en">(economic geography &amp; resources)</span></h1>
+<div class="small">ควรเรียนก่อน: D1 (ถ้ายังไม่ได้เรียน ยังเรียนบทนี้ได้ แต่อาจต้องย้อนไปดูบางส่วน)</div><div id="unit-progress"></div>
+<div class="card toc"><b>ในบทนี้</b>
+<ol><li><a href="#s1">กรณีเปิด: วิกฤตช่องแคบฮอร์มุซ 2569 กับไทย</a></li>
+<li><a href="#s2">ใครมีอะไร: 6 กลุ่มทรัพยากรที่ขับการค้า</a></li>
+<li><a href="#s3">วัดความมั่นคงทรัพยากรเป็นตัวเลข</a></li>
+<li><a href="#s4">ช่องแคบและเส้นทางการค้า + แผนที่ + เครื่องจำลอง</a></li>
+<li><a href="#s5">ทรัพยากรไม่ใช่ชะตากรรม</a></li>
+<li><a href="#s6">งานจริง: บันทึกความมั่นคงสินค้าสำหรับ สคต.</a></li>
+<li><a href="#s7">ดึงความจำ + ศัพท์</a></li></ol>
+<p class="small"><b>เป้าหมายการเรียนรู้:</b> (1) อธิบายว่าการมีหรือขาดทรัพยากรกำหนดรูปแบบการค้าอย่างไร (2) คำนวณอัตราพึ่งพาตนเองและอัตราพึ่งพาการนำเข้า (3) ชี้ช่องแคบสำคัญบนแผนที่และประเมินผลกระทบเมื่อถูกปิด (4) อธิบายว่าทำไมทรัพยากรมากไม่ได้แปลว่ารวยเสมอไป</p>
+<p class="why">ทำไมสำคัญ: ทูตพาณิชย์ต้องตอบให้ได้ว่า "ประเทศที่เราประจำอยู่มีอะไร ขาดอะไร และไทยขายอะไรให้ได้" บทนี้ให้กรอบคิดและตัวเลขพื้นฐาน ส่วนบท D12 จะดูว่าแต่ละประเทศใช้สิ่งที่มีอย่างไร (รวมกรณีสิงคโปร์) และ D13 จะทำ country profile เต็มรูปแบบ</p>
+</div>
+
+<h2 id="s1"><span class="ic" aria-hidden="true">📌</span> 1. กรณีเปิด</h2>
+<div class="card case">
+<p><b>28 ก.พ. 2569:</b> สหรัฐฯ และอิสราเอลเปิดปฏิบัติการทางทหารต่ออิหร่าน ภายในไม่กี่วัน การเดินเรือผ่าน<b>ช่องแคบฮอร์มุซ</b> (Strait of Hormuz) ถูกจำกัด ทั้งที่เป็นเส้นทางของน้ำมันราว 1 ใน 4 ของน้ำมันที่ค้าขายทางทะเลทั้งโลก</p>
+<p><b>4 มี.ค. 2569:</b> Bank of America Global Research ระบุว่า <img class="cflag" alt="ธง TH" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJmbGFnLWljb25zLXRoIiB2aWV3Qm94PSIwIDAgNjQwIDQ4MCI+CiAgPGcgZmlsbC1ydWxlPSJldmVub2RkIj4KICAgIDxwYXRoIGZpbGw9IiNmNGY1ZjgiIGQ9Ik0wIDBoNjQwdjQ4MEgweiIvPgogICAgPHBhdGggZmlsbD0iIzJkMmE0YSIgZD0iTTAgMTYyLjVoNjQwdjE2MEgweiIvPgogICAgPHBhdGggZmlsbD0iI2E1MTkzMSIgZD0iTTAgMGg2NDB2ODIuNUgwem0wIDQwMGg2NDB2ODBIMHoiLz4KICA8L2c+Cjwvc3ZnPgo="> ไทยเป็นประเทศในเอเชียที่ <b>"เปิดรับความเสี่ยงมากที่สุด"</b> เพราะการนำเข้าพลังงานสุทธิสูงราว <b>6% ของ GDP</b> (ปี 2568) และน้ำมันนำเข้าของไทยราว 58% มาจากตะวันออกกลาง</p>
+<p><b>รัฐบาลไทยตอบสนอง:</b> ตรึงราคาดีเซลไม่เกิน 30 บาท/ลิตร โดยใช้กองทุนน้ำมันอุดหนุน 3.51 บาท/ลิตร เร่งก๊าซจากอ่าวไทย ท่อจากเมียนมา และพื้นที่พัฒนาร่วมไทย–มาเลเซีย (JDA) และสั่งให้หาแหล่งนำเข้าใหม่ภายในหนึ่งสัปดาห์ รัฐบาลระบุว่าน้ำมันนำเข้าราว <b>50% ผ่านช่องแคบฮอร์มุซ</b> และสำรองรวมทุกแหล่งมีมากกว่า 90 วัน</p>
+<p><span class="live" data-q="ช่องแคบฮอร์มุซ การเดินเรือ ล่าสุด ราคาน้ำมัน" data-src="https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints">ข้อมูล ณ ปลาย พ.ย. 2569: การเดินเรือยังต่ำกว่าก่อนสงครามมาก (ก่อนสงครามราว 125–140 ลำ/วัน) ราคาเบรนต์ราว 88 ดอลลาร์/บาร์เรล หลังเคยขึ้นเกิน 120 · สถานการณ์เปลี่ยนรายวัน</span></p>
+<p class="src">แหล่ง: thailand.go.th "Holding the Line: How Thailand Is Shielding Households from the Middle East Energy Shock" (4 มี.ค. 2569); The Star/ANN อ้าง Bank of America และ Nomura (4 มี.ค. 2569); ABC News ไทม์ไลน์สงคราม (7 พ.ค. 2569); Al Jazeera (24 พ.ย. 2569); EIA World Oil Transit Chokepoints (ปรับปรุง 3 มี.ค. 2569)</p>
+<p>คำถาม: ทำไมสงครามที่อยู่ไกลออกไปกว่า 5,000 กม. ทำให้ราคาดีเซลในไทยกลายเป็นวาระของคณะรัฐมนตรี? ไทย "มี" อะไร และ "ขาด" อะไร?</p>
+</div>
+<p><b>ลองเดาก่อน</b> <span class="small">(1–2 นาที · ยังไม่ต้องรู้คำตอบ การเดาก่อนช่วยให้จำได้ดีขึ้นแม้จะเดาผิด)</span>:</p>
+<div data-text="predict" data-rows="5"></div>
+<div data-done="s1"></div>
+
+<h2 id="s2"><span class="ic" aria-hidden="true">📘</span> 2. ใครมีอะไร <span class="en">(factor &amp; resource endowments)</span></h2>
+<div class="card intuition">
+<p><b>สัญชาตญาณ:</b> ในบท T1 เราเห็นว่าประเทศได้ประโยชน์เมื่อผลิตสิ่งที่ "เสียโอกาสน้อยกว่า" คำถามต่อไปคือ ทำไมแต่ละประเทศเสียโอกาสต่างกัน? คำตอบสำคัญข้อหนึ่งคือ <b>ของที่มีติดตัวมาต่างกัน</b> ประเทศที่มีที่ดินเพาะปลูกมากจะผลิตอาหารได้ถูก ประเทศที่มีแรงงานมากจะผลิตสินค้าที่ใช้แรงงานเข้มข้นได้ถูก นี่คือแนวคิด <b>Heckscher–Ohlin</b>: ประเทศส่งออกสินค้าที่ใช้ปัจจัยที่ตัวเองมีมาก และนำเข้าสินค้าที่ใช้ปัจจัยที่ตัวเองขาด</p>
+<p>แต่โลกจริงซับซ้อนกว่านั้น เพราะทรัพยากรบางอย่าง <b>ย้ายที่ไม่ได้</b> (แร่อยู่ใต้ดินที่ไหนก็อยู่ที่นั่น) และต้อง <b>ขนผ่านเส้นทางแคบ ๆ</b> ภูมิศาสตร์จึงกลายเป็นเรื่องอำนาจ ซึ่งต่อยอดจากบท D1</p>
+</div>
+<table class="sym"><tr><th>กลุ่มทรัพยากร</th><th>ทำไมสำคัญต่อการค้า</th><th>ตัวอย่างข้อเท็จจริง</th></tr>
+<tr><td><b>1. พลังงาน</b> (น้ำมัน ก๊าซ ถ่านหิน)</td><td>ทุกอุตสาหกรรมต้องใช้ แหล่งกระจุกตัวและต้องขนส่งไกล</td><td><img class="cflag" alt="ธง TH" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJmbGFnLWljb25zLXRoIiB2aWV3Qm94PSIwIDAgNjQwIDQ4MCI+CiAgPGcgZmlsbC1ydWxlPSJldmVub2RkIj4KICAgIDxwYXRoIGZpbGw9IiNmNGY1ZjgiIGQ9Ik0wIDBoNjQwdjQ4MEgweiIvPgogICAgPHBhdGggZmlsbD0iIzJkMmE0YSIgZD0iTTAgMTYyLjVoNjQwdjE2MEgweiIvPgogICAgPHBhdGggZmlsbD0iI2E1MTkzMSIgZD0iTTAgMGg2NDB2ODIuNUgwem0wIDQwMGg2NDB2ODBIMHoiLz4KICA8L2c+Cjwvc3ZnPgo="> ไทยนำเข้าพลังงานสุทธิราว 6% ของ GDP (2568) · ดูกรณีเปิด</td></tr>
+<tr><td><b>2. แร่สำคัญ</b> (critical minerals: ลิเทียม โคบอลต์ นิกเกิล แกรไฟต์ แร่หายาก)</td><td>จำเป็นต่อแบตเตอรี่ รถ EV พลังงานสะอาด ชิป และอาวุธ</td><td>ปี 2567 ประเทศผู้ถลุงหรือแปรรูป (refining) 3 อันดับแรกครองตลาดเฉลี่ย <b>86%</b> (ปี 2563 อยู่ที่ราว 82%) <img class="cflag" alt="ธง CN" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiBpZD0iZmxhZy1pY29ucy1jbiIgdmlld0JveD0iMCAwIDY0MCA0ODAiPgogIDxkZWZzPgogICAgPHBhdGggaWQ9ImNuLWEiIGZpbGw9IiNmZjAiIGQ9Ik0tLjYuOCAwLTEgLjYuOC0xLS4zaDJ6Ii8+CiAgPC9kZWZzPgogIDxwYXRoIGZpbGw9IiNlZTFjMjUiIGQ9Ik0wIDBoNjQwdjQ4MEgweiIvPgogIDx1c2UgeGxpbms6aHJlZj0iI2NuLWEiIHdpZHRoPSIzMCIgaGVpZ2h0PSIyMCIgdHJhbnNmb3JtPSJtYXRyaXgoNzEuOTk5MSAwIDAgNzIgMTIwIDEyMCkiLz4KICA8dXNlIHhsaW5rOmhyZWY9IiNjbi1hIiB3aWR0aD0iMzAiIGhlaWdodD0iMjAiIHRyYW5zZm9ybT0ibWF0cml4KC0xMi4zMzU2MiAtMjAuNTg3MSAyMC41ODY4NCAtMTIuMzM1NzcgMjQwLjMgNDgpIi8+CiAgPHVzZSB4bGluazpocmVmPSIjY24tYSIgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiB0cmFuc2Zvcm09Im1hdHJpeCgtMy4zODU3MyAtMjMuNzU5OTggMjMuNzU5NjggLTMuMzg1NzggMjg4IDk1LjgpIi8+CiAgPHVzZSB4bGluazpocmVmPSIjY24tYSIgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiB0cmFuc2Zvcm09Im1hdHJpeCg2LjU5OTEgLTIzLjA3NDkgMjMuMDc0NiA2LjU5OTE5IDI4OCAxNjgpIi8+CiAgPHVzZSB4bGluazpocmVmPSIjY24tYSIgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiB0cmFuc2Zvcm09Im1hdHJpeCgxNC45OTkxIC0xOC43MzU1NyAxOC43MzUzMyAxNC45OTkyOSAyNDAgMjE2KSIvPgo8L3N2Zz4K"> จีนเป็นผู้แปรรูปอันดับ 1 ใน 19 จาก 20 แร่พลังงาน ด้วยส่วนแบ่งเฉลี่ยราว 70% และแร่กลุ่มนี้กว่าครึ่งมีมาตรการจำกัดการส่งออก (IEA 2025)</td></tr>
+<tr><td><b>3. อาหารและที่ดินเกษตร</b></td><td>ความมั่นคงทางอาหาร ราคาอาหารกระทบเงินเฟ้อ (บท MA2)</td><td><img class="cflag" alt="ธง TH" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJmbGFnLWljb25zLXRoIiB2aWV3Qm94PSIwIDAgNjQwIDQ4MCI+CiAgPGcgZmlsbC1ydWxlPSJldmVub2RkIj4KICAgIDxwYXRoIGZpbGw9IiNmNGY1ZjgiIGQ9Ik0wIDBoNjQwdjQ4MEgweiIvPgogICAgPHBhdGggZmlsbD0iIzJkMmE0YSIgZD0iTTAgMTYyLjVoNjQwdjE2MEgweiIvPgogICAgPHBhdGggZmlsbD0iI2E1MTkzMSIgZD0iTTAgMGg2NDB2ODIuNUgwem0wIDQwMGg2NDB2ODBIMHoiLz4KICA8L2c+Cjwvc3ZnPgo="> ไทยส่งออกข้าว 7.9 ล้านตันในปี 2568 (กรมการค้าต่างประเทศ) <img class="cflag" alt="ธง VN" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJmbGFnLWljb25zLXZuIiB2aWV3Qm94PSIwIDAgNjQwIDQ4MCI+CiAgPGRlZnM+CiAgICA8Y2xpcFBhdGggaWQ9InZuLWEiPgogICAgICA8cGF0aCBmaWxsLW9wYWNpdHk9Ii43IiBkPSJNLTg1LjMgMGg2ODIuNnY1MTJILTg1LjN6Ii8+CiAgICA8L2NsaXBQYXRoPgogIDwvZGVmcz4KICA8ZyBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcGF0aD0idXJsKCN2bi1hKSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODApc2NhbGUoLjkzNzUpIj4KICAgIDxwYXRoIGZpbGw9IiNkYTI1MWQiIGQ9Ik0tMTI4IDBoNzY4djUxMmgtNzY4eiIvPgogICAgPHBhdGggZmlsbD0iI2ZmMCIgZD0iTTM0OS42IDM4MSAyNjAgMzE0LjNsLTg5IDY3LjNMMjA0IDI3MmwtODktNjcuNyAxMTAuMS0xIDM0LjItMTA5LjRMMjk0IDIwM2wxMTAuMS4xLTg4LjUgNjguNCAzMy45IDEwOS42eiIvPgogIDwvZz4KPC9zdmc+Cg=="> เวียดนาม 8.06 ล้านตัน · ไทยผลิตยางธรรมชาติราว 33.5% ของโลก (2567)</td></tr>
+<tr><td><b>4. น้ำ</b></td><td>ใช้ทั้งเกษตร อุตสาหกรรม (เช่น ชิป) และพลังงานน้ำ แม่น้ำข้ามพรมแดนทำให้ต้องเจรจา</td><td>แม่น้ำโขงไหลผ่าน 6 ประเทศ การสร้างเขื่อนต้นน้ำจึงเป็นประเด็นระหว่างประเทศ</td></tr>
+<tr><td><b>5. แรงงานและประชากร</b></td><td>ประเทศแรงงานถูกดึงการผลิตที่ใช้แรงงานมาก ส่วนประเทศสังคมสูงวัยต้องพึ่งแรงงานข้ามชาติหรือเครื่องจักร</td><td>ไทยเป็นสังคมสูงวัยและพึ่งแรงงานจากประเทศเพื่อนบ้าน (รายละเอียดใน B7 และ MA5)</td></tr>
+<tr><td><b>6. ทุน เทคโนโลยี และสถาบัน</b></td><td>"ทรัพยากรที่สร้างได้" เช่น ความรู้ ท่าเรือ กฎหมายที่เชื่อถือได้</td><td><img class="cflag" alt="ธง SG" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJmbGFnLWljb25zLXNnIiB2aWV3Qm94PSIwIDAgNjQwIDQ4MCI+CiAgPGRlZnM+CiAgICA8Y2xpcFBhdGggaWQ9InNnLWEiPgogICAgICA8cGF0aCBmaWxsLW9wYWNpdHk9Ii43IiBkPSJNMCAwaDY0MHY0ODBIMHoiLz4KICAgIDwvY2xpcFBhdGg+CiAgPC9kZWZzPgogIDxnIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1wYXRoPSJ1cmwoI3NnLWEpIj4KICAgIDxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0tMjAgMGg3MjB2NDgwSC0yMHoiLz4KICAgIDxwYXRoIGZpbGw9IiNkZjAwMDAiIGQ9Ik0tMjAgMGg3MjB2MjQwSC0yMHoiLz4KICAgIDxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xNDYgNDAuMmE4NC40IDg0LjQgMCAwIDAgLjggMTY1LjIgODYgODYgMCAwIDEtMTA2LjYtNTkgODYgODYgMCAwIDEgNTktMTA2YzE2LTQuNiAzMC44LTQuNyA0Ni45LS4yeiIvPgogICAgPHBhdGggZmlsbD0iI2ZmZiIgZD0ibTEzMyAxMTAgNC45IDE1LTEzLTkuMi0xMi44IDkuNCA0LjctMTUuMi0xMi44LTkuMyAxNS45LS4yIDUtMTUgNSAxNWgxNS44em0xNy41IDUyIDUgMTUuMS0xMy05LjItMTIuOSA5LjMgNC44LTE1LjEtMTIuOC05LjQgMTUuOS0uMSA0LjktMTUuMSA1IDE1aDE2em01OC41LS40IDQuOSAxNS4yLTEzLTkuMy0xMi44IDkuMyA0LjctMTUuMS0xMi44LTkuMyAxNS45LS4yIDUtMTUgNSAxNWgxNS44em0xNy40LTUxLjYgNC45IDE1LjEtMTMtOS4yLTEyLjggOS4zIDQuOC0xNS4xLTEyLjktOS40IDE2LS4xIDQuOC0xNS4xIDUgMTVoMTZ6bS00Ni4zLTM0LjMgNSAxNS4yLTEzLTkuMy0xMi45IDkuNCA0LjgtMTUuMi0xMi44LTkuNCAxNS44LS4xIDUtMTUuMSA1IDE1aDE2eiIvPgogIDwvZz4KPC9zdmc+Cg=="> สิงคโปร์แทบไม่มีทรัพยากรธรรมชาติ แต่ใช้ทำเลและสถาบันจนเป็นศูนย์กลางการค้า (บท D12)</td></tr></table>
+<p class="src">แหล่ง: IEA <i>Global Critical Minerals Outlook 2025</i> Executive Summary; กรมการค้าต่างประเทศ ผ่าน Nation Thailand (21 ม.ค. 2569); Vietnam News (ม.ค. 2569) อ้างกระทรวงเกษตรเวียดนาม; Krungsri Research <i>Industry Outlook 2026–2028: Rubber</i></p>
+<div class="card steps"><b>ตัวอย่างแก้ให้ดู: ไทยกับเวียดนาม ใครขายข้าวได้ "ดีกว่า"?</b>
+<ol><li>ไทยส่งออก 7.9 ล้านตัน มูลค่าราว 4,515 ล้านดอลลาร์ ส่วนเวียดนามส่งออก 8.06 ล้านตัน มูลค่าราว 4,100 ล้านดอลลาร์ (ปี 2568)</li>
+<li>คิดราคาเฉลี่ยต่อตัน: ไทย 4,515 ÷ 7.9 = <b>571.5 ดอลลาร์/ตัน</b> · เวียดนาม 4,100 ÷ 8.06 = <b>508.7 ดอลลาร์/ตัน</b></li>
+<li>สรุป: เวียดนามส่งออก <i>ปริมาณ</i> มากกว่าเล็กน้อย แต่ไทยได้ <i>มูลค่า</i> มากกว่าราว 10% ส่วนหนึ่งเพราะไทยขายข้าวคุณภาพสูง เช่น ข้าวหอมมะลิ บทเรียนคือ <b>อย่าดูแค่อันดับปริมาณ</b> ให้ดูมูลค่าต่อหน่วยด้วย</li></ol>
+<p class="src">หมายเหตุ: มูลค่าของไทยแปลงจากเงินบาทโดยแหล่งข่าว และชนิดข้าวที่ทั้งสองประเทศขายต่างกัน จึงใช้เปรียบเทียบคร่าว ๆ เท่านั้น</p></div>
+<div data-mcq="m1"></div>
+<div data-done="s2"></div>
+
+<h2 id="s3"><span class="ic" aria-hidden="true">📘</span> 3. วัดความมั่นคงทรัพยากรเป็นตัวเลข</h2>
+<div class="card intuition">
+<p><b>สัญชาตญาณ:</b> คำถามแรกคือ "เราผลิตพอใช้เองไหม" คำถามที่สองคือ "ส่วนที่ขาด เราพึ่งคนอื่นมากแค่ไหน" คำถามที่สามคือ "คนอื่นที่เราพึ่ง มีกี่ราย" ซึ่งใช้ HHI จากบท D1 ได้เลย</p></div>
+<div class="formula">อัตราพึ่งพาตนเอง (self-sufficiency ratio, SSR) = ผลผลิต ÷ (ผลผลิต + นำเข้า − ส่งออก) × 100</div>
+<div class="formula">อัตราพึ่งพาการนำเข้า (import dependency) = (นำเข้า − ส่งออก) ÷ (ผลผลิต + นำเข้า − ส่งออก) × 100</div>
+<p class="small">ตัวหาร "ผลผลิต + นำเข้า − ส่งออก" คือ <b>ปริมาณที่ใช้ในประเทศ</b> (ไม่นับการเปลี่ยนแปลงของสต็อก) ถ้า SSR เกิน 100% แปลว่าผลิตเกินใช้และส่งออกส่วนเกินได้ ถ้าอัตราพึ่งพาการนำเข้าติดลบ แปลว่าเป็นผู้ส่งออกสุทธิ</p>
+<div class="card steps"><b>ตัวอย่างแก้ให้ดู (ตัวเลขสมมติ): ประเทศ ก กับข้าวโพด</b>
+<ol><li>ผลิต 10 ล้านตัน นำเข้า 6 ส่งออก 1</li>
+<li>ปริมาณที่ใช้ในประเทศ = 10 + 6 − 1 = 15 ล้านตัน</li>
+<li>SSR = 10 ÷ 15 × 100 = <b>66.7%</b> · อัตราพึ่งพาการนำเข้า = (6 − 1) ÷ 15 × 100 = <b>33.3%</b></li>
+<li>ตรวจสอบ: สองค่ารวมกันได้ 100% เสมอ เมื่อไม่นับสต็อก</li></ol></div>
+<div data-num="n1"></div>
+<div data-num="n2"></div>
+<div data-num="n3"></div>
+<div data-mcq="m2"></div>
+<div data-done="s3"></div>
+
+<h2 id="s4"><span class="ic" aria-hidden="true">📘</span> 4. ช่องแคบและเส้นทางการค้า <span class="en">(chokepoints &amp; trade routes)</span></h2>
+<div class="card intuition">
+<p><b>สัญชาตญาณ:</b> ลองนึกถึงคอขวดของถนนที่รถทุกคันต้องผ่าน ถ้ารถเสียคันเดียว รถติดทั้งเมือง <b>ช่องแคบ</b> (chokepoint) คือคอขวดของทะเล ทางเลือกอื่นมักไกลกว่ามาก หรือไม่มีเลย</p></div>
+<figure class="viz">
+<svg viewBox="0 0 760 424" role="img" aria-label="แผนที่เส้นทางน้ำมันจากอ่าวเปอร์เซียผ่านช่องแคบฮอร์มุซและมะละกาสู่เอเชียตะวันออก" class="map">
+<rect class="sea" x="0" y="0" width="760" height="424"/>
+<path class="land " d="M728,398L730,397L731,396L734,396L733,398L733,401L733,402L731,404L729,405L728,407L726,407L724,408L722,409L720,409L721,407L720,405L721,403L722,402L723,400L725,400L727,399ZM666,275L666,277L668,278L666,280L665,279L663,280L661,280L663,281L664,282L664,284L665,285L666,286L667,288L668,289L669,291L670,292L669,293L668,295L669,296L670,297L671,298L673,299L674,301L676,302L677,303L679,304L677,305L675,306L673,306L670,305L669,303L670,306L668,306L667,308L666,309L665,311L665,314L664,316L665,318L666,319L665,321L663,321L661,324L659,325L658,323L658,326L657,327L655,329L654,330L656,331L655,333L656,334L656,337L654,337L655,339L654,341L653,340L654,342L653,344L652,345L651,347L649,347L645,349L643,350L641,351L639,352L639,350L639,347L638,344L637,346L636,344L635,345L632,345L630,345L630,343L628,343L626,342L625,340L624,342L621,345L619,344L616,345L615,346L614,345L614,342L613,340L611,341L609,340L607,342L604,341L606,340L603,342L602,340L600,341L599,339L599,337L598,334L598,332L597,331L597,329L598,326L597,325L596,323L595,321L593,321L590,320L592,320L591,319L589,318L589,316L590,314L589,311L587,310L587,308L587,306L588,305L587,303L589,302L591,301L589,302L589,300L590,298L591,296L593,295L594,297L594,299L596,300L597,302L599,302L600,304L601,305L603,305L605,304L608,303L610,304L612,304L614,303L617,301L618,300L622,299L624,299L626,301L628,301L630,302L632,301L634,300L637,300L639,299L639,297L641,296L640,294L641,292L643,291L644,290L643,289L643,287L644,286L647,285L647,282L647,280L648,278L648,275L649,274L651,273L653,273L655,274L657,273L660,273L662,273L664,275ZM716,391L714,393L715,391ZM596,386L594,385L592,385L590,384L587,384L585,385L583,385L580,385L578,385L576,384L575,383L573,382L569,382L566,382L565,381L565,379L564,378L562,377L561,376L558,376L556,377L554,376L555,375L556,376L557,375L559,373L559,371L561,369L563,368L565,369L568,369L570,369L571,368L573,368L574,370L576,371L578,370L579,372L582,371L583,373L584,375L586,376L588,376L591,377L595,377L597,377L599,377L600,378L602,376L603,375L604,373L607,373L607,375L609,375L611,375L613,376L615,376L617,377L619,377L621,378L621,380L623,381L623,383L625,384L627,385L629,384L631,385L633,384L635,384L637,385L637,387L637,390L637,392L639,393L637,394L636,393L633,393L632,392L630,391L628,391L626,390L624,391L622,391L619,391L617,390L615,390L613,390L610,390L608,390L606,389L603,389L601,388L600,387L597,386ZM686,321L686,319L686,316L685,314L687,313L686,311L687,310L688,309L688,307L690,305L691,306L693,305L695,304L695,302L697,301L699,302L701,303L705,303L707,304L709,304L711,304L713,305L714,305L717,305L719,305L721,305L723,306L725,305L727,304L728,302L729,301L731,300L732,298L734,298L734,301L733,303L732,304L731,305L730,306L729,308L728,309L726,310L723,310L721,311L718,311L716,310L715,309L712,309L709,309L706,309L704,309L702,309L700,309L698,309L696,309L694,309L691,309L690,311L689,312L688,314L688,317L688,319L690,322L692,322L693,324L693,326L695,326L698,326L699,324L700,323L701,321L703,322L705,322L707,321L709,320L712,321L714,320L713,320L714,319L717,319L718,320L718,322L716,322L714,322L713,323L711,324L710,326L709,327L708,328L705,329L704,329L703,331L701,331L702,332L703,333L704,335L705,337L706,339L708,340L709,342L710,343L708,344L708,346L709,348L711,349L712,350L713,352L714,353L713,355L711,354L708,354L707,355L707,358L705,358L703,358L701,356L701,354L702,352L701,350L699,349L698,348L696,346L696,344L697,342L697,340L697,338L695,337L693,338L690,340L690,342L691,343L691,346L692,348L691,350L691,352L691,354L692,356L691,358L690,360L691,363L692,365L689,365L686,365L684,366L683,365L682,363L682,361L683,359L683,356L684,354L684,352L684,350L683,348L683,346L681,345L679,346L677,345L677,343L677,341L676,339L678,338L679,337L680,334L681,332L682,330L681,328L682,326L682,324L683,322L684,321L685,319L686,321ZM515,297L515,295L514,293L516,292L517,294L519,295L519,297L521,298L525,300L526,302L527,304L529,306L531,306L533,307L534,308L533,310L532,311L530,312L532,311L534,310L536,309L539,309L540,311L541,313L539,314L538,315L536,316L538,315L537,317L539,317L538,318L538,320L539,321L541,323L543,323L545,323L546,324L547,327L548,329L548,331L550,332L550,335L549,337L548,338L549,337L550,335L553,335L555,335L558,336L558,338L559,340L561,341L561,343L560,344L559,347L561,349L560,351L559,353L560,354L560,357L560,360L560,363L559,365L559,367L557,366L556,365L554,364L554,366L551,366L549,364L549,367L547,367L546,365L544,364L543,363L542,361L541,360L540,359L538,358L536,357L534,355L533,354L531,353L530,352L528,350L527,348L525,346L524,345L521,343L520,340L519,339L517,337L516,336L514,333L514,331L513,329L512,327L512,325L510,324L510,322L508,320L507,318L506,317L505,315L504,313L502,312L501,311L499,310L498,308L498,306L497,303L496,301L496,300L496,297L494,296L492,295L490,294L488,293L486,292L486,290L485,287L483,286L482,285L481,283L480,281L479,280L476,279L473,276L472,275L470,273L468,272L467,271L466,269L465,267L464,265L464,263L465,262L468,262L470,263L471,264L473,265L475,265L478,265L480,265L482,266L484,265L486,267L487,268L488,269L489,271L490,272L491,274L490,276L493,276L494,277L496,279L498,280L500,281L502,282L503,283L505,285L506,286L507,288L507,289L510,290L510,292L511,293L514,294L515,296ZM695,405L694,407L692,408L690,408L688,407L687,405L685,404L683,403L681,403L679,402L679,400L681,400L683,400L686,400L688,400L690,401L692,402L693,403L695,405ZM684,392L683,393L682,391ZM718,390L716,391L717,389ZM657,390L658,392L656,394L655,396L653,395L651,395L652,394L652,392L653,390L655,389L657,390ZM680,393L679,394L677,394L674,395L673,393L672,394L671,395L669,396L666,396L663,397L661,397L659,397L658,395L659,392L660,392L662,391L664,391L666,392L667,393L669,394L671,393L670,391L668,390L667,389L669,388L671,388L672,390L674,389L676,390L678,390L679,391L680,393ZM715,390L714,391L713,393L711,393L708,394L706,394L704,395L702,395L700,395L698,395L695,395L693,395L691,394L689,394L687,395L686,393L687,391L689,390L691,390L693,389L695,390L697,391L699,391L700,392L702,392L704,391L706,392L708,393L710,392L711,391L713,390L714,389ZM648,390L647,392L645,393L644,394L643,393L642,392L640,391L638,390L637,388L641,389L644,388L647,389ZM648,377L646,378L645,376L647,377ZM528,363L526,363L528,363ZM654,348L654,350L652,351L652,348L652,346L652,344L654,343L654,345ZM510,343L509,342L508,339L510,340L511,342ZM509,338L507,339L506,337L508,338ZM505,335L503,334L505,335ZM595,324L594,325L592,323L594,322ZM500,328L499,330L497,329L494,325L494,323L496,322L497,323L498,325L499,326L500,328ZM493,318L491,318L492,317ZM493,315L494,317L492,315L491,313L493,314ZM534,306L532,306L529,306L529,303L531,304L533,305L534,306ZM535,305L533,304L531,304L532,303L534,303L535,305ZM549,303L548,306L547,305L545,304L546,303L548,303ZM529,302L529,304L527,304L527,302L529,302ZM529,301L527,300L525,299L527,299L529,300ZM522,294L522,297L521,298L520,296L520,294ZM475,291L473,291L471,290L469,289L468,288L469,286L471,288L473,289L474,291ZM665,281L663,281L665,281ZM583,278L582,279L581,278L579,277L581,275L582,276ZM718,411L717,412L715,414L716,412L717,410ZM705,410L704,411L705,409ZM723,389L722,390L720,391L719,393L717,392L718,391L719,389L722,389ZM727,389L726,391L725,392L723,391L724,390L726,389ZM734,389L733,391L731,391L729,391L728,390L729,388L732,389L734,389ZM761,388L759,389L761,388ZM749,385L748,385L746,386L744,386L741,386L742,384L744,384L746,384L747,383L749,384ZM634,377L633,378L631,379L629,380L627,380L623,379L623,377L625,377L628,377L631,377L634,377ZM693,368L692,370L692,373L692,371L692,368ZM706,361L706,364L705,363L704,360L706,361ZM713,359L712,360L712,363L709,362L709,361L709,358L710,357L712,356L713,358ZM716,362L715,363L714,364L713,366L711,364L712,362L713,361L713,359L713,356L714,354L716,355L717,357L715,358L714,359L715,361ZM717,350L716,352L715,351L716,350ZM763,346L762,348L760,348L761,346ZM753,345L752,347L751,348L749,349L747,348L745,347L743,346L742,345L742,343L744,342L748,342L750,342L752,343L753,344ZM786,346L786,349L783,348L782,347L779,346L778,345L774,344L773,345L770,344L769,343L766,344L765,345L763,343L761,342L761,344L759,345L759,343L760,342L761,341L763,340L767,340L770,339L771,341L772,340L775,339L776,340L779,341L781,341L783,342L784,343L785,345L786,346ZM582,340L581,341L580,343L578,342L576,343L575,341L575,339L576,337L578,337L580,338L582,339ZM743,335L741,334L741,332L742,333L742,335ZM745,330L742,331L740,331L738,331L736,331L738,330L740,330L743,330ZM736,330L734,331L732,331L730,332L728,332L727,330L728,329L730,328L732,329L735,329ZM568,337L566,340L568,341L566,342L565,341L562,340L560,338L560,336L559,335L558,333L556,333L554,332L555,331L555,329L557,328L558,329L559,327L561,328L562,330L562,332L563,335L565,336L567,337ZM761,328L759,329L757,329L754,328L755,326L757,326L758,326L760,327ZM719,325L719,327L717,328L716,326L715,327L713,326L714,324L716,324L717,326L718,325ZM548,317L547,319L545,318L547,316ZM759,320L758,321L755,321L755,319L754,318L755,317L757,317L757,320L759,320ZM753,318L752,316L753,318ZM540,316L539,317L540,316ZM551,316L549,315L547,315L548,313L549,314L551,315ZM488,304L488,307L486,308L485,307L484,305L482,303L481,302L480,300L482,300L484,300L486,302L487,304ZM757,315L757,313L757,311L756,309L756,307L755,305L755,303L755,301L756,299L756,297L757,296L759,294L760,293L760,295L759,296L760,297L760,300L760,302L758,303L757,305L758,306L759,304L760,303L761,301L763,300L764,299L767,299L767,301L766,303L765,304L763,305L763,307L765,308L766,309L767,311L765,310L763,310L761,309L759,310L759,313L760,315L760,317L761,319L763,320L764,322L762,321L760,320L759,318L758,316ZM739,281L737,280L739,281ZM750,273L749,276L748,274L749,272L750,273ZM494,312L496,312L494,313Z"><title>Indonesia</title></path>
+<path class="land " d="M525,256L528,256L529,259L531,260L533,262L535,264L536,265L537,268L538,269L538,271L538,274L537,275L537,278L537,280L538,282L538,286L540,289L541,290L542,292L543,294L544,295L545,297L545,299L544,301L544,299L542,300L540,301L538,300L536,299L534,298L533,297L531,296L530,294L526,293L525,292L523,291L522,289L520,289L519,287L519,285L518,283L517,282L516,280L515,279L513,278L514,276L513,275L512,274L512,272L512,269L511,268L510,267L511,265L510,262L510,260L510,258L509,256L508,254L508,252L510,253L511,254L513,254L514,256L517,256L516,258L515,260L517,261L518,260L520,259L522,260L524,260L525,257ZM644,268L646,268L647,267L646,265L647,263L648,261L649,262L651,261L652,260L653,258L653,256L654,255L656,254L657,252L658,250L659,251L661,250L662,249L663,251L664,253L666,253L667,254L666,256L667,258L665,259L667,259L669,258L671,259L669,260L670,261L672,260L674,261L675,262L677,263L678,264L680,263L681,265L678,267L676,268L674,268L673,267L671,268L672,270L673,271L675,272L674,273L672,274L670,274L668,274L667,273L666,274L664,274L662,273L659,273L657,273L655,274L653,273L651,273L649,274L648,276L647,279L648,281L647,284L646,286L644,286L643,288L644,290L643,291L642,292L640,294L641,295L639,296L639,299L638,300L635,300L633,300L630,302L628,301L626,301L624,300L623,299L619,299L617,300L616,303L614,304L611,304L608,303L606,304L604,305L602,306L601,304L599,303L597,302L596,300L594,299L594,297L594,294L595,296L596,297L599,298L600,297L602,298L603,299L606,300L607,301L606,299L607,298L608,295L609,294L608,292L610,292L610,289L612,287L614,287L618,286L620,285L622,285L624,284L626,283L627,281L628,279L631,276L633,274L633,271L635,272L636,274L637,275L639,276L640,275L641,273L640,271L641,269L643,268L643,270L643,273L645,274L645,271L644,269ZM610,291L609,288L610,290Z"><title>Malaysia</title></path>
+<path class="land " d="M306,-14L308,-13L308,-11L309,-9L310,-6L313,-5L315,-4L316,-3L315,-1L315,1L315,4L316,6L318,7L320,7L320,9L322,11L321,13L319,14L317,15L315,14L313,13L311,14L312,16L313,18L314,20L315,22L314,24L316,25L317,24L319,25L320,26L321,27L323,28L325,29L326,30L327,31L330,32L332,33L334,34L333,36L331,37L330,39L329,40L328,42L328,44L327,45L326,47L327,48L329,50L331,49L332,50L334,51L336,52L337,54L339,54L340,55L342,56L344,56L346,58L348,58L350,58L351,60L353,60L355,61L357,60L360,61L362,60L364,61L367,61L368,63L369,64L371,66L372,66L375,66L377,66L378,68L380,68L382,68L384,69L386,70L388,69L390,70L392,71L394,70L396,70L398,70L399,69L400,67L399,65L398,64L398,62L399,59L399,56L402,55L403,55L405,55L405,58L405,61L406,62L405,63L406,65L408,65L409,66L412,66L414,67L416,67L418,66L420,66L422,67L425,67L427,66L429,66L431,66L433,66L435,65L434,64L435,62L434,60L432,60L430,59L431,57L433,57L435,57L437,57L440,57L441,55L442,54L444,53L445,52L446,50L448,49L451,49L452,48L454,47L456,46L457,44L458,43L459,44L462,45L464,46L466,45L468,44L470,43L472,43L474,44L472,45L474,46L475,47L476,49L474,50L476,51L479,52L481,52L482,54L483,56L481,57L479,58L479,60L480,63L478,62L476,61L472,62L470,63L469,64L467,66L466,67L464,68L462,69L462,71L462,73L461,74L460,77L459,79L457,81L459,82L458,84L457,86L456,87L455,89L454,91L454,93L451,93L449,92L447,92L447,95L447,97L447,100L446,101L444,103L444,105L445,108L444,109L442,111L441,109L440,111L439,106L439,104L438,102L437,100L437,97L437,95L434,95L434,97L432,98L432,101L431,102L430,100L428,99L427,97L426,95L427,93L428,92L431,91L432,90L433,89L435,88L436,87L436,85L439,84L438,83L436,82L434,81L432,82L429,82L427,81L425,81L423,82L420,82L417,81L415,80L415,78L414,75L414,73L413,72L412,74L410,74L408,73L408,71L406,71L404,70L403,69L401,71L400,72L399,74L400,76L402,77L403,78L405,78L406,80L405,81L402,81L402,83L400,83L399,85L399,87L402,89L404,89L404,91L404,93L403,95L404,97L405,99L407,99L406,101L407,103L407,105L407,108L408,109L407,111L408,113L406,113L405,115L404,112L405,110L404,109L404,111L403,113L403,115L403,112L402,114L401,113L399,112L400,110L399,108L398,107L399,109L398,111L397,112L395,114L393,114L391,115L390,115L388,117L388,119L389,121L387,124L386,126L385,127L384,129L382,128L383,129L381,130L379,131L377,132L376,130L374,131L373,132L374,132L373,133L372,135L370,136L368,137L368,139L366,141L365,142L363,144L360,146L358,147L357,149L356,150L355,151L353,152L351,153L348,155L347,156L346,158L347,159L346,161L344,162L342,163L340,162L337,163L336,165L336,167L334,166L333,168L332,167L330,167L328,169L328,170L327,172L326,175L327,177L327,179L327,181L327,184L328,186L328,188L327,187L327,189L329,190L328,192L328,195L328,197L327,199L326,200L325,202L324,204L324,206L324,208L324,211L324,214L324,216L324,219L322,218L320,218L319,220L318,222L316,224L316,226L317,228L320,227L321,229L319,228L316,228L314,229L312,229L310,231L309,233L309,235L308,236L306,238L304,238L301,238L300,237L298,236L297,234L296,233L295,231L294,229L293,227L292,225L292,222L293,224L293,226L293,224L292,222L292,220L291,218L290,216L289,214L288,211L287,209L286,208L285,206L284,204L283,203L282,201L281,199L279,196L278,193L278,191L278,188L277,186L276,184L275,182L275,180L274,179L273,177L272,176L271,174L270,172L269,171L269,169L268,167L267,166L266,164L265,162L265,160L265,157L265,155L264,153L263,151L263,149L262,147L262,145L261,143L261,141L262,140L262,137L261,138L261,136L263,136L261,135L260,133L260,131L260,128L260,126L261,124L262,122L261,120L260,119L259,117L260,116L261,114L263,113L261,113L258,114L259,111L258,110L260,109L262,109L259,108L257,108L255,108L256,110L254,111L253,112L255,113L256,115L254,117L253,119L251,119L250,120L248,121L246,122L243,123L240,122L239,121L237,119L235,118L234,116L232,114L231,113L228,111L227,110L226,108L227,106L228,108L230,108L232,107L234,106L235,105L237,105L238,103L239,102L237,102L235,102L233,104L231,103L228,103L227,102L223,100L222,99L221,97L222,95L223,94L221,95L220,96L219,95L220,93L222,92L224,91L224,89L226,90L229,90L231,90L233,91L236,90L237,89L239,88L240,90L243,90L244,89L244,87L244,85L243,83L242,81L241,79L241,77L238,77L237,76L236,74L236,72L237,69L234,68L231,67L231,64L232,62L234,61L235,59L236,57L238,56L239,55L241,56L242,58L245,57L246,57L249,57L251,56L252,54L254,52L256,49L257,48L259,47L261,46L263,44L264,42L265,40L266,38L267,37L269,36L271,35L270,34L271,32L272,31L274,30L275,29L277,27L276,25L277,23L276,21L277,19L279,18L281,18L283,17L284,16L282,15L280,14L278,14L277,12L276,11L274,10L273,9L272,8L272,6L272,4L273,1L274,0L271,0L271,-3L269,-4L271,-5L273,-6L275,-7L277,-6L281,-6L283,-6L286,-5L288,-5L290,-6L293,-7L296,-8L298,-9L299,-10L302,-12L306,-14ZM452,249L451,251L450,249L449,248L451,247L452,248ZM440,214L439,216L438,215L439,213ZM444,191L444,193L442,194L443,196L443,198L442,200L442,202L441,204L441,206L439,204L440,203L441,201L441,197L441,195L442,193L442,190L443,189L444,191Z"><title>India</title></path>
+<path class="land " d="M316,6L315,4L315,2L314,-1L316,-2L315,-4L314,-5L311,-5L310,-8L309,-10L308,-12L308,-14L306,-14L303,-14L301,-14L299,-15L297,-15L295,-16L294,-17L292,-17L290,-18L289,-19L290,-21L289,-23L288,-24L286,-25L284,-26L282,-27L280,-27L278,-28L275,-29L277,-30L280,-30L281,-31L280,-33L280,-35L279,-37L278,-40L278,-42L276,-43L274,-43L272,-42L270,-43L269,-45L270,-46L269,-47L268,-49L270,-50L271,-52L271,-55L272,-56L275,-56L277,-58L278,-58L279,-60L281,-59L285,-61L286,-60L287,-58L289,-58L291,-59L294,-59L295,-61L296,-63L297,-64L299,-65L301,-65L303,-64L306,-65L308,-65L310,-66L311,-68L312,-69L315,-70L317,-71L319,-72L322,-72L324,-73L325,-74L328,-74L328,-77L327,-79L328,-81L330,-82L329,-83L331,-84L333,-85L332,-87L331,-89L330,-91L329,-93L329,-96L329,-98L328,-100L326,-99L326,-102L329,-102L332,-103L335,-103L340,-104L342,-104L343,-103L346,-103L348,-103L349,-104L348,-106L346,-106L347,-108L348,-110L349,-112L350,-114L351,-117L353,-119L353,-122L356,-121L358,-120L361,-120L363,-120L366,-120L369,-119L370,-118L372,-120L375,-120L376,-122L377,-123L376,-125L376,-128L376,-130L377,-132L380,-133L383,-133L385,-134L387,-136L386,-138L388,-139L390,-139L392,-139L396,-140L397,-138L396,-137L397,-136L398,-134L400,-134L402,-133L403,-132L405,-130L408,-129L410,-129L412,-129L414,-128L416,-128L417,-127L419,-126L420,-124L423,-120L424,-119L425,-117L425,-115L424,-113L425,-112L423,-108L422,-106L423,-104L424,-103L427,-103L429,-103L431,-102L434,-102L436,-102L438,-101L441,-102L443,-101L446,-101L448,-101L450,-100L451,-99L453,-98L455,-97L458,-96L461,-95L465,-95L464,-93L466,-92L468,-89L469,-87L470,-85L473,-82L474,-80L478,-81L481,-81L484,-81L487,-80L491,-80L495,-80L498,-79L502,-79L506,-80L510,-80L514,-79L518,-79L520,-79L522,-78L524,-76L528,-75L531,-74L534,-74L537,-73L540,-72L544,-72L547,-73L548,-70L551,-70L554,-71L556,-72L560,-74L564,-75L568,-76L572,-77L576,-77L579,-78L582,-78L586,-77L590,-78L593,-78L594,-79L596,-80L598,-80L601,-81L602,-82L604,-84L606,-86L609,-87L611,-88L613,-89L615,-90L614,-92L612,-93L611,-94L610,-95L611,-97L613,-101L615,-102L619,-102L620,-101L624,-100L629,-99L631,-100L633,-101L634,-101L637,-103L638,-105L640,-105L644,-105L647,-105L649,-106L651,-107L654,-108L655,-112L656,-113L658,-114L660,-114L663,-114L664,-115L667,-115L668,-116L670,-117L672,-117L675,-117L677,-117L679,-117L681,-116L684,-116L686,-117L687,-118L686,-120L684,-122L681,-124L680,-125L678,-126L676,-127L675,-128L672,-129L669,-129L667,-129L665,-127L664,-126L661,-127L659,-128L656,-128L654,-128L651,-126L648,-128L647,-130L649,-131L649,-133L652,-136L654,-140L656,-143L658,-146L661,-144L665,-144L667,-143L670,-144L671,-145L673,-146L675,-147L677,-147L679,-147L681,-148L682,-150L680,-151L681,-152L682,-154L683,-155L685,-157L685,-159L687,-160L688,-162L689,-163L691,-164L693,-165L694,-166L694,-168L694,-170L693,-171L690,-172L688,-172L689,-173L691,-174L692,-176L694,-177L697,-178L700,-178L702,-179L705,-179L707,-179L710,-179L713,-179L716,-180L719,-180L721,-180L724,-179L725,-178L727,-178L730,-177L731,-176L733,-177L737,-176L739,-175L740,-174L742,-173L742,-171L744,-170L745,-169L746,-167L748,-164L749,-162L750,-160L750,-158L751,-156L753,-155L754,-153L754,-151L756,-150L755,-148L756,-146L757,-144L759,-144L762,-143L765,-144L767,-143L769,-142L771,-142L773,-142L774,-141L776,-140L777,-139L780,-137L782,-137L783,-135L784,-133L785,-132L784,-131L786,-128L787,-126L789,-126L791,-127L794,-126L796,-126L798,-127L801,-126L802,-128L804,-129L806,-130L808,-130L810,-130L811,-131L813,-132L815,-132L818,-133L820,-132L819,-129L820,-128L820,-125L819,-124L817,-124L816,-123L815,-120L814,-118L814,-116L813,-115L813,-112L812,-111L810,-109L809,-108L808,-106L807,-105L806,-103L805,-102L800,-103L796,-104L794,-103L791,-101L789,-101L787,-100L789,-96L790,-93L789,-91L789,-88L790,-87L789,-85L788,-83L787,-82L785,-81L783,-81L783,-79L781,-80L780,-82L779,-83L777,-83L776,-81L776,-78L774,-77L772,-78L771,-76L770,-75L768,-74L765,-74L762,-74L760,-74L761,-71L763,-70L762,-68L759,-69L757,-69L755,-69L753,-70L751,-70L750,-72L748,-71L747,-70L747,-68L745,-67L743,-65L742,-64L740,-63L738,-62L737,-61L735,-61L733,-60L731,-59L729,-58L727,-56L726,-55L725,-54L723,-54L721,-54L719,-53L717,-54L716,-52L714,-52L712,-51L710,-50L708,-49L707,-48L706,-47L704,-46L703,-45L700,-44L698,-44L697,-45L699,-46L702,-47L702,-48L704,-50L701,-50L700,-51L701,-52L702,-54L704,-55L705,-56L707,-57L708,-59L707,-61L705,-63L702,-63L700,-64L698,-64L696,-63L695,-62L694,-60L692,-59L692,-57L690,-57L687,-56L686,-55L684,-54L682,-53L681,-52L681,-49L679,-48L678,-47L676,-47L674,-47L672,-47L670,-48L668,-47L667,-46L666,-44L667,-41L668,-40L669,-39L671,-38L674,-38L676,-38L678,-37L679,-36L681,-35L679,-34L678,-31L679,-30L681,-29L684,-29L686,-29L687,-31L689,-32L690,-34L693,-35L695,-35L696,-35L698,-34L700,-33L702,-32L705,-32L707,-33L708,-32L711,-31L711,-29L710,-29L711,-27L709,-26L707,-27L705,-28L704,-27L702,-26L700,-25L698,-25L696,-24L696,-22L694,-22L693,-20L691,-19L690,-21L688,-20L689,-19L688,-17L687,-16L686,-15L684,-14L683,-12L682,-10L680,-9L680,-7L683,-7L684,-5L686,-4L688,-4L690,-3L691,-1L691,1L692,2L693,4L694,6L695,8L696,9L695,12L697,13L699,14L700,15L701,17L703,18L704,19L705,21L703,21L700,20L698,20L696,19L694,18L692,18L690,19L688,19L687,17L686,15L684,16L686,18L688,19L690,19L692,19L694,18L695,20L697,21L699,22L700,23L702,24L704,26L705,28L704,29L702,29L700,30L698,31L696,32L696,33L693,33L691,34L689,35L691,34L693,33L694,36L695,35L698,34L700,34L702,35L703,37L705,38L707,38L705,39L704,40L702,41L701,42L703,41L704,40L705,42L705,44L704,43L703,44L700,45L702,45L701,47L703,48L701,49L699,48L701,49L702,51L701,52L700,54L699,52L697,54L696,55L694,55L695,56L694,58L693,59L693,61L691,63L690,62L691,63L690,64L689,65L689,68L687,68L688,66L687,67L685,66L684,68L686,69L684,69L685,71L687,70L685,71L684,72L683,74L681,73L683,74L685,74L684,75L683,77L684,78L683,80L682,78L680,79L681,80L680,81L678,81L677,82L679,83L677,84L675,85L675,87L673,86L672,87L670,86L669,88L670,89L669,91L668,92L666,93L664,93L663,94L662,96L660,96L658,98L656,98L658,98L657,100L656,101L654,102L653,103L651,103L649,103L647,102L647,104L645,103L643,103L642,105L640,104L638,104L639,106L637,105L635,105L633,106L632,105L630,104L630,101L631,100L629,101L628,102L629,104L629,107L629,109L628,108L626,106L627,108L627,110L625,109L624,110L623,112L621,112L619,112L618,113L616,112L614,111L614,114L613,113L612,115L610,114L609,116L607,115L605,116L603,117L601,118L600,116L601,118L599,120L600,121L600,123L602,125L601,126L599,127L597,127L597,125L596,124L595,122L594,120L594,118L595,117L597,116L595,115L593,114L592,116L590,116L589,114L587,114L586,112L586,114L585,112L583,112L584,114L582,114L580,115L579,116L578,114L575,114L573,114L572,113L570,112L569,111L567,111L567,108L566,106L567,105L567,103L564,103L562,102L560,102L559,101L557,101L556,99L553,99L551,100L550,102L549,103L547,104L545,103L543,104L542,106L541,105L540,103L539,105L537,104L535,105L534,106L532,105L531,104L529,104L527,106L525,106L523,106L521,107L521,109L521,111L522,113L522,115L523,117L521,118L519,118L518,116L517,115L516,113L515,114L513,115L511,116L508,116L508,114L506,113L506,111L504,110L502,110L500,110L500,107L501,106L501,103L502,102L501,101L499,100L497,100L497,98L496,95L495,94L495,92L493,91L491,91L488,92L486,93L486,91L485,89L484,87L485,85L486,83L487,81L489,80L489,78L491,78L492,76L494,76L494,73L495,72L495,69L495,66L495,64L495,62L495,59L493,59L492,60L490,58L490,56L489,53L488,52L486,51L484,51L483,53L481,52L477,51L474,52L475,49L475,47L473,46L474,44L472,43L470,43L468,44L466,44L465,46L462,45L460,45L459,43L457,44L455,45L454,47L452,48L451,49L449,49L447,50L445,51L444,53L442,53L440,54L440,57L438,57L435,57L433,58L431,57L430,55L428,54L426,55L424,55L422,55L421,53L419,53L416,52L414,53L413,54L411,55L410,57L409,58L408,59L407,61L405,60L406,57L405,55L402,55L400,56L398,56L396,57L393,57L391,57L389,56L388,55L386,54L385,56L382,55L381,54L381,56L379,55L378,54L376,53L374,53L372,52L372,51L370,50L368,50L367,49L365,47L364,46L363,44L362,43L360,44L358,44L357,43L355,42L354,40L352,40L350,39L349,38L347,37L345,36L345,34L342,33L340,33L338,33L338,36L337,37L335,36L334,34L332,33L330,32L328,32L327,30L325,29L324,28L321,28L320,26L319,25L317,23L316,25L314,24L315,22L314,21L314,19L313,17L312,15L313,13L315,14L316,15L318,14L320,13L321,12L321,10L320,8L319,7L317,6ZM606,132L605,133L604,134L603,136L602,138L601,140L600,141L599,142L598,144L595,144L594,145L592,146L590,145L588,144L587,143L585,142L585,140L585,137L585,135L586,134L588,133L590,132L590,130L592,131L593,129L596,129L598,129L600,129L602,129L603,128L605,129L606,131ZM602,119L600,120L602,119ZM709,37L706,37L708,36ZM704,22L706,23L703,23L701,22L700,22L698,20L701,21L702,22Z"><title>China</title></path>
+<path class="land " d="M-90,226L-88,221L-88,219L-88,217L-87,215L-85,213L-84,214L-82,213L-82,211L-81,207L-81,205L-79,203L-78,202L-76,197L-72,196L-71,195L-70,190L-69,188L-68,186L-68,182L-66,181L-64,182L-62,180L-60,181L-59,182L-57,181L-56,179L-55,176L-54,178L-52,178L-51,180L-49,180L-47,180L-45,179L-44,180L-41,180L-39,180L-37,180L-34,180L-33,181L-31,183L-29,183L-27,186L-25,188L-24,189L-22,190L-21,191L-19,194L-17,195L-16,197L-15,198L-17,201L-18,204L-20,205L-20,207L-20,210L-20,212L-18,213L-16,212L-14,211L-11,212L-11,214L-12,216L-11,218L-9,220L-8,222L-7,224L-6,225L-5,227L-3,228L-1,230L1,231L3,232L6,232L8,233L11,234L13,235L15,236L17,236L20,237L22,238L24,239L26,239L29,240L32,240L35,240L34,242L32,243L31,244L30,246L29,247L27,248L26,250L25,251L23,252L21,254L20,256L18,258L17,259L15,261L13,264L11,266L9,267L7,268L5,268L3,268L0,268L-3,268L-5,269L-7,270L-9,271L-10,273L-12,274L-14,274L-17,275L-19,276L-20,277L-23,277L-25,277L-27,276L-29,275L-32,275L-34,276L-36,277L-38,278L-38,280L-40,281L-42,281L-44,281L-47,281L-49,280L-52,280L-54,280L-56,278L-57,277L-59,276L-61,275L-62,274L-64,273L-66,273L-70,272L-72,272L-73,271L-74,269L-75,267L-74,264L-76,264L-78,264L-79,262L-81,261L-82,259L-82,257L-83,255L-84,253L-85,251L-86,250L-88,249L-89,247L-90,247L-92,244L-93,243L-95,242L-97,242L-99,241L-99,239L-98,237L-97,235L-95,235L-93,236L-91,236L-90,235L-90,231L-90,229L-90,226Z"><title>Ethiopia</title></path>
+<path class="land " d="M22,253L24,252L25,250L26,249L28,248L29,247L30,245L32,244L33,243L34,241L36,240L37,238L38,236L39,235L40,233L41,231L43,230L44,228L45,226L45,223L45,220L45,217L45,214L45,211L46,209L48,209L50,208L53,208L55,207L57,207L58,206L59,204L61,203L63,203L65,204L66,206L64,207L64,209L65,211L65,215L64,217L66,217L64,217L63,218L62,221L62,223L62,225L61,227L60,229L59,231L58,233L57,235L56,237L55,238L53,240L52,242L51,245L50,247L49,249L47,251L46,254L46,257L44,260L42,262L41,264L40,265L38,268L37,271L36,272L32,276L30,279L29,280L28,281L26,284L24,286L22,287L21,289L19,290L17,292L15,293L11,295L9,296L8,297L6,298L3,301L1,302L0,303L-2,305L-3,306L-5,308L-6,310L-8,311L-10,313L-12,315L-13,316L-14,318L-16,320L-17,321L-18,323L-19,324L-21,327L-22,328L-23,327L-25,325L-26,323L-27,322L-27,319L-27,316L-27,313L-27,310L-27,306L-27,303L-27,300L-27,296L-27,293L-27,290L-27,288L-26,286L-25,285L-24,283L-22,281L-21,279L-19,277L-18,275L-16,275L-13,274L-11,274L-10,272L-8,271L-6,270L-4,269L-2,268L1,268L3,268L5,268L8,268L10,267L12,265L14,262L16,260L18,258L19,256L21,255L22,253Z"><title>Somalia</title></path>
+<path class="land " d="M45,210L45,213L45,216L45,219L45,222L45,225L44,227L43,229L42,230L41,232L40,234L39,235L38,237L37,239L35,240L32,240L29,240L26,239L24,239L22,238L20,237L17,236L15,236L13,235L11,234L8,233L6,232L3,232L1,231L-1,230L-3,228L-5,227L-6,225L-7,224L-8,222L-9,221L-10,220L-11,217L-12,216L-11,214L-10,213L-7,208L-5,209L-4,210L-3,212L-2,214L0,215L2,217L5,218L7,217L10,216L12,215L14,215L15,214L18,214L20,214L22,215L24,214L26,213L27,213L29,211L30,210L33,211L36,211L38,210L40,209L42,209L44,210Z"><title>Somaliland</title></path>
+<path class="land " d="M750,5L750,6L747,7L745,7L744,6L745,5L747,4L749,4Z"><title>South Korea</title></path>
+<path class="land " d="M420,55L423,55L425,55L427,55L429,55L431,56L430,58L431,60L434,60L435,62L434,63L435,65L433,66L431,66L429,66L428,67L425,67L423,67L420,66L418,66L416,67L414,67L412,66L410,66L408,66L406,65L405,63L406,62L407,60L408,59L409,57L410,56L412,55L414,54L415,53L417,52L419,53L422,53L420,55Z"><title>Bhutan</title></path>
+<path class="land " d="M109,73L110,71L112,71L113,72L113,74L112,76L110,77L110,75L110,73ZM112,83L113,85L114,88L116,89L117,91L119,93L122,94L125,94L127,95L129,95L132,95L133,96L135,98L136,100L137,101L138,103L139,104L141,105L143,106L143,108L142,110L141,112L140,114L139,115L137,116L135,118L134,120L133,121L132,123L131,125L129,126L129,123L127,124L126,126L125,127L125,130L124,132L124,134L125,136L124,139L122,139L119,139L117,140L115,142L114,144L114,146L112,148L110,148L105,148L103,149L102,151L102,153L101,155L100,156L98,157L96,156L94,156L91,157L90,158L88,158L85,159L83,160L81,157L80,155L79,153L78,151L77,150L76,148L76,146L75,144L74,143L73,141L73,139L75,137L78,136L81,135L84,134L87,133L90,132L93,131L96,130L99,129L100,127L101,124L102,122L103,119L103,117L104,115L105,113L105,111L104,108L103,106L101,104L101,101L102,99L103,97L104,95L104,93L105,92L108,92L106,90L107,88L107,85L108,83L109,85L111,84L112,83ZM135,123L134,125L133,127L134,125L135,123Z"><title>Oman</title></path>
+<path class="land " d="M575,178L574,176L575,174L575,172L574,170L572,169L571,168L573,167L574,166L572,165L571,163L569,163L567,162L566,160L566,157L564,156L564,154L561,153L560,151L558,150L557,149L557,147L555,146L553,145L553,143L552,141L550,140L548,139L547,138L545,137L543,136L542,135L543,134L543,132L545,132L547,132L549,132L550,131L551,129L550,127L549,126L547,125L548,123L547,122L546,121L544,120L542,121L540,122L538,122L536,121L534,120L533,119L532,118L533,116L533,113L532,112L531,114L530,112L529,110L527,109L526,108L527,106L528,105L530,104L532,105L533,106L535,106L536,104L538,105L539,104L541,105L542,106L543,104L545,103L546,104L548,103L550,102L550,100L552,99L554,99L556,99L558,101L559,102L562,102L563,103L565,102L567,103L567,105L566,106L567,109L567,111L569,111L571,112L572,113L574,114L577,114L578,115L577,116L575,117L573,118L573,120L571,120L569,120L567,121L568,123L567,124L566,125L565,127L564,128L562,129L560,130L560,132L559,134L559,136L558,138L558,140L559,141L560,143L561,144L563,145L564,147L566,148L565,150L567,152L568,154L570,155L571,156L572,157L573,159L575,160L577,162L578,163L580,164L581,165L582,167L583,168L585,170L586,171L587,173L588,175L588,177L589,179L589,181L590,183L591,185L590,187L591,189L591,192L592,194L592,196L590,197L591,198L590,200L590,203L589,204L589,207L588,208L586,209L585,210L583,211L582,212L580,213L579,215L577,215L575,216L573,217L571,217L570,215L568,215L567,217L568,218L566,218L567,219L567,221L565,220L564,219L565,221L567,222L565,221L562,219L564,221L565,222L566,224L565,225L563,225L562,223L560,222L562,224L563,225L561,228L559,228L557,229L556,230L555,232L553,233L551,234L551,233L550,231L550,229L550,226L551,223L552,222L552,220L550,219L548,218L548,216L551,216L552,215L553,212L554,213L556,213L558,212L560,213L561,214L562,212L561,211L560,210L560,207L561,205L563,205L565,205L566,203L568,202L570,202L571,201L573,200L575,199L575,196L574,194L575,191L575,189L575,187L574,185L573,184L573,181L574,180L575,178ZM544,218L543,220L542,219Z"><title>Vietnam</title></path>
+<path class="land " d="M575,178L574,180L573,181L573,184L574,185L575,187L575,189L575,191L574,193L575,195L575,198L575,200L572,200L570,201L569,202L567,203L565,203L565,206L562,205L561,206L559,207L560,209L561,210L562,211L563,214L561,213L559,212L557,212L555,213L553,213L552,215L551,216L549,216L547,217L545,216L543,216L541,216L539,216L540,214L540,212L538,210L538,212L536,213L535,212L535,209L534,207L534,205L532,204L532,202L531,200L530,197L529,195L529,193L528,191L528,189L530,188L531,187L532,185L533,183L535,182L537,181L539,180L541,181L543,181L545,181L547,181L550,180L552,181L553,182L555,183L557,183L559,184L560,185L562,184L561,182L562,181L564,180L565,179L567,180L568,181L570,181L572,180L573,179L575,178Z"><title>Cambodia</title></path>
+<path class="land " d="M111,77L112,79L112,82L111,84L110,85L108,84L107,86L107,88L107,90L109,91L107,92L104,92L104,95L103,97L102,99L101,101L101,104L99,105L97,104L94,104L92,104L89,103L87,103L84,103L82,103L79,102L77,101L75,100L74,98L73,96L71,94L70,93L69,91L69,89L70,90L71,92L73,92L75,92L77,91L79,91L81,91L84,91L86,91L88,92L90,91L92,91L94,90L95,88L96,87L97,85L99,84L101,82L102,81L103,79L105,78L106,77L108,76L109,74L110,76L111,77ZM87,91L89,90L87,91Z"><title>United Arab Emirates</title></path>
+<path class="land " d="M526,107L527,108L528,110L529,111L531,113L532,113L534,114L532,116L533,118L534,119L535,121L537,122L539,122L541,122L542,121L545,120L546,122L548,123L547,124L548,126L549,127L551,128L550,130L549,132L548,133L546,132L544,132L543,134L542,135L544,137L546,138L547,138L549,140L551,140L552,141L553,144L554,145L555,146L557,147L557,149L558,150L560,152L563,154L564,156L565,157L566,160L567,161L569,162L570,163L571,164L573,165L572,167L572,169L574,170L575,172L576,174L574,175L575,176L574,178L572,179L571,181L569,181L567,180L566,180L564,180L562,181L561,182L562,184L561,185L559,184L557,183L555,183L554,182L555,181L556,179L556,177L557,175L556,174L557,173L557,171L557,168L555,167L554,165L552,165L551,163L550,161L550,159L550,155L550,153L549,152L547,151L545,149L544,147L543,145L541,144L539,144L536,144L535,145L534,147L532,148L531,149L529,148L527,147L526,146L524,147L522,148L521,149L519,150L518,151L517,152L515,152L515,150L516,148L517,146L516,144L517,142L518,140L518,138L518,136L517,134L516,133L514,133L512,134L511,133L511,130L512,128L510,127L509,125L508,127L508,124L509,122L511,121L512,120L513,118L514,117L516,116L517,115L518,117L520,118L522,118L522,116L523,114L523,112L521,111L521,109L522,107L524,107Z"><title>Laos</title></path>
+<path class="land " d="M7,-29L8,-27L8,-26L9,-24L10,-22L12,-21L12,-19L14,-18L15,-17L17,-17L20,-17L18,-15L18,-13L19,-11L18,-10L17,-9L16,-8L15,-5L14,-5L14,-3L13,-1L14,2L16,3L17,4L18,6L20,7L18,8L20,10L22,10L24,11L28,14L30,14L31,16L32,17L33,18L35,20L33,24L33,28L36,28L36,32L38,33L39,35L40,37L38,37L36,36L33,36L30,36L28,37L27,39L26,41L25,44L23,45L21,46L19,45L17,45L14,45L11,45L9,44L6,44L5,43L3,42L1,41L-1,39L-3,38L-5,36L-7,35L-9,34L-10,32L-12,31L-14,30L-15,29L-17,27L-19,26L-21,25L-22,24L-24,24L-25,23L-27,22L-29,21L-30,20L-32,19L-36,18L-38,18L-42,18L-43,16L-45,14L-46,11L-46,8L-47,6L-45,5L-43,4L-41,3L-39,2L-37,1L-35,0L-33,-1L-31,-2L-28,-4L-25,-7L-25,-11L-25,-13L-24,-15L-25,-18L-25,-21L-24,-23L-20,-24L-18,-25L-16,-27L-15,-28L-13,-29L-12,-31L-9,-31L-7,-31L-5,-30L-2,-30L0,-31L2,-30L2,-28L4,-28L6,-29Z"><title>Iraq</title></path>
+<path class="land " d="M7,-52L8,-51L10,-49L12,-48L13,-47L15,-46L18,-45L21,-45L23,-45L24,-46L26,-47L28,-48L29,-49L31,-50L33,-51L34,-52L37,-52L38,-51L37,-49L39,-47L37,-46L38,-44L40,-43L41,-41L43,-41L44,-39L45,-37L45,-34L47,-33L49,-32L53,-32L56,-31L57,-30L58,-28L60,-27L62,-26L64,-25L67,-25L70,-24L73,-24L76,-25L79,-25L82,-26L85,-27L89,-27L87,-27L89,-26L91,-27L90,-29L92,-31L95,-32L97,-32L98,-34L100,-35L101,-37L103,-38L106,-38L108,-38L111,-38L112,-39L115,-39L117,-39L119,-39L120,-38L122,-36L124,-36L127,-35L128,-34L131,-34L133,-34L136,-34L138,-32L139,-31L140,-30L142,-29L144,-28L146,-27L147,-26L149,-24L152,-24L155,-24L155,-22L156,-20L155,-18L156,-17L156,-14L156,-13L155,-11L155,-9L154,-7L153,-6L151,-5L153,-3L151,-3L149,-1L150,1L150,4L152,4L152,6L150,7L150,10L151,12L152,14L152,16L152,18L152,21L152,23L155,24L158,24L161,25L161,27L161,29L159,31L157,33L156,35L154,37L152,38L154,39L155,41L156,42L157,44L158,45L159,47L161,49L162,50L164,51L166,51L168,53L170,54L170,57L170,59L170,62L172,62L174,63L174,65L173,67L171,68L169,68L167,69L165,70L164,71L162,72L161,74L160,76L160,78L159,80L158,82L156,82L154,81L151,81L150,79L149,80L147,80L144,80L142,79L140,79L137,79L135,78L133,78L131,78L129,78L127,77L125,76L122,76L120,75L119,73L119,71L118,68L118,66L117,64L115,63L113,63L111,63L109,63L108,64L106,65L105,66L102,66L100,68L98,69L96,69L94,68L92,67L89,67L87,66L86,65L82,64L80,63L79,62L78,60L77,59L74,58L73,57L70,57L68,56L67,55L66,54L65,52L64,50L64,48L62,47L63,46L61,45L60,43L59,41L58,40L57,38L56,37L55,35L51,37L49,35L47,35L45,34L47,33L46,32L44,33L45,35L44,37L42,37L40,36L39,34L38,33L36,28L33,28L33,24L35,21L34,19L33,18L32,16L31,15L29,14L25,12L23,10L21,10L19,9L19,6L18,5L16,3L15,3L13,1L14,-1L13,-3L14,-5L15,-6L16,-8L17,-10L19,-10L18,-13L18,-15L19,-16L21,-16L19,-17L17,-17L15,-18L13,-19L12,-20L11,-22L10,-23L9,-25L8,-26L8,-28L7,-29L6,-31L5,-33L5,-35L3,-36L3,-38L4,-40L3,-41L2,-43L2,-45L2,-47L1,-49L2,-50L4,-51L5,-53L7,-52ZM110,64L109,66L108,67L106,67L104,68L105,67L107,66L108,65L110,64Z"><title>Iran</title></path>
+<path class="land " d="M62,85L61,83L61,81L61,78L63,77L63,75L64,73L66,73L67,74L69,76L68,78L68,80L69,82L68,84L67,86L66,86L64,87L62,85Z"><title>Qatar</title></path>
+<path class="land " d="M62,85L63,87L65,86L67,87L66,88L68,89L69,91L70,93L71,94L73,96L74,98L75,100L77,101L79,102L82,103L84,103L87,103L89,103L92,104L94,104L97,104L99,105L101,104L103,106L104,108L105,110L105,113L104,115L103,117L103,119L102,122L101,124L100,127L99,129L96,130L93,131L90,132L87,133L84,134L81,135L78,136L75,137L72,138L69,139L66,139L64,139L61,140L58,140L55,141L52,141L49,141L46,142L44,143L41,145L38,146L36,148L35,150L33,151L32,154L31,156L29,157L26,156L25,154L23,154L19,154L15,154L13,154L11,153L8,153L5,153L2,153L0,153L-3,153L-4,152L-7,153L-8,155L-8,157L-7,159L-8,160L-9,161L-11,162L-12,160L-12,158L-13,157L-14,155L-15,154L-17,151L-18,150L-20,149L-21,148L-22,146L-23,144L-24,143L-25,141L-26,139L-26,137L-27,136L-28,134L-29,133L-30,131L-31,130L-33,128L-34,127L-36,126L-38,126L-39,125L-40,124L-41,122L-42,121L-43,119L-44,117L-44,115L-45,113L-45,112L-45,110L-44,108L-45,105L-46,103L-47,102L-47,100L-48,98L-49,96L-50,95L-51,93L-52,92L-54,91L-56,90L-57,89L-59,89L-60,86L-61,85L-61,82L-62,81L-63,79L-64,77L-65,76L-66,75L-67,73L-68,71L-70,69L-71,67L-72,66L-73,65L-74,63L-75,62L-76,60L-77,58L-78,57L-79,56L-81,54L-83,54L-85,54L-84,53L-84,51L-83,49L-83,46L-82,44L-81,43L-78,43L-76,44L-73,44L-71,44L-69,42L-67,41L-67,39L-65,38L-63,38L-60,37L-58,36L-58,34L-55,33L-56,31L-58,29L-60,26L-63,24L-61,23L-59,22L-57,21L-55,21L-53,20L-51,20L-49,19L-47,19L-44,17L-40,18L-37,18L-33,19L-31,20L-29,21L-28,22L-26,22L-25,23L-23,24L-21,25L-20,26L-18,26L-16,28L-15,29L-13,30L-11,32L-9,33L-8,34L-6,35L-4,37L-2,38L0,40L2,41L4,42L6,44L7,44L10,45L13,45L16,45L18,45L21,46L24,45L27,46L30,46L32,47L32,49L33,50L37,50L40,50L41,52L42,54L43,55L44,57L44,59L46,59L48,60L48,62L49,63L51,65L53,66L55,67L55,69L56,70L56,72L54,73L55,75L57,77L57,79L59,80L59,82L60,84L61,85Z"><title>Saudi Arabia</title></path>
+<path class="land " d="M289,-23L289,-20L290,-18L291,-17L293,-17L295,-16L298,-13L299,-10L298,-9L296,-8L295,-7L292,-6L290,-6L288,-5L284,-5L281,-6L277,-6L275,-7L273,-6L271,-6L270,-4L271,-3L270,-1L272,0L272,2L272,4L272,6L273,9L274,10L276,11L278,11L277,13L278,14L281,14L283,15L283,17L281,18L279,18L277,19L276,21L277,23L276,25L277,27L276,28L274,29L273,30L272,32L271,33L269,36L267,37L266,38L265,40L264,42L263,44L262,46L259,47L257,48L256,49L255,52L253,53L252,56L249,57L246,57L245,57L242,58L241,57L240,55L238,56L236,57L235,59L234,61L232,62L231,63L230,66L232,67L236,68L237,70L236,73L237,75L238,77L241,76L241,79L242,81L243,83L244,85L244,87L245,88L243,89L241,90L240,88L238,89L236,89L233,91L232,90L229,90L226,90L224,89L224,91L222,92L220,93L218,94L217,93L216,94L214,93L212,92L211,91L211,89L210,87L210,85L207,85L205,84L205,82L204,80L204,78L202,77L200,78L203,78L200,79L198,79L196,80L194,80L192,80L189,80L187,80L185,81L183,80L182,79L179,79L177,80L176,81L174,81L171,81L168,81L166,81L164,81L163,82L161,83L160,81L160,79L160,77L161,75L161,72L163,71L164,70L166,69L168,68L170,68L173,68L174,66L174,64L173,62L171,63L170,61L170,59L170,56L170,53L167,53L165,51L163,51L161,50L160,48L159,47L158,45L157,44L156,42L154,40L152,38L155,39L157,40L159,40L162,41L164,41L166,42L169,42L171,42L173,42L176,42L179,42L182,43L185,41L188,41L192,41L194,40L196,40L198,39L200,39L202,38L202,35L202,32L202,28L205,27L206,26L208,25L209,25L212,25L214,25L213,23L215,22L217,22L218,20L220,21L223,20L224,22L227,21L228,20L228,17L228,15L229,13L230,11L231,9L232,8L235,8L238,6L237,5L236,3L235,2L234,0L237,0L240,1L242,0L244,0L245,-2L244,-4L245,-6L247,-7L248,-9L250,-10L249,-12L250,-14L249,-16L248,-17L246,-18L247,-20L249,-21L250,-23L252,-23L254,-24L255,-25L257,-25L260,-26L262,-26L264,-27L267,-27L269,-27L271,-26L273,-27L275,-28L277,-28L279,-27L281,-28L283,-27L284,-25L287,-25L289,-23Z"><title>Pakistan</title></path>
+<path class="land hl" d="M533,206L532,204L530,201L528,201L527,199L526,198L524,197L523,196L521,197L518,197L516,197L515,195L515,193L515,191L514,189L512,189L510,189L508,189L507,191L507,192L507,195L506,197L507,199L506,202L505,203L505,205L504,207L503,208L502,210L502,213L501,215L500,216L499,218L499,220L499,222L500,225L501,227L501,229L503,228L505,228L506,230L506,234L507,235L509,237L510,240L511,244L512,247L510,245L510,244L509,242L508,243L509,245L510,246L512,248L514,249L515,250L518,250L520,250L522,252L523,254L525,255L524,258L524,260L521,259L519,260L518,261L516,260L516,259L517,256L515,256L514,254L511,254L510,253L508,252L508,254L507,253L505,251L504,250L504,248L503,247L501,246L500,244L499,242L498,241L497,239L495,238L494,237L493,238L491,237L490,235L491,233L491,231L491,228L492,227L493,225L494,223L494,221L495,219L496,217L496,214L497,213L498,212L500,210L501,209L502,207L503,205L503,203L502,202L501,199L501,197L500,196L499,194L499,192L499,190L499,187L498,186L497,184L495,182L494,181L493,180L491,178L491,176L490,174L492,173L494,172L493,170L494,167L494,165L496,165L497,163L495,163L494,161L493,159L493,157L491,156L489,154L489,152L486,150L486,149L486,146L485,144L483,143L485,142L486,141L486,139L487,137L487,135L487,133L489,132L491,132L493,132L495,131L497,131L498,129L500,128L502,128L502,126L504,126L505,125L507,126L509,125L510,127L512,128L511,130L510,132L511,133L513,134L515,133L517,133L517,135L518,137L518,139L517,142L516,143L517,145L517,148L516,149L515,151L516,152L518,151L519,150L521,149L522,148L524,147L525,146L527,147L529,148L530,149L532,148L534,147L535,146L536,144L538,144L540,144L542,144L544,146L545,148L546,150L549,152L550,153L550,155L550,157L550,159L550,162L552,163L552,165L555,165L556,168L557,168L557,171L557,173L557,175L556,177L556,180L555,181L553,182L551,181L549,181L547,181L545,181L543,181L540,181L538,181L536,181L534,182L533,184L532,185L530,187L528,188L528,190L528,192L529,194L529,197L531,198L531,201L532,203L533,205ZM493,239L494,241L493,239ZM492,241L491,239L492,241ZM507,225L506,227L507,225Z"><title>Thailand</title></path>
+<path class="land " d="M36,37L36,39L38,41L36,41L34,42L36,43L37,44L38,46L39,48L40,49L37,50L34,50L32,49L32,47L30,46L27,46L24,45L25,43L27,40L28,37L30,36L33,36L36,37ZM39,40L38,41L37,39L38,38L39,39Z"><title>Kuwait</title></path>
+<path class="land " d="M728,398L727,400L725,400L726,399L728,398ZM732,396L734,395L734,393L736,392L739,392L741,392L743,392L745,391L747,391L749,391L751,390L753,390L752,393L750,394L748,394L746,396L743,396L741,397L739,398L736,399L735,400L733,399L734,398L734,396Z"><title>Timor-Leste</title></path>
+<path class="land " d="M644,268L645,271L645,273L643,272L643,270L644,268ZM642,268L641,269L640,272L641,274L639,276L638,275L636,274L636,272L634,271L636,271L638,270L640,268L642,267Z"><title>Brunei</title></path>
+<path class="land " d="M439,111L440,109L442,110L444,109L445,108L444,106L444,104L445,102L446,101L447,99L447,95L447,94L448,92L450,93L453,93L454,92L455,90L456,88L457,86L458,85L458,83L458,81L458,79L460,78L461,76L462,74L463,73L462,71L462,69L463,68L465,67L467,66L468,65L470,63L472,62L474,62L476,61L478,62L480,63L479,61L479,58L480,57L482,56L482,54L483,53L484,51L486,52L488,53L490,54L490,56L491,58L492,60L493,58L495,60L495,62L495,64L495,67L495,70L495,72L494,74L493,76L492,77L490,77L489,79L488,81L486,82L487,84L484,85L484,88L486,89L486,91L484,93L487,93L490,91L492,91L494,91L496,91L495,92L496,94L496,97L497,99L498,100L500,101L502,101L501,103L501,105L500,107L499,109L501,110L503,110L505,110L506,112L507,114L508,116L510,115L512,116L514,115L515,113L517,114L516,116L514,117L513,118L512,120L511,121L509,122L508,124L508,126L506,125L505,126L502,126L502,128L499,128L498,129L497,131L494,131L492,132L490,132L489,132L487,133L487,136L486,138L486,140L486,142L484,143L484,145L486,146L486,148L486,150L488,152L489,153L490,155L491,156L493,157L493,159L494,162L496,162L496,164L494,165L494,167L493,170L494,172L492,173L490,173L491,176L491,178L492,179L494,181L495,182L496,183L498,185L499,186L499,190L499,192L499,194L500,196L501,197L501,200L502,201L503,204L503,206L501,208L500,209L499,211L498,212L497,214L496,215L496,217L495,219L494,221L493,219L493,216L493,214L494,213L495,211L495,208L495,206L496,204L495,206L494,204L495,203L495,201L494,199L495,197L494,195L494,193L493,191L492,189L491,187L491,185L490,187L490,185L490,183L489,181L488,179L488,177L487,176L487,174L486,171L486,169L486,167L485,166L485,164L485,161L483,161L482,159L481,158L481,155L480,154L479,153L478,155L478,157L478,159L476,161L474,162L473,161L472,159L473,161L472,163L470,164L468,165L467,166L466,168L464,168L465,166L463,168L463,166L462,168L460,167L460,165L459,166L459,165L459,163L457,163L456,165L455,166L455,163L455,161L456,159L456,158L457,156L457,154L457,151L457,149L456,147L456,145L455,144L455,142L454,140L453,139L453,136L452,138L450,138L449,137L448,135L450,136L452,135L451,133L451,131L449,130L448,129L446,128L445,129L443,128L444,127L444,125L443,127L442,125L441,124L441,126L440,125L439,123L438,122L437,120L436,118L436,116L438,117L439,113ZM491,213L490,212L491,213ZM491,205L491,207L491,205ZM493,205L493,207L492,206L493,205ZM493,197L492,199L491,198ZM458,164L458,166L456,167L457,165L458,164ZM485,162L484,164L484,162ZM452,134L451,136L450,134Z"><title>Myanmar</title></path>
+<path class="land " d="M439,111L440,115L439,118L438,116L436,117L436,119L437,121L435,119L435,117L434,116L435,114L433,113L433,110L433,107L431,106L430,104L430,102L428,103L427,104L425,105L424,104L423,103L422,101L422,99L423,97L421,96L419,97L421,99L422,100L420,101L420,103L421,105L422,107L421,109L420,110L419,112L417,112L418,110L416,111L415,109L416,106L415,108L415,111L414,112L413,113L412,111L413,108L412,111L412,109L412,111L411,113L410,111L410,113L408,112L408,109L407,107L407,105L407,103L406,101L405,99L405,97L404,96L403,94L405,93L405,90L403,89L399,88L398,86L399,85L401,84L402,82L404,81L406,81L405,80L404,79L402,78L401,76L399,76L399,73L401,72L402,70L401,68L403,69L404,71L406,71L408,72L410,73L412,74L412,72L414,73L414,75L415,78L414,80L417,81L419,82L422,81L425,82L427,81L429,82L431,82L434,81L436,82L438,83L439,84L436,84L436,86L435,88L434,89L433,91L431,90L430,91L428,92L427,94L427,97L428,98L428,100L430,101L432,101L432,98L434,97L435,95L437,97L438,99L437,101L438,103L439,105L440,109ZM434,113L434,115L433,113ZM427,107L426,109L426,107ZM423,106L424,109L422,111L422,108L422,106L421,104L423,105Z"><title>Bangladesh</title></path>
+<path class="land " d="M276,-28L274,-27L272,-26L270,-26L267,-27L265,-26L262,-26L260,-26L257,-25L255,-25L254,-24L252,-23L251,-22L249,-21L247,-20L246,-19L247,-18L248,-17L249,-15L249,-12L250,-10L249,-9L247,-8L246,-7L245,-5L245,-3L245,-1L244,0L241,0L238,0L235,0L234,1L235,2L236,3L237,5L236,7L234,8L232,8L231,10L230,12L229,14L229,16L229,19L227,21L226,22L224,21L222,20L220,21L218,21L216,22L214,23L214,25L211,26L209,25L207,25L206,26L204,28L201,31L202,34L201,36L201,38L198,39L196,40L194,40L192,41L190,41L187,41L183,41L181,42L177,41L175,42L173,42L170,42L167,42L165,42L162,41L160,40L158,40L156,39L153,38L155,35L156,34L158,32L160,30L161,28L161,26L159,24L156,24L153,23L152,22L152,20L152,17L152,14L151,12L150,10L150,8L151,6L152,5L150,4L150,2L149,-1L150,-2L152,-3L151,-5L153,-6L154,-7L155,-9L155,-11L156,-13L156,-14L158,-14L161,-13L163,-13L164,-12L165,-11L167,-12L169,-12L171,-13L173,-14L174,-15L173,-17L175,-17L177,-18L180,-19L181,-19L183,-20L185,-21L186,-22L187,-25L188,-26L188,-29L190,-30L194,-30L196,-31L197,-33L200,-32L202,-31L204,-31L207,-31L209,-30L211,-29L212,-30L215,-30L216,-28L217,-27L219,-28L221,-29L223,-30L225,-30L227,-30L228,-29L230,-30L230,-32L231,-33L233,-33L235,-33L237,-33L237,-36L238,-37L239,-38L241,-39L242,-41L244,-41L246,-40L247,-39L247,-37L249,-36L249,-34L249,-32L248,-30L248,-27L249,-26L251,-25L254,-26L257,-28L259,-28L260,-30L262,-31L264,-31L266,-32L268,-32L268,-30L270,-30L273,-31L275,-32L277,-31L279,-30L277,-30L275,-29L276,-28Z"><title>Afghanistan</title></path>
+<path class="land " d="M399,57L399,59L398,62L398,64L399,66L399,68L398,70L396,70L394,70L392,70L390,70L388,69L387,70L385,69L383,68L380,68L379,68L377,67L375,66L373,67L371,66L370,65L368,64L367,62L365,61L363,60L361,60L358,60L356,61L354,60L352,60L350,59L348,58L346,58L345,57L342,57L341,56L339,55L337,54L336,52L335,52L333,51L332,50L329,50L328,48L326,48L327,45L328,44L328,42L329,41L330,39L331,37L333,36L335,35L336,37L337,36L338,34L340,33L342,33L344,34L345,36L347,37L349,37L350,38L351,40L353,40L355,41L356,42L357,44L360,44L362,44L363,45L364,47L366,48L367,49L369,50L371,50L372,52L373,53L375,53L378,53L379,54L380,56L381,55L383,56L385,55L388,55L389,56L391,57L393,57L396,57L398,56Z"><title>Nepal</title></path>
+<path class="land " d="M72,138L73,141L74,143L75,144L76,146L76,148L77,150L78,151L79,153L80,155L81,157L82,160L80,161L78,162L76,162L75,164L74,166L74,168L73,170L71,171L69,172L68,173L66,173L62,174L59,175L58,176L56,177L52,177L50,178L49,178L47,179L45,180L45,182L43,184L41,184L38,185L36,184L35,185L32,186L31,188L29,188L26,189L24,190L21,190L18,190L15,190L14,192L12,193L10,194L10,195L8,196L6,195L4,196L2,197L0,197L-2,196L-4,196L-5,194L-6,193L-7,191L-7,189L-7,186L-8,184L-8,182L-9,180L-9,178L-10,176L-10,174L-12,173L-11,172L-12,170L-11,168L-10,165L-11,163L-10,161L-8,160L-7,159L-8,157L-8,155L-7,153L-6,152L-3,152L-2,153L1,154L3,153L6,153L9,153L13,154L15,154L17,154L21,155L25,154L26,156L28,157L30,156L32,154L33,151L35,150L36,148L38,146L41,145L42,144L45,142L48,142L50,141L53,141L56,140L59,140L62,140L65,139L68,139L71,138ZM95,198L93,199L91,200L88,200L86,200L84,198L86,197L88,197L91,197L93,197L95,198Z"><title>Yemen</title></path>
+<path class="land " d="M635,105L637,107L636,108L634,107L632,107L634,106Z"><title>Hong Kong</title></path>
+<path class="land " d="M792,605L790,604L788,603L786,605L783,605L781,604L778,605L774,605L772,605L769,605L767,606L762,608L760,609L758,609L756,610L754,611L751,611L749,611L745,611L743,611L741,611L739,613L737,614L735,614L733,615L731,616L729,617L726,617L725,619L724,621L723,623L722,624L720,626L718,626L716,627L715,625L713,626L711,626L709,626L707,627L706,625L704,626L702,625L700,625L697,625L695,626L693,626L690,626L688,626L686,627L684,628L683,629L682,631L681,632L678,631L676,632L675,633L673,634L672,635L670,636L669,637L667,636L664,636L662,637L659,636L657,636L655,636L652,634L651,633L649,632L648,631L645,630L643,630L642,628L642,626L642,624L645,624L647,622L648,620L648,618L648,616L648,613L649,616L649,613L648,611L649,609L649,606L648,604L646,602L645,599L644,598L643,596L643,593L642,591L642,589L642,587L642,584L641,582L639,580L639,578L638,576L637,574L635,572L634,571L634,566L633,564L631,561L630,559L628,557L626,555L627,553L627,556L628,553L628,555L629,557L630,558L632,558L632,555L630,554L629,553L629,551L629,549L630,550L631,552L631,554L632,553L633,555L634,557L635,556L635,553L635,551L634,550L633,548L632,546L630,545L630,543L629,541L628,539L628,537L628,535L629,532L630,531L631,530L631,527L632,525L631,523L631,521L632,517L633,515L634,517L635,519L636,520L637,519L638,517L639,515L640,514L642,513L644,512L646,512L648,510L650,509L651,507L653,507L654,506L656,505L658,504L659,503L661,503L663,504L665,504L668,504L669,502L671,501L673,501L676,501L677,500L678,498L680,498L682,498L685,498L687,497L690,497L694,496L696,494L698,493L699,492L701,489L702,487L703,486L704,484L706,483L707,481L709,480L708,479L708,477L707,474L707,472L709,470L711,469L712,468L713,466L715,464L715,467L716,468L717,470L718,471L718,473L720,475L720,473L720,470L722,471L723,469L721,468L719,467L721,466L720,464L721,462L722,464L724,463L726,464L728,464L731,464L728,464L727,462L729,462L730,460L728,461L727,459L727,457L730,456L730,454L732,455L733,456L734,455L732,454L733,453L732,454L733,453L735,452L735,450L735,448L737,448L738,446L739,445L739,448L739,446L740,448L742,447L742,445L742,443L743,441L744,443L745,445L745,443L747,442L747,444L749,443L749,441L751,440L751,441L754,442L755,443L757,444L758,445L759,446L760,448L762,449L761,451L761,454L760,456L761,454L763,455L762,453L762,451L764,450L766,450L768,450L770,451L771,453L771,450L773,451L774,453L775,450L777,450L775,449L776,447L773,447L772,445L773,444L775,442L776,441L776,439L777,437L780,437L781,436L780,435L779,433L781,432L782,430L784,431L783,428L785,429L786,427L787,426L789,426L791,427L794,427L796,427L798,426L800,427L801,425L802,423L802,421L801,419L798,419L796,419L795,418L796,417L797,418L798,416L800,417L801,418L802,419L804,418L806,419L807,421L808,422L810,422L812,422L814,423L816,423L818,424L821,424L822,425L823,426L825,427L826,425L828,425L829,423L831,423L830,424L829,426L831,425L833,426L834,428L835,427L834,426L835,424L837,423L838,425L839,427L841,427L840,429L839,430L837,431L838,433L837,435L836,436L835,434L834,435L833,436L832,437L831,440L832,441L832,444L830,445L829,446L828,448L827,449L828,451L829,452L831,453L833,454L834,455L835,457L837,458L839,459L841,460L843,461L845,462L847,463L849,465L850,466L852,467L854,468L856,468L858,469L860,470L861,472L862,473L864,474L866,475L868,476L870,477L872,476L874,476L875,474L877,472L877,471L878,469L879,467L880,466L881,463L881,462L882,458L883,454L884,452L883,451L883,448L883,445L882,443L882,440L883,438L883,436L883,434L884,432L885,430L886,432L885,430L884,429L884,426L885,424L886,423L888,418L888,415L889,414L891,412L891,414L893,415L894,416L895,418L894,422L895,423L898,424L897,425L897,427L898,429L899,430L900,432L900,435L901,437L901,440L901,442L902,443L902,446L904,447L906,446L907,445L909,444L910,446L911,447L913,448L914,450L916,450L916,452L917,454L916,456L917,457L917,459L918,461L918,464L918,466L919,467L921,469L922,470L923,472L923,474L924,476L924,478L923,480L924,483L925,484L925,486L926,488L927,489L929,490L931,491L933,492L934,492L937,493L937,495L940,496L942,497L943,497L944,499L946,498L947,500L948,501L949,502L948,502L948,504L949,506L951,506L952,508L953,510L953,512L954,513L954,516L955,518L956,519L958,520L959,521L958,519L959,518L960,519L962,520L963,521L964,519L965,520L966,522L966,525L966,527L967,529L968,531L969,532L971,533L972,534L973,535L975,535L976,536L977,538L978,540L980,541L982,542L982,545L983,546L985,547L985,549L986,551L987,552L987,555L987,557L988,559L988,563L987,564L988,565L989,567L989,569L990,571L991,573L991,576L992,578L991,580L990,581L990,583L989,585L989,587L988,590L987,592L987,594L986,597L987,598L986,600L986,602L985,604L984,606L983,608L982,610L982,612L980,613L979,614L978,616L976,616L975,618L974,619L973,621L972,622L970,623L971,625L970,627L969,628L968,630L967,632L967,634L966,636L965,638L964,639L963,640L962,642L961,644L960,646L960,648L960,650L959,652L958,654L959,656L959,658L957,660L956,661L953,662L949,662L946,662L944,662L940,663L937,664L935,666L934,667L932,669L929,670L927,670L925,671L926,672L927,671L927,673L925,673L924,671L922,671L920,670L918,669L918,667L917,666L916,667L914,668L911,667L914,667L915,665L914,663L911,663L910,664L908,665L911,665L910,666L908,667L906,668L905,669L903,670L902,671L899,671L897,670L895,669L893,668L891,667L889,667L887,666L884,666L883,667L881,667L880,665L878,664L875,664L873,663L872,662L870,660L869,659L867,657L866,655L867,653L866,649L865,647L864,646L862,643L860,642L859,641L863,644L864,645L866,647L865,645L864,644L861,642L863,641L862,639L860,640L858,640L856,641L854,642L852,642L853,640L854,639L855,637L855,634L854,632L853,631L852,629L850,631L850,633L849,635L848,636L847,637L844,638L843,638L841,639L841,637L842,635L845,635L846,634L846,631L846,629L846,627L847,625L849,624L850,623L849,621L850,619L850,616L849,614L849,616L847,617L846,619L845,620L844,622L843,624L841,624L840,625L838,626L836,627L835,628L834,630L833,632L832,632L831,634L832,635L830,635L828,634L826,633L825,632L827,633L827,631L826,628L825,626L824,625L822,624L822,622L821,620L820,619L817,619L816,618L815,617L816,615L816,613L814,613L813,611L812,610L810,609L808,610L806,609L804,608L802,608L800,609L798,608L795,607L792,605Z"><title>Australia</title></path>
+<path class="land " d="M2,501L3,499L4,498L3,496L4,494L3,491L2,490L2,487L2,485L0,483L0,479L0,477L-1,476L0,474L1,472L2,470L3,468L4,466L4,464L7,463L9,462L10,461L12,462L14,460L15,459L17,459L19,458L20,459L22,460L21,459L22,457L23,456L25,454L28,455L27,456L29,456L28,454L29,452L30,451L31,449L31,451L33,450L34,448L36,449L35,448L34,446L34,444L35,443L36,445L37,443L36,442L35,440L36,438L38,439L38,441L39,439L41,438L43,437L44,436L44,433L45,431L44,430L43,428L45,427L46,426L47,425L49,426L49,427L51,429L51,431L52,432L54,433L54,435L55,437L55,439L56,442L56,445L56,447L56,449L57,452L59,453L59,456L57,459L56,460L55,460L54,458L53,456L51,457L52,459L51,461L53,463L53,465L52,467L52,469L50,470L49,473L50,476L49,479L49,481L48,483L47,485L46,489L45,492L44,495L43,498L43,500L42,502L40,506L40,509L38,514L37,517L36,519L35,523L34,525L34,528L33,531L32,533L31,535L30,537L30,539L29,541L28,542L27,544L26,545L24,545L22,545L18,546L16,548L15,549L11,549L9,548L8,547L6,546L3,546L2,544L0,543L-1,541L-2,539L-3,538L-3,535L-3,533L-2,531L-3,529L-4,526L-5,525L-6,523L-6,522L-7,519L-7,516L-6,515L-5,513L-5,511L-3,509L-2,508L-1,506L0,504L1,502Z"><title>Madagascar</title></path>
+<path class="land " d="M740,249L739,248L740,249ZM747,246L746,248L745,249L744,250L744,252L744,255L743,254L743,251L742,250L741,248L741,246L739,246L738,248L737,250L736,251L737,253L739,255L739,257L738,259L737,262L735,261L735,258L734,259L731,259L730,258L728,257L726,256L725,255L724,252L723,251L724,248L725,247L725,245L724,243L722,242L721,241L719,242L718,244L719,245L717,244L716,243L715,244L713,245L713,242L710,242L710,244L709,246L708,248L707,250L705,249L706,246L706,244L707,242L708,240L709,239L711,239L713,238L715,237L715,235L717,235L719,234L721,234L722,235L723,237L722,239L723,238L726,238L726,236L727,234L729,235L731,234L731,231L733,232L735,230L737,231L738,229L737,227L736,224L738,223L739,225L741,226L742,227L744,228L744,230L745,232L744,233L745,235L745,237L746,239L745,240L746,242L747,244L747,246ZM708,144L708,146L707,149L707,152L708,154L709,155L710,157L709,159L708,161L707,163L706,165L704,165L702,166L702,168L701,170L700,172L701,173L702,175L702,177L703,180L703,181L704,184L707,185L708,184L707,183L709,182L710,181L713,181L714,182L715,184L715,186L717,186L717,185L719,185L721,185L723,186L721,187L720,188L721,189L722,191L722,193L724,193L725,194L725,197L723,197L723,195L721,195L719,194L717,193L717,191L716,189L714,188L713,187L712,186L710,185L710,187L711,189L712,191L709,189L708,188L707,187L705,186L703,185L702,185L701,187L699,188L697,188L696,186L694,185L693,184L694,182L696,180L696,178L694,177L693,176L693,178L692,180L691,179L690,178L688,176L688,173L687,171L687,169L687,167L685,165L686,163L687,164L689,165L690,166L691,164L690,162L691,159L691,157L691,155L691,152L691,150L692,148L692,146L693,143L694,142L696,142L699,142L701,143L702,144L704,145L706,144L708,143ZM690,265L688,266L687,267L688,265L689,264ZM708,252L708,254L705,254L704,253L706,252L708,252ZM661,239L661,241L660,239ZM743,223L742,221L743,223ZM729,222L728,224L726,225L723,225L722,223L723,222L724,221L726,220L728,221L729,222ZM739,222L738,221L738,219L739,217L739,219L739,221ZM712,214L712,217L711,216L712,214ZM720,214L719,216L718,218L718,220L717,221L716,224L717,226L718,228L717,229L715,230L714,228L712,227L711,226L710,225L709,223L711,221L713,221L714,218L714,216L715,214L716,212L718,213L720,213ZM724,214L724,216L724,218L722,219L721,220L720,222L719,224L718,227L718,223L719,221L720,219L721,217L722,215L723,213L723,210L724,212ZM685,216L684,218L682,218L681,220L680,221L677,221L677,223L676,225L675,226L674,228L672,229L671,230L670,231L668,233L667,234L665,235L663,235L664,233L665,231L666,230L668,229L669,228L671,227L672,226L673,224L674,223L676,221L677,220L678,219L679,218L681,217L682,215L681,213L682,214L681,212L682,210L683,208L684,210L683,213L684,214L685,216ZM735,218L734,219L733,218L733,220L731,220L731,218L731,215L730,213L729,212L727,213L727,210L727,208L729,209L731,208L733,209L733,211L733,213L734,215L735,217ZM716,208L716,210L715,211L713,212L712,214L711,215L708,215L707,216L705,217L706,215L706,212L706,209L707,206L705,205L708,205L710,206L711,207L713,206L715,208L716,206ZM688,204L687,206L687,204ZM691,203L689,203L687,202L687,200L688,201L690,202ZM739,211L737,211L735,210L733,209L732,208L733,206L731,204L730,202L728,201L727,199L728,198L732,198L734,197L735,198L736,200L738,201L737,203L737,205L738,207L739,209L739,211ZM724,205L723,204L721,203L720,202L718,202L716,203L717,201L717,199L719,198L720,199L722,201L723,202L724,204ZM707,197L707,199L706,201L705,200L706,198ZM722,199L720,197L722,198ZM717,195L718,196L717,195L715,194L714,193L716,193L717,195ZM701,196L701,198L700,200L698,201L697,199L696,197L695,196L694,194L693,192L692,191L690,190L692,189L694,189L696,189L698,190L700,191L701,192L701,194ZM707,190L706,192L704,191L704,188L706,189ZM728,186L727,187L726,189L724,188L725,185L725,184L727,185ZM706,175L706,178L705,176L706,175ZM700,258L698,259L696,259L697,257L699,258Z"><title>Philippines</title></path>
+<path class="land " d="M343,248L342,251L342,252L341,254L338,256L336,257L334,257L332,258L330,259L328,258L327,257L326,255L325,253L324,251L324,247L324,243L324,241L323,239L324,236L323,239L324,237L325,235L325,233L326,230L327,229L327,226L330,226L328,225L326,224L327,223L329,225L328,223L329,225L332,227L334,229L334,231L336,232L337,234L338,235L339,237L339,239L340,240L341,242L342,244L343,246Z"><title>Sri Lanka</title></path>
+<path class="land " d="M705,83L704,85L704,87L704,89L703,90L702,92L702,95L701,97L700,99L700,101L699,103L697,104L696,106L696,107L696,110L694,111L693,108L692,107L690,105L689,103L689,101L688,99L689,98L689,95L690,94L691,92L692,90L693,88L694,87L695,86L696,84L697,83L699,82L701,81L703,81L705,82Z"><title>Taiwan</title></path>
+<path class="land " d="M763,66L762,68L760,69L759,70L758,72L757,73L758,71L758,69L759,67L761,67Z"><title>Japan</title></path>
+<path class="land " d="M23,400L21,400L23,400Z"><title>Seychelles</title></path>
+<path class="land hl2" d="M543,301L541,302L540,300L543,301Z"><title>Singapore</title></path>
+<path class="land " d="M59,72L60,74L59,73Z"><title>Bahrain</title></path>
+<polyline class="route " points="67.9,64.5 112.2,70.0 133.9,90.3 162.9,129.0 235.2,202.8 330.2,263.6 434.3,259.9 484.0,265.4 510.3,285.7 537.4,302.3 547.4,301.4 570.0,271.9 606.2,221.2 651.4,147.5 696.7,87.6"/>
+<polyline class="route alt" points="457.8,259.0 473.2,293.1 502.1,331.8 529.3,361.3 555.5,374.2 559.1,368.7"/>
+<polyline class="route alt" points="434.3,259.9 466.0,304.2 524.8,377.9 597.1,405.5 648.7,398.2 648.7,389.0 656.9,368.7 668.6,331.8 676.8,299.6 684.0,258.1"/>
+<polyline class="route kra" points="494.0,221.7 499.4,216.6"/>
+<circle class="mk " cx="112.2" cy="70.0" r="7"/>
+<text class="mknum" x="112.2" y="74.0">1</text>
+<circle class="mk " cx="510.3" cy="285.7" r="7"/>
+<text class="mknum" x="510.3" y="289.7">2</text>
+<circle class="mk alt" cx="648.7" cy="393.6" r="7"/>
+<text class="mknum" x="648.7" y="397.6">3</text>
+<circle class="mk alt" cx="559.1" cy="368.7" r="4"/>
+<circle class="mk sg" cx="541.5" cy="301.4" r="4"/>
+<text class="lb " x="123.0" y="49.8">① ฮอร์มุซ</text>
+<text class="lb " x="398.1" y="298.6">② มะละกา</text>
+<text class="lb " x="606.2" y="413.8">③ ลอมบอก (อ้อม)</text>
+<text class="lb s" x="548.3" y="311.5">สิงคโปร์</text>
+<text class="lb b" x="503.0" y="186.2">ไทย</text>
+<text class="lb s" x="411.7" y="212.0">④ แลนด์บริดจ์?</text>
+<text class="lb s" x="27.1" y="115.2">ซาอุฯ</text>
+<text class="lb s" x="99.5" y="27.7">อิหร่าน</text>
+<text class="lb s" x="289.5" y="119.8">อินเดีย</text>
+<text class="lb s" x="624.3" y="64.5">→ จีน ญี่ปุ่น เกาหลี</text>
+<text class="lb sea" x="181.0" y="258.1">มหาสมุทรอินเดีย</text>
+<text class="lb sea" x="610.7" y="188.9">ทะเลจีนใต้</text>
+<text class="lb s" x="511.2" y="379.7">ซุนดา</text>
+</svg>
+<figcaption>เส้นแดงทึบ = เส้นทางหลักอ่าวเปอร์เซีย → ช่องแคบมะละกา → เอเชียตะวันออก · เส้นประ = เส้นทางอ้อมผ่านช่องแคบซุนดาและลอมบอก · เส้นทางวาดโดยประมาณ · <b>ไทย</b> และ <b>สิงคโปร์</b> เน้นสี · ฐานแผนที่: Natural Earth 1:10m (สาธารณสมบัติ) · ตัวเลขการไหลของน้ำมันดูในตารางด้านล่าง</figcaption>
+</figure>
+<table class="sym"><tr><th>ช่องแคบ / เส้นทาง</th><th>น้ำมันที่ผ่าน (ล้านบาร์เรล/วัน, ครึ่งแรก 2568)</th><th>ความหมาย</th></tr>
+<tr><td>ฮอร์มุซ</td><td>20.9</td><td>ราว 1 ใน 4 ของน้ำมันที่ค้าทางทะเล · เกือบไม่มีทางเลี่ยง มีแค่ท่อบางสาย</td></tr>
+<tr><td>มะละกา</td><td>23.2</td><td>ราว 29% ของน้ำมันที่ขนทางทะเล · สายเลือดของจีน ญี่ปุ่น เกาหลี และไทย</td></tr>
+<tr><td>สุเอซ/SUMED + บับเอลมันเดบ</td><td>4.9 / 4.2</td><td>เชื่อมยุโรป–เอเชีย</td></tr>
+<tr><td>แหลมกู๊ดโฮป</td><td>9.1</td><td>EIA ไม่นับเป็นช่องแคบ แต่เป็นเส้นทางอ้อมเมื่อทะเลแดงไม่ปลอดภัย</td></tr>
+<tr><td>ปานามา</td><td>2.3 (ปีงบ 2568)</td><td>สำคัญต่อเส้นทางอเมริกา–เอเชีย และขึ้นกับระดับน้ำในคลอง</td></tr></table>
+<p class="src">แหล่ง: U.S. EIA, <i>World Oil Transit Chokepoints</i> (ปรับปรุง 3 มี.ค. 2569)</p>
+<p><b>"ภาวะกลืนไม่เข้าคายไม่ออกแห่งมะละกา"</b> (Malacca dilemma) คือคำที่ใช้ในจีนตั้งแต่ต้นทศวรรษ 2000 เพื่ออธิบายความกังวลที่น้ำมันนำเข้าส่วนใหญ่ต้องผ่านช่องแคบที่จีนไม่ได้ควบคุม นี่เป็นเหตุผลส่วนหนึ่งที่จีนลงทุนท่อส่งน้ำมันและท่าเรือทางเลือก ส่วนไทยเองมีการถกเถียงเรื่อง <b>แลนด์บริดจ์ ชุมพร–ระนอง</b> ซึ่งเป็นท่าเรือสองฝั่งที่เชื่อมกันด้วยทางบกและราง โดยมองว่าเป็นทางเลือกเลี่ยงมะละกา แต่ยังมีคำถามว่าคุ้มค่าหรือไม่ เพราะต้องขนถ่ายสินค้าสองรอบ <span class="live" data-q="แลนด์บริดจ์ ชุมพร ระนอง ความคืบหน้า ล่าสุด" data-src="https://www.otp.go.th">สถานะโครงการเปลี่ยนตามนโยบายรัฐบาล · ตรวจสอบความคืบหน้าล่าสุด</span></p>
+
+<div class="sim" id="sim-hz">
+<b>เครื่องจำลอง: ถ้าช่องแคบถูกปิด ไทยขาดน้ำมันเท่าไร?</b> <span class="small">แบบจำลองอย่างง่ายเพื่อฝึกคิด ไม่ใช่การพยากรณ์ ค่าตั้งต้นมาจากข้อมูลรัฐบาลไทย (มี.ค. 2569): น้ำมันนำเข้าราว 50% ผ่านฮอร์มุซ และสำรองรวมมากกว่า 90 วัน</span>
+<svg viewBox="0 0 600 120" id="hz-svg" role="img" aria-label="แถบแสดงสัดส่วนน้ำมันนำเข้าที่ขาดหาย"></svg>
+<div class="ctrl">
+<label>สัดส่วนน้ำมันนำเข้าที่ผ่านฮอร์มุซ <input type="range" id="hz-s" min="0" max="100" step="5" value="50"> <b id="hz-sv"></b></label>
+<label>การเดินเรือผ่านฮอร์มุซลดลง <input type="range" id="hz-c" min="0" max="100" step="5" value="60"> <b id="hz-cv"></b></label>
+<label>หาแหล่งอื่นมาทดแทนได้ <input type="range" id="hz-r" min="0" max="100" step="5" value="30"> <b id="hz-rv"></b></label>
+<label>สำรองน้ำมัน (วันของการนำเข้า) <input type="range" id="hz-d" min="30" max="150" step="10" value="90"> <b id="hz-dv"></b></label></div>
+<div id="hz-out" class="small"></div>
+</div>
+<script>
+(function(){
+  function g(i){ return +document.getElementById(i).value; }
+  function draw(){
+    var s=g('hz-s')/100, c=g('hz-c')/100, r=g('hz-r')/100, d=g('hz-d');
+    document.getElementById('hz-sv').textContent=Math.round(s*100)+'%';
+    document.getElementById('hz-cv').textContent=Math.round(c*100)+'%';
+    document.getElementById('hz-rv').textContent=Math.round(r*100)+'% ของส่วนที่หาย';
+    document.getElementById('hz-dv').textContent=d+' วัน';
+    var lost=s*c, gap=lost*(1-r);
+    var W=560, x0=20, svg='';
+    svg+='<rect x="'+x0+'" y="20" width="'+W+'" height="34" fill="#007A55" rx="4"/>';
+    svg+='<rect x="'+(x0+W*(1-lost))+'" y="20" width="'+(W*lost)+'" height="34" fill="#9A4A00" rx="4"/>';
+    svg+='<rect x="'+(x0+W*(1-gap))+'" y="20" width="'+(W*gap)+'" height="34" fill="#C62828" rx="4"/>';
+    svg+='<g font-size="12" class="vt"><text x="'+x0+'" y="75">■ เขียว: ยังมาได้ตามปกติ</text><text x="'+(x0+190)+'" y="75">■ ส้ม: หายแต่หาแหล่งอื่นทดแทนได้</text><text x="'+(x0+410)+'" y="75">■ แดง: ขาดจริง</text></g>';
+    document.getElementById('hz-svg').innerHTML=svg;
+    var days = gap>0 ? d/gap : Infinity;
+    document.getElementById('hz-out').innerHTML='ขาดหายก่อนหาแหล่งทดแทน = '+(s*100).toFixed(0)+'% × '+(c*100).toFixed(0)+'% = <b>'+(lost*100).toFixed(1)+'%</b> ของการนำเข้า · หลังทดแทนแล้วยังขาด <b>'+(gap*100).toFixed(1)+'%</b> · ถ้าดึงสำรองมาเติมเฉพาะส่วนที่ขาด สำรองจะพยุงได้ราว <b>'+(isFinite(days)?days.toFixed(0)+' วัน':'ไม่จำกัด (ไม่ขาด)')+'</b> <span class="small">(สำรอง ÷ สัดส่วนที่ขาด · สมมติว่าความต้องการใช้คงที่และสำรองนับเป็นวันของการนำเข้า ซึ่งง่ายกว่าความจริงมาก)</span>';
+  }
+  ['hz-s','hz-c','hz-r','hz-d'].forEach(function(i){ document.getElementById(i).oninput=draw; }); draw();
+})();
+</script>
+<div class="card steps"><b>ตัวอย่างแก้ให้ดู: เรืออ้อมเส้นทางเสียเวลาเพิ่มกี่วัน? (ตัวเลขสมมติ)</b>
+<ol><li>สมมติเส้นทางอ้อมไกลขึ้น 1,000 ไมล์ทะเล (nautical mile) เรือแล่นเฉลี่ย 12 นอต (knot หรือ ไมล์ทะเล/ชั่วโมง)</li>
+<li>หนึ่งวันแล่นได้ 12 × 24 = 288 ไมล์ทะเล</li>
+<li>เวลาเพิ่ม = 1,000 ÷ 288 = <b>3.47 วัน</b> ต่อเที่ยว ซึ่งหมายถึงค่าเช่าเรือ ค่าเชื้อเพลิง ค่าประกัน และสต็อกที่อยู่ระหว่างทางเพิ่มขึ้น (รายละเอียดเรื่องต้นทุนขนส่งอยู่ใน G1)</li></ol></div>
+<div data-num="n4"></div>
+<div data-num="n5"></div>
+<div data-mcq="m3"></div>
+<div data-mcq="m4"></div>
+<div data-done="s4"></div>
+
+<h2 id="s5"><span class="ic" aria-hidden="true">📘</span> 5. ทรัพยากรไม่ใช่ชะตากรรม</h2>
+<div class="card intuition">
+<p><b>สัญชาตญาณ:</b> ถ้าทรัพยากรทำให้รวย ประเทศที่มีน้ำมันมากทุกประเทศคงรวยหมด แต่ความจริงไม่ใช่ นักเศรษฐศาสตร์เรียกปรากฏการณ์นี้ว่า <b>"คำสาปทรัพยากร"</b> (resource curse) เพราะรายได้จากทรัพยากรอาจทำให้ค่าเงินแข็งจนอุตสาหกรรมอื่นแข่งไม่ได้ (Dutch disease) ทำให้รายได้รัฐผันผวนตามราคาโลก และเปิดช่องให้คอร์รัปชัน</p>
+<p><b>แต่หลักฐานไม่ได้บอกว่าเป็นคำสาปเสมอไป:</b> การวิเคราะห์อภิมาน (meta-analysis) 43 งานวิจัยพบว่า เมื่อปรับแก้ปัญหาที่งานซึ่งพบผลมักได้ตีพิมพ์มากกว่า (publication bias) ผลเฉลี่ยของ "คำสาป" อ่อนลงมาก และขึ้นกับ <b>คุณภาพสถาบัน</b> เป็นสำคัญ ประเทศที่มีสถาบันดี เช่น นอร์เวย์ ใช้ทรัพยากรได้ดี ส่วนประเทศที่ไม่มีทรัพยากรแต่มีสถาบันดีอย่างสิงคโปร์ก็รวยได้ (เรียนต่อใน D12)</p>
+<p class="src">แหล่ง: Havranek, T., Horvath, R. &amp; Zeynalov, A. (2016) "Natural Resources and Economic Growth: A Meta-Analysis", <i>World Development</i> 88: 134–151</p></div>
+<div class="hist"><p><b>วิกฤตน้ำมัน 1973:</b> หลังสงครามยมคิปปูร์ ประเทศผู้ส่งออกน้ำมันอาหรับคว่ำบาตรน้ำมันต่อประเทศที่สนับสนุนอิสราเอล ราคาน้ำมันขึ้นจากราว 3 ดอลลาร์เป็นเกือบ 12 ดอลลาร์ต่อบาร์เรลภายในไม่กี่เดือน ประเทศผู้นำเข้าทั่วโลกเจอเงินเฟ้อและเศรษฐกิจถดถอย บทเรียนนี้นำไปสู่การตั้ง <b>สำนักงานพลังงานระหว่างประเทศ (IEA)</b> ในปี 1974 และแนวคิดเรื่องสำรองน้ำมันเชิงยุทธศาสตร์ ซึ่งไทยใช้ในปี 2569</p>
+<p class="src">แหล่ง: U.S. Department of State, Office of the Historian "Oil Embargo, 1973–1974"; IEA "History"</p></div>
+<div class="worked"><p><b>ไทยปี 2569: ใช้ "สิ่งที่มี" พยุงช่วงวิกฤต</b> รัฐบาลไม่ได้ใช้แค่เงินอุดหนุน แต่ใช้ทรัพยากรที่ไทยมีอยู่ด้วย คือก๊าซจากอ่าวไทย ก๊าซผ่านท่อจากเมียนมา และพื้นที่พัฒนาร่วมไทย–มาเลเซีย ซึ่งเป็นผลจากการเจรจาแบ่งปันทรัพยากรในเขตทับซ้อนแทนการขัดแย้ง</p>
+<p><b>เงื่อนไขที่ทำให้ช่วยได้:</b> มีแหล่งในประเทศและแหล่งใกล้เคียงอยู่แล้ว มีสำรองมากกว่า 90 วัน และมีกองทุนน้ำมันเป็นกันชนราคา</p>
+<p><b>ข้อจำกัด:</b> กองทุนน้ำมันมีฐานะสุทธิเพียงราว 2,459 ล้านบาท (1 มี.ค. 2569) และบัญชี LPG ติดลบกว่า 37,854 ล้านบาท การตรึงราคาจึงเป็นการ "ซื้อเวลา" ไม่ใช่ทางออกระยะยาว (ทบทวนต้นทุนของการควบคุมราคาได้ในบท M3)</p>
+<p class="src">แหล่ง: thailand.go.th (4 มี.ค. 2569)</p></div>
+<div class="persp">
+<dl>
+<dt>🏛️ รัฐ</dt><dd>มองเป็นเรื่อง <b>ความมั่นคงพลังงานและอาหาร</b> เครื่องมือที่ใช้คือการกระจายแหล่งนำเข้า สำรองเชิงยุทธศาสตร์ ความตกลงกับประเทศผู้ผลิต และกองทุนรักษาเสถียรภาพราคา ครม. สั่งหาแหล่งนำเข้าใหม่ภายในหนึ่งสัปดาห์ (มี.ค. 2569)</dd>
+<dt>🏭 ผู้ประกอบการ</dt><dd>มองเป็นเรื่อง <b>ต้นทุนและความต่อเนื่องของซัพพลาย</b> ผู้ผลิตรถ EV หรืออิเล็กทรอนิกส์ต้องถามว่าแร่ที่ใช้มาจากไหนและถูกจำกัดการส่งออกได้ไหม ส่วนผู้ส่งออกยางต้องพิสูจน์ที่มาของสินค้าตามกฎ EUDR ของ EU</dd>
+<dt>🌐 องค์การระหว่างประเทศ</dt><dd><b>IEA</b> เตือนว่าการกระจุกตัวของแร่สำคัญและมาตรการจำกัดการส่งออกเป็นความเสี่ยงต่อความมั่นคงพลังงานโลก (2025) ส่วนองค์กรภาคประชาสังคมในลุ่มน้ำโขงเรียกร้องให้การสร้างเขื่อนคำนึงถึงชุมชนและประมงท้ายน้ำ</dd>
+</dl></div>
+<div data-mcq="m5"></div>
+<div data-done="s5"></div>
+
+<div class="gl">
+<p><b>⚖️ ใครได้ ใครเสีย: ประเทศหนึ่งปิดเส้นทางขนส่งน้ำมันผ่านช่องแคบสำคัญชั่วคราว</b></p>
+<table><tr><th>กลุ่ม</th><th>ได้</th><th>เสีย / เสี่ยง</th></tr><tr><td>ผู้ส่งออกน้ำมันที่มีเส้นทางอื่น</td><td>ราคาขายสูงขึ้น</td><td>-</td></tr><tr><td>ประเทศนำเข้าพลังงานอย่างไทย</td><td>-</td><td>ค่าพลังงานและเงินเฟ้อสูงขึ้น</td></tr><tr><td>บริษัทเดินเรือและประกันภัย</td><td>ค่าระวางและเบี้ยประกันสูงขึ้น</td><td>ความเสี่ยงต่อลูกเรือและเรือ</td></tr><tr><td>ครัวเรือนรายได้น้อย</td><td>-</td><td>สัดส่วนค่าพลังงานต่อรายได้สูง จึงรับผลหนัก</td></tr></table></div>
+<h2 id="s6"><span class="ic" aria-hidden="true">📘</span> 6. งานจริง: บันทึกความมั่นคงสินค้า (commodity security brief)</h2>
+<div class="card task">
+<p><b>สถานการณ์:</b> คุณเป็นเจ้าหน้าที่ใน สคต. ผู้อำนวยการขอบันทึก 1 หน้าเรื่อง <b>ยางธรรมชาติของไทย</b> เพื่อเตรียมประชุมกับสมาคมผู้ส่งออก ข้อมูลที่มี:</p>
+<ul><li>ไทยผลิตยางธรรมชาติราว 33.5% ของโลก (2567) และส่งออกน้ำยางข้นราว 53.2% ของปริมาณการค้าโลก</li>
+<li>ตลาดส่งออกยางขั้นกลางปี 2568: <img class="cflag" alt="ธง CN" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiBpZD0iZmxhZy1pY29ucy1jbiIgdmlld0JveD0iMCAwIDY0MCA0ODAiPgogIDxkZWZzPgogICAgPHBhdGggaWQ9ImNuLWEiIGZpbGw9IiNmZjAiIGQ9Ik0tLjYuOCAwLTEgLjYuOC0xLS4zaDJ6Ii8+CiAgPC9kZWZzPgogIDxwYXRoIGZpbGw9IiNlZTFjMjUiIGQ9Ik0wIDBoNjQwdjQ4MEgweiIvPgogIDx1c2UgeGxpbms6aHJlZj0iI2NuLWEiIHdpZHRoPSIzMCIgaGVpZ2h0PSIyMCIgdHJhbnNmb3JtPSJtYXRyaXgoNzEuOTk5MSAwIDAgNzIgMTIwIDEyMCkiLz4KICA8dXNlIHhsaW5rOmhyZWY9IiNjbi1hIiB3aWR0aD0iMzAiIGhlaWdodD0iMjAiIHRyYW5zZm9ybT0ibWF0cml4KC0xMi4zMzU2MiAtMjAuNTg3MSAyMC41ODY4NCAtMTIuMzM1NzcgMjQwLjMgNDgpIi8+CiAgPHVzZSB4bGluazpocmVmPSIjY24tYSIgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiB0cmFuc2Zvcm09Im1hdHJpeCgtMy4zODU3MyAtMjMuNzU5OTggMjMuNzU5NjggLTMuMzg1NzggMjg4IDk1LjgpIi8+CiAgPHVzZSB4bGluazpocmVmPSIjY24tYSIgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiB0cmFuc2Zvcm09Im1hdHJpeCg2LjU5OTEgLTIzLjA3NDkgMjMuMDc0NiA2LjU5OTE5IDI4OCAxNjgpIi8+CiAgPHVzZSB4bGluazpocmVmPSIjY24tYSIgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiB0cmFuc2Zvcm09Im1hdHJpeCgxNC45OTkxIC0xOC43MzU1NyAxOC43MzUzMyAxNC45OTkyOSAyNDAgMjE2KSIvPgo8L3N2Zz4K"> จีน 61.3%, <img class="cflag" alt="ธง MY" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJmbGFnLWljb25zLW15IiB2aWV3Qm94PSIwIDAgNjQwIDQ4MCI+CiAgPGcgY2xpcC1wYXRoPSJ1cmwoI215LWEpIj4KICAgIDxwYXRoIGZpbGw9IiNDMDAiIGQ9Ik0wIDBoNjQwdjQ4MEgweiIvPgogICAgPHBhdGggZmlsbD0iI0MwMCIgZD0iTTAgMGg2NDB2MzQuM0gweiIvPgogICAgPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTAgMzQuM2g2NDB2MzQuM0gweiIvPgogICAgPHBhdGggZmlsbD0iI0MwMCIgZD0iTTAgNjguNmg2NDB2MzQuM0gweiIvPgogICAgPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTAgMTAyLjloNjQwVjEzN0gweiIvPgogICAgPHBhdGggZmlsbD0iI0MwMCIgZD0iTTAgMTM3LjFoNjQwdjM0LjNIMHoiLz4KICAgIDxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0wIDE3MS40aDY0MHYzNC4zSDB6Ii8+CiAgICA8cGF0aCBmaWxsPSIjQzAwIiBkPSJNMCAyMDUuN2g2NDBWMjQwSDB6Ii8+CiAgICA8cGF0aCBmaWxsPSIjZmZmIiBkPSJNMCAyNDBoNjQwdjM0LjNIMHoiLz4KICAgIDxwYXRoIGZpbGw9IiNDMDAiIGQ9Ik0wIDI3NC4zaDY0MHYzNC4zSDB6Ii8+CiAgICA8cGF0aCBmaWxsPSIjZmZmIiBkPSJNMCAzMDguNmg2NDB2MzQuM0gweiIvPgogICAgPHBhdGggZmlsbD0iI0MwMCIgZD0iTTAgMzQyLjloNjQwVjM3N0gweiIvPgogICAgPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTAgMzc3LjFoNjQwdjM0LjNIMHoiLz4KICAgIDxwYXRoIGZpbGw9IiNDMDAiIGQ9Ik0wIDQxMS40aDY0MHYzNC4zSDB6Ii8+CiAgICA8cGF0aCBmaWxsPSIjZmZmIiBkPSJNMCA0NDUuN2g2NDBWNDgwSDB6Ii8+CiAgICA8cGF0aCBmaWxsPSIjMDA2IiBkPSJNMCAuNWgzMjB2Mjc0LjNIMHoiLz4KICAgIDxwYXRoIGZpbGw9IiNGQzAiIGQ9Im0yMDcuNSA3My44IDYgNDAuNyAyMy0zNC0xMi40IDM5LjIgMzUuNS0yMC44LTI4LjEgMzAgNDEtMy4yLTM4LjMgMTQuOCAzOC4zIDE0LjgtNDEtMy4yIDI4LjEgMzAtMzUuNS0yMC44IDEyLjMgMzkuMy0yMy0zNC4xLTYgNDAuNy01LjktNDAuNy0yMyAzNCAxMi40LTM5LjItMzUuNSAyMC44IDI4LTMwLTQxIDMuMiAzOC40LTE0LjgtMzguMy0xNC44IDQxIDMuMi0yOC4xLTMwIDM1LjUgMjAuOC0xMi40LTM5LjMgMjMgMzQuMXptLTMzLjMgMS43YTcxIDcxIDAgMCAwLTEwMCA2NSA3MSA3MSAwIDAgMCAxMDAgNjUgODAgODAgMCAwIDEtODMuMiA2LjIgODAgODAgMCAwIDEtNDMuNC03MS4yIDgwIDgwIDAgMCAxIDEyNi42LTY1Ii8+CiAgPC9nPgogIDxkZWZzPgogICAgPGNsaXBQYXRoIGlkPSJteS1hIj4KICAgICAgPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTAgMGg2NDB2NDgwSDB6Ii8+CiAgICA8L2NsaXBQYXRoPgogIDwvZGVmcz4KPC9zdmc+Cg=="> มาเลเซีย 7.0%, <img class="cflag" alt="ธง JP" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJmbGFnLWljb25zLWpwIiB2aWV3Qm94PSIwIDAgNjQwIDQ4MCI+CiAgPGRlZnM+CiAgICA8Y2xpcFBhdGggaWQ9ImpwLWEiPgogICAgICA8cGF0aCBmaWxsLW9wYWNpdHk9Ii43IiBkPSJNLTg4IDMyaDY0MHY0ODBILTg4eiIvPgogICAgPC9jbGlwUGF0aD4KICA8L2RlZnM+CiAgPGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2Utd2lkdGg9IjFwdCIgY2xpcC1wYXRoPSJ1cmwoI2pwLWEpIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4OCAtMzIpIj4KICAgIDxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0tMTI4IDMyaDcyMHY0ODBoLTcyMHoiLz4KICAgIDxjaXJjbGUgY3g9IjUyMy4xIiBjeT0iMzQ0LjEiIHI9IjE5NC45IiBmaWxsPSIjYmMwMDJkIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMTY4LjQgOC42KXNjYWxlKC43NjU1NCkiLz4KICA8L2c+Cjwvc3ZnPgo="> ญี่ปุ่น 5.5%, <img class="cflag" alt="ธง US" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJmbGFnLWljb25zLXVzIiB2aWV3Qm94PSIwIDAgNjQwIDQ4MCI+CiAgPHBhdGggZmlsbD0iI2JkM2Q0NCIgZD0iTTAgMGg2NDB2NDgwSDAiLz4KICA8cGF0aCBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMzciIGQ9Ik0wIDU1LjNoNjQwTTAgMTI5aDY0ME0wIDIwM2g2NDBNMCAyNzdoNjQwTTAgMzUxaDY0ME0wIDQyNWg2NDAiLz4KICA8cGF0aCBmaWxsPSIjMTkyZjVkIiBkPSJNMCAwaDM2NC44djI1OC41SDAiLz4KICA8bWFya2VyIGlkPSJ1cy1hIiBtYXJrZXJIZWlnaHQ9IjMwIiBtYXJrZXJXaWR0aD0iMzAiPgogICAgPHBhdGggZmlsbD0iI2ZmZiIgZD0ibTE0IDAgOSAyN0wwIDEwaDI4TDUgMjd6Ii8+CiAgPC9tYXJrZXI+CiAgPHBhdGggZmlsbD0ibm9uZSIgbWFya2VyLW1pZD0idXJsKCN1cy1hKSIgZD0ibTAgMCAxNiAxMWg2MSA2MSA2MSA2MSA2MEw0NyAzN2g2MSA2MSA2MCA2MUwxNiA2M2g2MSA2MSA2MSA2MSA2MEw0NyA4OWg2MSA2MSA2MCA2MUwxNiAxMTVoNjEgNjEgNjEgNjEgNjBMNDcgMTQxaDYxIDYxIDYwIDYxTDE2IDE2Nmg2MSA2MSA2MSA2MSA2MEw0NyAxOTJoNjEgNjEgNjAgNjFMMTYgMjE4aDYxIDYxIDYxIDYxIDYweiIvPgo8L3N2Zz4K"> สหรัฐฯ 4.6%, <img class="cflag" alt="ธง IN" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiBpZD0iZmxhZy1pY29ucy1pbiIgdmlld0JveD0iMCAwIDY0MCA0ODAiPgogIDxwYXRoIGZpbGw9IiNmOTMiIGQ9Ik0wIDBoNjQwdjE2MEgweiIvPgogIDxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0wIDE2MGg2NDB2MTYwSDB6Ii8+CiAgPHBhdGggZmlsbD0iIzEyODgwNyIgZD0iTTAgMzIwaDY0MHYxNjBIMHoiLz4KICA8ZyB0cmFuc2Zvcm09Im1hdHJpeCgzLjIgMCAwIDMuMiAzMjAgMjQwKSI+CiAgICA8Y2lyY2xlIHI9IjIwIiBmaWxsPSIjMDA4Ii8+CiAgICA8Y2lyY2xlIHI9IjE3LjUiIGZpbGw9IiNmZmYiLz4KICAgIDxjaXJjbGUgcj0iMy41IiBmaWxsPSIjMDA4Ii8+CiAgICA8ZyBpZD0iaW4tZCI+CiAgICAgIDxnIGlkPSJpbi1jIj4KICAgICAgICA8ZyBpZD0iaW4tYiI+CiAgICAgICAgICA8ZyBpZD0iaW4tYSIgZmlsbD0iIzAwOCI+CiAgICAgICAgICAgIDxjaXJjbGUgcj0iLjkiIHRyYW5zZm9ybT0icm90YXRlKDcuNSAtOC44IDEzMy41KSIvPgogICAgICAgICAgICA8cGF0aCBkPSJNMCAxNy41LjYgNyAwIDJsLS42IDV6Ii8+CiAgICAgICAgICA8L2c+CiAgICAgICAgICA8dXNlIHhsaW5rOmhyZWY9IiNpbi1hIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB0cmFuc2Zvcm09InJvdGF0ZSgxNSkiLz4KICAgICAgICA8L2c+CiAgICAgICAgPHVzZSB4bGluazpocmVmPSIjaW4tYiIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdHJhbnNmb3JtPSJyb3RhdGUoMzApIi8+CiAgICAgIDwvZz4KICAgICAgPHVzZSB4bGluazpocmVmPSIjaW4tYyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdHJhbnNmb3JtPSJyb3RhdGUoNjApIi8+CiAgICA8L2c+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNpbi1kIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB0cmFuc2Zvcm09InJvdGF0ZSgxMjApIi8+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNpbi1kIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB0cmFuc2Zvcm09InJvdGF0ZSgtMTIwKSIvPgogIDwvZz4KPC9zdmc+Cg=="> อินเดีย 4.0%</li>
+<li><img class="cflag" alt="ธง EU" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiBpZD0iZmxhZy1pY29ucy1ldSIgdmlld0JveD0iMCAwIDY0MCA0ODAiPgogIDxkZWZzPgogICAgPGcgaWQ9ImV1LWQiPgogICAgICA8ZyBpZD0iZXUtYiI+CiAgICAgICAgPHBhdGggaWQ9ImV1LWEiIGQ9Im0wLTEtLjMgMSAuNS4xeiIvPgogICAgICAgIDx1c2UgeGxpbms6aHJlZj0iI2V1LWEiIHRyYW5zZm9ybT0ic2NhbGUoLTEgMSkiLz4KICAgICAgPC9nPgogICAgICA8ZyBpZD0iZXUtYyI+CiAgICAgICAgPHVzZSB4bGluazpocmVmPSIjZXUtYiIgdHJhbnNmb3JtPSJyb3RhdGUoNzIpIi8+CiAgICAgICAgPHVzZSB4bGluazpocmVmPSIjZXUtYiIgdHJhbnNmb3JtPSJyb3RhdGUoMTQ0KSIvPgogICAgICA8L2c+CiAgICAgIDx1c2UgeGxpbms6aHJlZj0iI2V1LWMiIHRyYW5zZm9ybT0ic2NhbGUoLTEgMSkiLz4KICAgIDwvZz4KICA8L2RlZnM+CiAgPHBhdGggZmlsbD0iIzAzOSIgZD0iTTAgMGg2NDB2NDgwSDB6Ii8+CiAgPGcgZmlsbD0iI2ZjMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzIwIDI0Mi4zKXNjYWxlKDIzLjcwMzcpIj4KICAgIDx1c2UgeGxpbms6aHJlZj0iI2V1LWQiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHk9Ii02Ii8+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNldS1kIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB5PSI2Ii8+CiAgICA8ZyBpZD0iZXUtZSI+CiAgICAgIDx1c2UgeGxpbms6aHJlZj0iI2V1LWQiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHg9Ii02Ii8+CiAgICAgIDx1c2UgeGxpbms6aHJlZj0iI2V1LWQiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHRyYW5zZm9ybT0icm90YXRlKC0xNDQgLTIuMyAtMi4xKSIvPgogICAgICA8dXNlIHhsaW5rOmhyZWY9IiNldS1kIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB0cmFuc2Zvcm09InJvdGF0ZSgxNDQgLTIuMSAtMi4zKSIvPgogICAgICA8dXNlIHhsaW5rOmhyZWY9IiNldS1kIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB0cmFuc2Zvcm09InJvdGF0ZSg3MiAtNC43IC0yKSIvPgogICAgICA8dXNlIHhsaW5rOmhyZWY9IiNldS1kIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB0cmFuc2Zvcm09InJvdGF0ZSg3MiAtNSAuNSkiLz4KICAgIDwvZz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI2V1LWUiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHRyYW5zZm9ybT0ic2NhbGUoLTEgMSkiLz4KICA8L2c+Cjwvc3ZnPgo="> กฎ EUDR (กฎระเบียบ EU ว่าด้วยสินค้าปลอดการทำลายป่า) มีกำหนดบังคับใช้ 30 ธ.ค. 2569 สำหรับรายใหญ่ และราว มิ.ย. 2570 สำหรับ SME โดยไทยอยู่ในกลุ่มประเทศความเสี่ยงต่ำ <span class="live" data-q="EUDR บังคับใช้ ล่าสุด ยางพารา" data-src="https://environment.ec.europa.eu/topics/forests/deforestation/regulation-deforestation-free-products_en">กำหนดการของ EUDR เคยถูกเลื่อนมาแล้ว · ตรวจสอบล่าสุด</span></li></ul>
+<p class="src">แหล่ง: Krungsri Research, <i>Industry Outlook 2026–2028: Rubber</i></p>
+<p><b>เขียน:</b> (1) ไทย "มี" อะไรในสินค้านี้ (2) จุดเปราะบาง: คำนวณ HHI เฉพาะ 5 ตลาดที่ให้มา และบอกความหมาย (3) ความเสี่ยงด้านกฎระเบียบ (4) ข้อเสนอ 3 ข้อสำหรับ สคต.</p></div>
+<div data-text="task1" data-min="300" data-reveal="model1" data-rows="12"></div>
+<ul data-rubric="r1" class="rubric">
+<li>ระบุจุดแข็งด้วยตัวเลขพร้อมปีที่อ้าง</li>
+<li>คำนวณ HHI ถูกต้อง และอธิบายว่าการพึ่งตลาดจีนเป็นความเปราะบาง</li>
+<li>เชื่อม EUDR กับทั้งความเสี่ยงและโอกาส</li>
+<li>ข้อเสนอทำได้จริงในบทบาท สคต. และระบุว่าต้องใช้ข้อมูลอะไรเพิ่ม</li></ul>
+<div id="model1" data-reveal-body><div class="card">
+<p><b>ตัวอย่างคำตอบ (หนึ่งในหลายแบบที่ดี)</b></p>
+<p><b>สิ่งที่ไทยมี:</b> ไทยเป็นผู้ผลิตยางธรรมชาติอันดับ 1 ของโลก (ราว 33.5% ปี 2567) และครองการค้าน้ำยางข้นโลกกว่าครึ่ง ไทยจึงมีอำนาจด้านอุปทานในระดับหนึ่ง</p>
+<p><b>จุดเปราะบาง:</b> HHI ของ 5 ตลาดที่ให้มา = 0.613² + 0.070² + 0.055² + 0.046² + 0.040² = 0.3758 + 0.0049 + 0.0030 + 0.0021 + 0.0016 = <b>ราว 0.387</b> ซึ่งกระจุกตัวสูง (เทียบเกณฑ์ 0.25 ในบท D1) และเกือบทั้งหมดมาจากจีน ถ้าเศรษฐกิจหรือนโยบายจีนเปลี่ยน ผู้ส่งออกไทยจะกระทบหนัก ข้อสังเกตคือ HHI จริงจะต่ำกว่านี้เล็กน้อย เพราะยังมีตลาดอื่นที่ไม่ได้ระบุ</p>
+<p><b>กฎระเบียบ:</b> EUDR เป็นทั้งความเสี่ยง เพราะผู้ส่งออกต้องพิสูจน์พิกัดสวน และเป็นโอกาส เพราะ Krungsri Research ระบุว่าจีนเพิ่มการนำเข้าจากไทยส่วนหนึ่งเพราะเชื่อมั่นระบบตรวจสอบย้อนกลับของไทย</p>
+<p><b>ข้อเสนอ:</b> (1) ร่วมกับ กยท. ทำข้อมูลตรวจสอบย้อนกลับเป็นภาษาของผู้ซื้อ (2) จัดคณะผู้ซื้อจากตลาดรองเช่นอินเดียและญี่ปุ่นมาดูงาน เพื่อลดการพึ่งพาจีน (3) ติดตามกำหนดการ EUDR และแจ้งเตือนผู้ส่งออกล่วงหน้า <b>ข้อมูลที่ต้องเพิ่ม:</b> ส่วนแบ่งตลาดไทยในการนำเข้าของแต่ละประเทศ และต้นทุนการปฏิบัติตาม EUDR ต่อตัน</p></div></div>
+<div data-done="s6"></div>
+
+<h2 id="s7"><span class="ic" aria-hidden="true">🧠</span> 7. ดึงความจำ + ศัพท์</h2>
+<div id="cards"></div>
+<h3>ศัพท์ไทย–อังกฤษ</h3>
+<table class="terms vocab"><tr><th>ไทย</th><th>English</th><th>ใช้ในประโยค / หมายเหตุ</th></tr><tr><td>ปัจจัยการผลิตที่มีอยู่</td><td>factor endowments</td><td class="small"></td></tr><tr><td>ทฤษฎีเฮคเชอร์–โอลิน</td><td>Heckscher–Ohlin theory (H-O)</td><td class="small"></td></tr><tr><td>อัตราพึ่งพาตนเอง</td><td>self-sufficiency ratio (SSR)</td><td class="small"></td></tr><tr><td>อัตราพึ่งพาการนำเข้า</td><td>import dependency ratio</td><td class="small"></td></tr><tr><td>ช่องแคบ / จุดคอขวด</td><td>chokepoint</td><td class="small"></td></tr><tr><td>แร่สำคัญ</td><td>critical minerals</td><td class="small"></td></tr><tr><td>การแปรรูป/ถลุงแร่</td><td>refining / processing</td><td class="small"></td></tr><tr><td>คำสาปทรัพยากร</td><td>resource curse</td><td class="small"></td></tr><tr><td>โรคดัตช์</td><td>Dutch disease</td><td class="small"></td></tr><tr><td>ความมั่นคงทางพลังงาน</td><td>energy security</td><td class="small"></td></tr><tr><td>สำรองเชิงยุทธศาสตร์</td><td>strategic reserves</td><td class="small"></td></tr><tr><td>ไมล์ทะเล / นอต</td><td>nautical mile / knot (nm / kn)</td><td class="small"></td></tr><tr><td>กฎระเบียบสินค้าปลอดการทำลายป่าของ EU</td><td>EU Deforestation Regulation (EUDR)</td><td class="small"></td></tr><tr><td>พื้นที่พัฒนาร่วม</td><td>Joint Development Area (JDA)</td><td class="small"></td></tr></table>
+<div class="more"><ul>
+<li><b>U.S. EIA – World Oil Transit Chokepoints</b> (eia.gov) แผนที่และตัวเลขช่องแคบทั้งหมด อัปเดตเป็นระยะ</li>
+<li><b>IEA – Global Critical Minerals Outlook</b> (iea.org) ข้อมูลว่าใครผลิตและแปรรูปแร่อะไร พร้อมกราฟเชิงโต้ตอบ</li>
+<li><b>CORE Econ – The Economy 2.0</b> (core-econ.org) ตำราฟรี มีบทเรื่องการค้าและทรัพยากร</li>
+<li><b>DITP E-Academy</b> (e-academy.ditp.go.th) คอร์สฟรีของกรมส่งเสริมการค้าระหว่างประเทศสำหรับผู้ประกอบการ</li></ul></div>
+<h3>แหล่งข้อมูลของบทนี้</h3>
+<ul class="src"><li>thailand.go.th, "Holding the Line: How Thailand Is Shielding Households from the Middle East Energy Shock" (4 มี.ค. 2569)</li>
+<li>The Star / ANN, "Middle East conflict shakes energy markets; Thailand flagged as Asia's most exposed importer" (4 มี.ค. 2569)</li>
+<li>ABC News, "4 phases of the Iran war" (7 พ.ค. 2569); Al Jazeera, "Hormuz oil traffic is down 40 percent" (24 พ.ย. 2569)</li>
+<li>U.S. EIA, <i>World Oil Transit Chokepoints</i> (ปรับปรุง 3 มี.ค. 2569)</li>
+<li>IEA (2025) <i>Global Critical Minerals Outlook 2025</i>, Executive Summary</li>
+<li>กรมการค้าต่างประเทศ ผ่าน Nation Thailand (21 ม.ค. 2569); Vietnam News (ม.ค. 2569)</li>
+<li>Krungsri Research, <i>Industry Outlook 2026–2028: Rubber Industry</i></li>
+<li>Havranek, Horvath &amp; Zeynalov (2016) <i>World Development</i> 88: 134–151</li>
+<li>U.S. Department of State, Office of the Historian, "Oil Embargo, 1973–1974"</li>
+<li>ธงชาติ: flag-icons (สัญญาอนุญาต MIT)</li></ul>
+<div data-done="s7"></div>
+<p><a href="index.html">← กลับหน้าหลัก</a> · บทถัดไปที่แนะนำ: <b>D14 ประวัติศาสตร์เศรษฐกิจการค้า</b> หรือ <b>M4 ต้นทุนและโครงสร้างตลาด</b></p>
+</main>
+<script>var U={"id": "D11", "title": "D11 ภูมิศาสตร์เศรษฐกิจและทรัพยากร: ใครมีอะไร ใครต้องการอะไร", "mcq": {"m1": {"q": "ตามแนวคิด Heckscher–Ohlin ประเทศที่มีแรงงานมากแต่ทุนน้อย ควรส่งออกสินค้าแบบใด?", "opts": ["สินค้าที่ใช้ทุนเข้มข้น เช่น เครื่องบิน", "สินค้าที่ใช้แรงงานเข้มข้น เช่น เสื้อผ้า ประกอบชิ้นส่วน", "สินค้าที่ใช้น้ำมันมาก", "ไม่ควรส่งออกอะไร เพราะขาดทุน"], "ans": 1, "ex": "ประเทศจะได้เปรียบในสินค้าที่ใช้ปัจจัยที่ตัวเองมีมากและราคาถูก แรงงานมากทำให้ค่าแรงต่ำ สินค้าที่ใช้แรงงานเข้มข้นจึงมีต้นทุนต่ำ นี่อธิบายว่าทำไมการผลิตที่ใช้แรงงานมากมักย้ายไปประเทศค่าแรงต่ำ", "why": {"0": "สินค้าทุนเข้มข้นต้องใช้สิ่งที่ประเทศนี้ขาด", "3": "บท T1 แสดงแล้วว่าประเทศที่ไม่ได้เก่งที่สุดในอะไรเลยก็ยังได้ประโยชน์จากการค้า"}}, "m2": {"q": "ประเทศหนึ่งมีอัตราพึ่งพาตนเอง (SSR) ด้านข้าว 180% และด้านน้ำมัน 10% ข้อใดสรุปได้ถูกต้องที่สุด?", "opts": ["ประเทศนี้มั่นคงทุกด้าน", "ประเทศนี้ส่งออกข้าวสุทธิได้ แต่พึ่งพาน้ำมันนำเข้าราว 90% ของที่ใช้", "ประเทศนี้ควรเลิกผลิตข้าว", "ข้อมูลไม่พอจะบอกอะไรได้"], "ans": 1, "ex": "SSR เกิน 100% แปลว่าผลิตเกินใช้ ส่วน SSR 10% แปลว่าส่วนที่เหลือราว 90% มาจากการนำเข้า ภาพนี้ใกล้เคียงกับไทยมาก คือแข็งด้านอาหาร แต่เปราะบางด้านพลังงาน", "why": {"0": "น้ำมันพึ่งพาการนำเข้าสูงมาก จึงไม่มั่นคงทุกด้าน", "3": "สองตัวเลขนี้บอกโครงสร้างได้ชัดแล้ว"}}, "m3": {"q": "ข้อใด EIA <b>ไม่ได้</b> นับว่าเป็นช่องแคบหรือจุดคอขวด (chokepoint) แต่เป็นเส้นทางอ้อม?", "opts": ["ช่องแคบฮอร์มุซ", "ช่องแคบมะละกา", "แหลมกู๊ดโฮป", "ช่องแคบบับเอลมันเดบ"], "ans": 2, "ex": "แหลมกู๊ดโฮปเป็นทะเลเปิดที่ปลายทวีปแอฟริกา ไม่ใช่ช่องทางแคบ แต่กลายเป็นเส้นทางอ้อมสำคัญเมื่อทะเลแดงหรือคลองสุเอซไม่ปลอดภัย การอ้อมทำให้ระยะทางและต้นทุนเพิ่ม", "why": {"0": "ฮอร์มุซคือช่องแคบสำคัญที่สุดด้านน้ำมัน เพราะแทบไม่มีทางเลี่ยง", "1": "มะละกามีน้ำมันผ่านมากที่สุดในโลก (23.2 ล้านบาร์เรล/วัน ครึ่งแรก 2568)", "3": "บับเอลมันเดบเชื่อมทะเลแดงกับอ่าวเอเดน"}}, "m4": {"q": "รายงาน IEA ปี 2025 ชี้ว่าการกระจุกตัวของแร่สำคัญรุนแรงที่สุดในขั้นตอนใด?", "opts": ["การขุด (mining) ซึ่งประเทศ 3 อันดับแรกครองเฉลี่ย 77%", "การแปรรูปหรือถลุง (refining) ซึ่งประเทศ 3 อันดับแรกครองเฉลี่ย 86%", "การรีไซเคิล", "การขนส่งทางเรือ"], "ans": 1, "ex": "แม้แร่จะขุดได้ในหลายประเทศ แต่การแปรรูปเป็นวัตถุดิบที่ใช้งานได้กระจุกอยู่ในไม่กี่ประเทศ จีนเป็นผู้แปรรูปอันดับ 1 ใน 19 จาก 20 แร่พลังงาน คอขวดจึงไม่ได้อยู่แค่ที่ช่องแคบ แต่อยู่ในห่วงโซ่การผลิตด้วย", "why": {"0": "การขุดก็กระจุกตัว (77%) แต่น้อยกว่าการแปรรูป", "2": "รายงานไม่ได้ระบุว่าการรีไซเคิลเป็นจุดกระจุกตัวหลัก"}}, "m5": {"q": "งานวิเคราะห์อภิมานของ Havranek et al. (2016) สรุปเรื่อง 'คำสาปทรัพยากร' ว่าอย่างไร?", "opts": ["ทรัพยากรทำให้ทุกประเทศจนลงเสมอ", "ทรัพยากรทำให้ทุกประเทศรวยขึ้นเสมอ", "เมื่อปรับแก้ publication bias ผลเฉลี่ยอ่อนลงมาก และขึ้นกับคุณภาพสถาบันเป็นสำคัญ", "ไม่มีงานวิจัยเรื่องนี้"], "ans": 2, "ex": "หลักฐานไม่ได้บอกว่าทรัพยากรเป็น 'คำสาป' โดยอัตโนมัติ ผลลัพธ์ขึ้นกับว่าประเทศบริหารรายได้และสถาบันอย่างไร ประเด็นนี้คือแกนของบท D12", "why": {"0": "นอร์เวย์และบอตสวานาเป็นตัวอย่างที่ขัดแย้งกับข้อนี้", "1": "หลายประเทศที่รวยน้ำมันยังเติบโตช้า"}}}, "num": {"n1": {"q": "A (เติมขั้น) ประเทศ ข ผลิตน้ำตาล 30 ล้านตัน นำเข้า 10 ส่งออก 25 ปริมาณที่ใช้ในประเทศ = 30 + 10 − 25 = 15 ล้านตัน อัตราพึ่งพาตนเอง (SSR) = 30 ÷ 15 × 100 = ? %", "ans": 200, "tol": 0.5, "unit": "%", "hints": ["30 ÷ 15 = 2"], "sol": "30 ÷ 15 × 100 = <b>200%</b> แปลว่าผลิตได้เป็นสองเท่าของที่ใช้ จึงส่งออกส่วนเกินได้ ประเทศผู้ส่งออกอาหารมักมี SSR เกิน 100%", "traps": [{"v": 75, "msg": "คุณหาร 30 ด้วย (30 + 10) ซึ่งลืมหักส่งออก ตัวหารต้องเป็นปริมาณที่ใช้ในประเทศ = ผลิต + นำเข้า − ส่งออก"}]}, "n2": {"q": "B ประเทศ ค ผลิตพลังงานได้ 40 หน่วย นำเข้า 90 ส่งออก 10 อัตราพึ่งพาการนำเข้า = (นำเข้า − ส่งออก) ÷ (ผลิต + นำเข้า − ส่งออก) × 100 = ? %", "ans": 66.67, "tol": 0.1, "unit": "%", "hints": ["ปริมาณที่ใช้ = 40 + 90 − 10 = 120", "นำเข้าสุทธิ = 90 − 10 = 80"], "sol": "80 ÷ 120 × 100 = <b>66.7%</b> ประเทศนี้ต้องพึ่งการนำเข้าราว 2 ใน 3 ของพลังงานที่ใช้", "traps": [{"v": 75, "msg": "คุณใช้นำเข้ารวม 90 ÷ 120 ต้องใช้นำเข้า <i>สุทธิ</i> (หักส่งออก) = 80"}, {"v": 33.33, "msg": "นั่นคือ SSR (40 ÷ 120) โจทย์ถามอัตราพึ่งพาการนำเข้า"}]}, "n3": {"q": "C ปี 2568 ไทยนำเข้าน้ำมันรวมราว 29 พันล้านดอลลาร์ ในจำนวนนี้มาจากตะวันออกกลางราว 17 พันล้านดอลลาร์ คิดเป็นกี่ %? (ทศนิยม 1 ตำแหน่ง)", "ans": 58.62, "tol": 0.15, "unit": "%", "hints": ["17 ÷ 29"], "sol": "17 ÷ 29 × 100 = <b>58.6%</b> ตรงกับที่ Bank of America ระบุว่าราว 58% (The Star, 4 มี.ค. 2569) ข้อสังเกตคือ 'มาจากตะวันออกกลาง' ไม่เท่ากับ 'ผ่านฮอร์มุซ' เพราะบางส่วนขนออกทางทะเลแดงหรือท่อ รัฐบาลไทยประเมินส่วนที่ผ่านฮอร์มุซไว้ราว 50%"}, "n4": {"q": "D (ตัวเลขสมมติ) ถ้าช่องแคบมะละกาถูกปิด เรือต้องอ้อมไกลขึ้น 1,500 ไมล์ทะเล เรือแล่นเฉลี่ย 14 นอต (ไมล์ทะเล/ชั่วโมง) ต้องใช้เวลาเพิ่มกี่วันต่อเที่ยว? (ทศนิยม 2 ตำแหน่ง)", "ans": 4.46, "tol": 0.02, "unit": "วัน", "hints": ["หนึ่งวันแล่นได้ 14 × 24 = 336 ไมล์ทะเล"], "sol": "1,500 ÷ 336 = <b>4.46 วัน</b> ถ้าเรือเที่ยวหนึ่งใช้เวลาราว 20 วัน เวลาที่เพิ่มขึ้นแปลว่าต้องใช้เรือเพิ่มขึ้นราว 20% เพื่อขนของปริมาณเท่าเดิม ค่าระวางเรือจึงพุ่ง", "traps": [{"v": 107.14, "msg": "นั่นคือจำนวนชั่วโมง (1,500 ÷ 14) ต้องหารด้วย 24 อีกครั้ง"}]}, "n5": {"q": "E Nomura ประเมินว่าไทยนำเข้าน้ำมันสุทธิราว 4.7% ของ GDP ถ้าราคาน้ำมันขึ้น 30% และปริมาณนำเข้าเท่าเดิม ต้นทุนนำเข้าจะเพิ่มขึ้นกี่ % ของ GDP? (ทศนิยม 2 ตำแหน่ง)", "ans": 1.41, "tol": 0.01, "unit": "% ของ GDP", "hints": ["4.7 × 0.30"], "sol": "4.7 × 0.30 = <b>1.41% ของ GDP</b> สอดคล้องกับที่ Nomura ประเมินว่าราคาน้ำมันขึ้นทุก 10% ทำให้ดุลบัญชีเดินสะพัดของไทยแย่ลงราว 0.5% ของ GDP (4.7 × 0.10 ≈ 0.47) นี่เป็นค่าประมาณขั้นแรก ในความจริงปริมาณนำเข้าจะลดลงบ้างเมื่อราคาสูงขึ้น (ทบทวนความยืดหยุ่นในบท M2)", "traps": [{"v": 34.7, "msg": "คุณเอา 4.7 + 30 มาบวกกัน ต้องคูณ เพราะ 30% เป็นการเพิ่มขึ้นของ <i>ราคา</i> ที่ใช้กับฐาน 4.7%"}]}}, "cards": [{"id": "D11-c1", "q": "แนวคิด Heckscher–Ohlin ว่าอย่างไร?", "a": "ประเทศส่งออกสินค้าที่ใช้ปัจจัยที่ตัวเองมีมาก และนำเข้าสินค้าที่ใช้ปัจจัยที่ตัวเองขาด", "unit": "D11"}, {"id": "D11-c2", "q": "สูตรอัตราพึ่งพาตนเอง (SSR)?", "a": "ผลผลิต ÷ (ผลผลิต + นำเข้า − ส่งออก) × 100 · เกิน 100% = ผลิตเกินใช้", "unit": "D11"}, {"id": "D11-c3", "q": "สูตรอัตราพึ่งพาการนำเข้า?", "a": "(นำเข้า − ส่งออก) ÷ (ผลผลิต + นำเข้า − ส่งออก) × 100 · รวมกับ SSR ได้ 100% (ไม่นับสต็อก)", "unit": "D11"}, {"id": "D11-c4", "q": "น้ำมันผ่านฮอร์มุซและมะละกากี่ล้านบาร์เรล/วัน (EIA ครึ่งแรก 2568)?", "a": "ฮอร์มุซ ~20.9 (ราว 1/4 ของน้ำมันที่ค้าทางทะเล) · มะละกา ~23.2 (ราว 29%)", "unit": "D11"}, {"id": "D11-c5", "q": "ทำไมไทยถูกมองว่าเปิดรับความเสี่ยงสูงสุดในเอเชียจากวิกฤตฮอร์มุซ 2569?", "a": "นำเข้าพลังงานสุทธิราว 6% ของ GDP สูงสุดในเอเชีย น้ำมันนำเข้าราว 58% มาจากตะวันออกกลาง และราว 50% ผ่านฮอร์มุซ", "unit": "D11"}, {"id": "D11-c6", "q": "แร่สำคัญ: ประเทศ 3 อันดับแรกครองการแปรรูปกี่ % (IEA 2025)?", "a": "เฉลี่ย 86% ในปี 2567 (การขุด 77%) จีนเป็นผู้แปรรูปอันดับ 1 ใน 19 จาก 20 แร่", "unit": "D11"}, {"id": "D11-c7", "q": "Malacca dilemma คืออะไร?", "a": "ความกังวลของจีนที่น้ำมันนำเข้าส่วนใหญ่ต้องผ่านช่องแคบที่ตนไม่ได้ควบคุม จึงลงทุนท่อและท่าเรือทางเลือก", "unit": "D11"}, {"id": "D11-c8", "q": "คำสาปทรัพยากรเกิดจากกลไกอะไร และหลักฐานว่าอย่างไร?", "a": "Dutch disease รายได้ผันผวน คอร์รัปชัน · meta-analysis พบว่าผลอ่อนลงเมื่อแก้ publication bias และขึ้นกับสถาบัน", "unit": "D11"}, {"id": "D11-c9", "q": "ข้าวไทยกับเวียดนามปี 2568 ต่างกันอย่างไร?", "a": "เวียดนามปริมาณมากกว่า (8.06 vs 7.9 ล้านตัน) แต่ไทยได้มูลค่าต่อตันสูงกว่า (~572 vs ~509 ดอลลาร์)", "unit": "D11"}], "cando": "อธิบายว่าการมีหรือขาดทรัพยากรกำหนดรูปแบบการค้าอย่างไร คำนวณอัตราพึ่งพาตนเองและการพึ่งพาการนำเข้า ชี้ช่องแคบสำคัญบนแผนที่และประเมินผลเมื่อถูกปิด และอธิบายว่าทำไมทรัพยากรมากไม่ได้แปลว่ารวยเสมอไป"};U.pre={"D1": {"file": "D1-ir-for-economics.html", "secs": 7, "nq": 10, "nc": 9, "cardIds": ["D1-c1", "D1-c2", "D1-c3", "D1-c4", "D1-c5", "D1-c6", "D1-c7", "D1-c8", "D1-c9"]}};ETC.initUnit(U);</script>
+</body></html>

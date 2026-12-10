@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F7 การร่วมลงทุนระหว่างรัฐและเอกชน (PPP): รูปแบบ การแบ่งความเสี่ยง ความคุ้มค่า และความเสี่ยงทางการคลัง</title><style>:root{--fs:17px;--bg:#fbfaf7;--card:#fff;--ink:#1f2328;--muted:#5b6470;--line:#e3e0d8;--accent:#005A8C;--accent2:#9A4A00;--ok:#007A55;--bad:#C62828;--soft:#eef4f8;--warn:#fff6e5;--btntext:#fff}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+a{color:var(--accent)}a:visited{color:var(--accent)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Sarabun","Thonburi","Leelawadee UI","Tahoma",system-ui,sans-serif;line-height:1.75}
+header.top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);padding:.5rem 1rem;display:flex;gap:.75rem;align-items:center;flex-wrap:wrap}
+header.top a{color:var(--accent);text-decoration:none;font-weight:600}
+header.top .sp{flex:1}
+main{max-width:860px;margin:0 auto;padding:1.25rem 1rem 5rem}
+h1{font-size:1.7rem;line-height:1.3;margin:.5rem 0}
+h2{font-size:1.3rem;margin-top:2.2rem;padding-top:.6rem;border-top:2px solid var(--line)}
+h3{font-size:1.08rem;margin-top:1.5rem}
+.en{color:var(--muted);font-style:italic}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem 1.1rem;margin:1rem 0}
+.case{background:var(--warn);border-left:5px solid var(--accent2)}
+.intuition{background:var(--soft);border-left:5px solid var(--accent)}
+.formula{background:#fff;border:2px dashed var(--accent);text-align:center;font-size:1.15rem;padding:.8rem;border-radius:10px;margin:1rem 0;font-family:"Cambria Math","STIX Two Math",serif}
+.sym{width:100%;border-collapse:collapse;margin:.5rem 0}
+.sym td,.sym th{border:1px solid var(--line);padding:.35rem .55rem;vertical-align:top}
+.sym th{background:#f4f2ec;text-align:left}
+.step{counter-increment:st;margin:.45rem 0;padding-left:2.1rem;position:relative}
+.step::before{content:counter(st);position:absolute;left:0;top:.1rem;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--accent);color:#fff;text-align:center;font-size:.85rem;line-height:1.5rem}
+.steps{counter-reset:st}
+.src{font-size:.85rem;color:var(--muted)}
+.flag{background:#fdecea;border-left:4px solid var(--bad);padding:.5rem .8rem;border-radius:6px;font-size:.92rem}
+.why{font-size:.9rem;color:var(--muted);border-left:3px solid var(--line);padding-left:.7rem}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--btntext);border-radius:8px;padding:.35rem .9rem;margin:.2rem .2rem .2rem 0}
+button.ghost{background:#fff;color:var(--accent)}
+button:disabled{opacity:.5;cursor:default}
+input[type=number],input[type=text],textarea,select{font:inherit;border:1px solid #bbb;border-radius:6px;padding:.3rem .5rem}
+textarea{width:100%;min-height:8rem}
+.q{margin:.6rem 0}
+.opts label{display:block;padding:.35rem .6rem;border:1px solid var(--line);border-radius:8px;margin:.3rem 0;cursor:pointer;background:#fff}
+.opts label:hover{background:#f6f8fa}
+.opts label.correct{border-color:var(--ok);background:#e8f5e9}
+.opts label.wrong{border-color:var(--bad);background:#ffebee}
+.fb{margin-top:.4rem;padding:.5rem .75rem;border-radius:8px;display:none}
+.fb.show{display:block}
+.fb.ok{background:#e8f5e9;border-left:4px solid var(--ok)}
+.fb.no{background:#ffebee;border-left:4px solid var(--bad)}
+.fb.info{background:var(--soft);border-left:4px solid var(--accent)}
+details{margin:.5rem 0}
+summary{cursor:pointer;color:var(--accent);font-weight:600}
+.done-row{display:flex;justify-content:flex-end;margin-top:.6rem}
+.done-row label{font-size:.9rem;color:var(--muted)}
+.terms{width:100%;border-collapse:collapse}
+.terms td,.terms th{border-bottom:1px solid var(--line);padding:.35rem .4rem;text-align:left;vertical-align:top}
+.pill{display:inline-block;font-size:.78rem;padding:.05rem .55rem;border-radius:999px;background:#eee;color:#333;margin-right:.3rem}
+.pill.M{background:#1f5f8b;color:#fff}.pill.W{background:#6c8ebf;color:#fff}.pill.A{background:#ccc}
+.bar{height:10px;background:#eee;border-radius:6px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--ok)}
+.sim{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.8rem;margin:1rem 0}
+.sim svg{width:100%;height:auto;display:block}
+.sim .ctrl{display:flex;flex-wrap:wrap;gap:.8rem 1.5rem;margin-top:.5rem;font-size:.92rem}
+.sim .ctrl label{display:flex;align-items:center;gap:.4rem}
+.toc{font-size:.95rem}
+.toc a{color:var(--accent)}
+.rubric td{font-size:.92rem}
+.small{font-size:.88rem}
+@media print{header.top,button{display:none}}
+.sim svg text{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+
+/* signaling: label each block type so the eye knows what kind of content it is */
+.case::before,.intuition::before,.formula::before{display:block;font-size:.75rem;font-weight:700;letter-spacing:.04em;margin-bottom:.3rem;font-family:"Sarabun","Thonburi",system-ui,sans-serif}
+.case::before{content:"📌 กรณีจริง (CASE)";color:var(--accent2)}
+.intuition::before{content:"💡 สัญชาตญาณ (INTUITION)";color:var(--accent)}
+.formula::before{content:"∑ สูตร (FORMULA)";color:var(--accent);text-align:left}
+.steps>b:first-child,.steps>p:first-child{display:block}
+h2{color:#173f5f}
+.card{box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.speak{border:none;background:none;color:var(--accent);padding:0 .2rem;margin:0;cursor:pointer;font-size:1rem}
+.tools{display:flex;gap:.3rem;align-items:center}
+.tools button{padding:.2rem .55rem}
+/* dark mode for night study: dark grey (not pure black) + desaturated light accents, all text >= 4.5:1 contrast (WCAG AA) */
+body.dark{--bg:#121417;--card:#1c2026;--ink:#e6e6e6;--muted:#b0b8c2;--line:#323843;--soft:#1a2733;--warn:#2b2416;--accent:#7CC4F0;--accent2:#F0B44C;--ok:#6FD3A0;--bad:#FF8A80;--btntext:#0d1b26}
+body.dark header.top{background:#1c2026}
+body.dark .formula,body.dark .opts label{background:#1c2026}
+body.dark .sym th{background:#232831}
+body.dark .opts label.correct{background:#173327}body.dark .opts label.wrong{background:#3a1f1f}
+body.dark .fb.ok{background:#173327}body.dark .fb.no{background:#3a1f1f}body.dark .fb.info{background:#1a2733}
+body.dark input,body.dark textarea,body.dark select{background:#121417;color:#e6e6e6;border-color:#4a515c}
+body.dark button.ghost,body.dark label.btn{background:#1c2026!important;color:var(--accent)!important}
+body.dark h2{color:#a9d6f5}
+body.dark .flag{background:#3a1f1f}
+body.dark .bar{background:#323843}
+body.dark .pill{background:#323843;color:#e6e6e6}body.dark .pill.M{background:#7CC4F0;color:#0d1b26}body.dark .pill.W{background:#4b7fa6;color:#fff}
+/* charts keep a light "paper" panel in dark mode so their colours stay readable */
+body.dark .sim{background:#eceae4;color:#1f2328;border-color:#4a515c}
+body.dark .sim .small,body.dark .sim b{color:#1f2328}
+body.dark .sim input{background:#fff;color:#1f2328}
+body.dark .sim button.ghost{background:#fff!important;color:#005A8C!important}
+@media (max-width:600px){html{font-size:calc(var(--fs) - 1px)}main{padding:.8rem .6rem 4rem}.formula{font-size:1rem}}
+.win{background:#eef7ee;border-left:5px solid var(--ok)}
+.win::before{content:"🎉 ความสำเร็จ (ACHIEVEMENTS)";display:block;font-size:.75rem;font-weight:700;color:var(--ok);margin-bottom:.3rem}
+body.dark .win{background:#1d3321}
+.persp{background:var(--card);border:1px solid var(--line,#ccc);border-left:5px solid var(--accent2);border-radius:8px;padding:.8rem 1rem;margin:1rem 0}
+.persp::before{content:"👥 หลายมุมมอง (PERSPECTIVES): รัฐ · ผู้ประกอบการ · NGO/องค์การระหว่างประเทศ";display:block;font-size:.75rem;font-weight:700;color:var(--accent2);margin-bottom:.3rem}
+.persp dl{display:grid;grid-template-columns:fit-content(40%) minmax(0,1fr);gap:.3rem .8rem;margin:0}.persp dt{font-weight:700}.persp dd{margin:0}
+
+/* hub hero + simple mode */
+.hero{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:.6rem}
+a.btn.big,.btn.big{display:inline-block;font-size:1.1rem;padding:.8rem 1.2rem;border-radius:12px;text-decoration:none;background:var(--accent);color:var(--btntext);font-weight:700}
+a.btn.big.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+body.simple main > :not(#today){display:none}
+body.simple main{display:flex;flex-direction:column;justify-content:center;min-height:70vh}
+body.simple #today{font-size:1.1rem;padding:2rem}
+/* fast-changing info tag */
+.live{display:inline-block;font-size:.78rem;font-weight:700;color:var(--accent2);border:1px solid var(--accent2);border-radius:999px;padding:.05rem .55rem;margin:.1rem .2rem;white-space:nowrap}
+.live::before{content:"⏳ ข้อมูลเปลี่ยนเร็ว · "}
+/* step-by-step mode */
+body.stepmode main{max-width:760px}
+body.stepmode .pg{display:none}
+body.stepmode .pg.on{display:block;animation:pgin .18s ease-out;max-height:var(--pgH,70vh);overflow-y:auto;overflow-x:hidden}
+html:has(body.stepmode),body.stepmode{overflow:hidden;height:100%}
+body.stepmode main.measuring .pg{display:block!important;visibility:hidden;position:absolute;left:-9999px;width:var(--pgW,min(760px,100vw - 32px))}
+body.stepmode .pg.scrolly{box-shadow:inset 0 -14px 10px -10px rgba(0,0,0,.18)}
+@keyframes pgin{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){body.stepmode .pg.on{animation:none}}
+.stepnav{display:none}
+body.stepmode .stepnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;gap:.6rem;align-items:center;justify-content:center;padding:.6rem;background:var(--card);border-top:1px solid var(--line)}
+body.stepmode{padding-bottom:70px}
+.stepnav button{font-size:1.05rem;padding:.6rem 1.2rem}
+.stepnav .bar{flex:0 1 260px;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.stepnav .bar i{display:block;height:100%;background:var(--accent)}
+.pg.cover .startbtn{margin-top:1rem}
+.live-links{font-size:.8rem;white-space:nowrap}.live-links a{margin-left:.35rem;text-decoration:none;border-bottom:1px dotted var(--accent)}
+.hist{background:var(--card);border:1px solid var(--line);border-left:5px solid #7A5C99;border-radius:8px;padding:.8rem 1rem;margin:1rem 0}
+.hist::before{content:"📜 บริบทประวัติศาสตร์ (HISTORY)";display:block;font-size:.75rem;font-weight:700;color:#7A5C99;margin-bottom:.3rem}
+body.dark .hist{border-left-color:#C3A6E0}body.dark .hist::before{color:#C3A6E0}
+.worked{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:8px;padding:.8rem 1rem;margin:1rem 0}
+.worked::before{content:"✅ มาตรการที่ได้ผล และเงื่อนไขที่ทำให้ได้ผล (WHAT WORKED)";display:block;font-size:.75rem;font-weight:700;color:var(--ok);margin-bottom:.3rem}
+/* recap page */
+.tabs{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.6rem}
+.tab{background:transparent;color:var(--accent)}.tab.on{background:var(--accent);color:var(--btntext)}
+table.recap{width:100%;border-collapse:collapse}table.recap td,table.recap th{border-bottom:1px solid var(--line);padding:.35rem .4rem;vertical-align:top;text-align:left}
+table.recap.hide tr:not(:first-child) td.ans{color:transparent;text-shadow:none;cursor:pointer;background:repeating-linear-gradient(45deg,var(--line),var(--line) 4px,transparent 4px,transparent 8px)}
+table.recap.hide tr:not(:first-child) td.ans *{visibility:hidden}
+table.recap.hide tr.show td.ans{color:inherit;background:none}table.recap.hide tr.show td.ans *{visibility:visible}
+.pill.ok{background:var(--ok);color:var(--btntext)}.pill.mid{background:var(--accent2);color:var(--btntext)}.pill.no{background:transparent;color:var(--muted);border:1px solid var(--muted)}
+ul.stat li.muted{color:var(--muted)}ul.keys li{margin:.4rem 0}
+.gate{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:1rem}
+.gate .card{max-width:560px;background:var(--card)}
+body.gated{overflow:hidden}
+.locked{color:var(--muted)}.lockbar{margin:.3rem 0 .8rem}
+.pill.ready{background:#e8f5e9;color:#1b5e20}body.dark .pill.ready{background:#1d3321;color:#6FD3A0}
+/* journey / skill tree */
+main.wide{max-width:1200px}
+.treewrap{overflow:auto;border-radius:14px;margin:1rem 0;max-height:75vh;box-shadow:0 2px 14px rgba(0,0,0,.25)}
+.treewrap svg{display:block}
+.node:focus circle{stroke:#F0B44C;stroke-width:3}
+.rank{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center;background:linear-gradient(120deg,#1d2a3a,#2b2140);color:#eef2f7;border:0}
+.rank .small,.rank .muted{color:#cfd8e3}.rank .rkname{font-size:1.4rem;font-weight:700;color:#F0B44C}.rank .bar{flex:1 1 200px}
+.dot{display:inline-block;width:.8rem;height:.8rem;border-radius:50%;vertical-align:middle;border:1px solid #888}
+.dot.d0{background:#3a3f4b}.dot.d1{background:#565d6b}.dot.d2{background:#7CC4F0}.dot.d3{background:#F0B44C}.dot.d4{background:#6FD3A0}
+.rank .bar{background:rgba(255,255,255,.15)}.rank .bar i{background:#F0B44C}
+.node{outline:none}
+img.cflag{height:.95em;width:1.27em;object-fit:cover;vertical-align:-.1em;border:1px solid var(--line);border-radius:2px;margin-right:.2em}
+.more{background:var(--card);border:1px dashed var(--accent);border-radius:8px;padding:.8rem 1rem;margin:1rem 0}
+.more::before{content:"📺 สื่อเสริม (ออนไลน์ · ไม่บังคับ)";display:block;font-size:.75rem;font-weight:700;color:var(--accent);margin-bottom:.3rem}
+figure.viz{margin:1rem 0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.6rem}
+figure.viz svg{width:100%;height:auto;display:block}
+figure.viz figcaption{font-size:.85rem;color:var(--muted);margin-top:.3rem}
+svg.map .sea{fill:#d7e8f3}svg.map .land{fill:#e8e1cf;stroke:#a89a7a;stroke-width:.6}svg.map .land.hl{fill:#f2c46d;stroke:#9A4A00;stroke-width:1}svg.map .land.hl2{fill:#005A8C}
+svg.map .route{fill:none;stroke:#C62828;stroke-width:3;stroke-linejoin:round}svg.map .route.alt{stroke:#9A4A00;stroke-width:2;stroke-dasharray:6 5}svg.map .route.kra{stroke:#7A5C99;stroke-width:4;stroke-dasharray:3 3}
+svg.map .mk{fill:#C62828;stroke:#fff;stroke-width:1.5}svg.map .mk.alt{fill:#9A4A00}svg.map .mk.sg{fill:#005A8C}svg.map .mknum{fill:#fff;font-size:10px;font-weight:700;text-anchor:middle}
+svg.map .lb{font-size:13px;font-weight:700;fill:#1f2328;paint-order:stroke;stroke:#fff;stroke-width:3px}svg.map .lb.s{font-size:11px;font-weight:600}svg.map .lb.b{font-size:15px}svg.map .lb.sea{font-size:12px;font-style:italic;fill:#4a6a85;font-weight:400}
+body.dark svg.map .sea{fill:#1b2a38}body.dark svg.map .land{fill:#3a3a33;stroke:#6b6450}body.dark svg.map .lb{fill:#e6e6e6;stroke:#121417}body.dark svg.map .lb.sea{fill:#8fb3cf}
+.sim svg text:not([fill]),.vt text:not([fill]){fill:var(--ink)}
+body.dark .sim svg text:not([fill]),body.dark .sim .vt text:not([fill]){fill:#1f2328}
+body.dark svg.map .land.hl{fill:#9a7a2e;stroke:#F0B44C}body.dark svg.map .land.hl2{fill:#7CC4F0}
+svg.tl .axis{stroke:var(--muted);stroke-width:3}svg.tl .stem{stroke:var(--line);stroke-width:1.5}svg.tl .yr{font-size:14px;font-weight:700;text-anchor:middle}svg.tl .ev{font-size:11px;fill:var(--ink);text-anchor:middle}svg.tl .lg{font-size:12px;fill:var(--ink)}
+
+body.stepmode .cont::before{opacity:.6}
+.live{white-space:normal}
+body.stepmode .sim svg,body.stepmode figure.viz svg{max-height:38vh}body.stepmode .toc{margin-top:0}
+/* D36 who gains / who loses lens */
+.gl{background:var(--card);border:1px solid var(--line);border-left:5px solid #B8860B;border-radius:8px;padding:.8rem 1rem;margin:1rem 0}
+.gl::before{content:"⚖️ ใครได้ ใครเสีย (WHO GAINS, WHO LOSES)";display:block;font-size:.75rem;font-weight:700;color:#8A6400;margin-bottom:.3rem}
+body.dark .gl{border-left-color:#E0B84A}body.dark .gl::before{color:#E0B84A}
+.gl table{width:100%}
+
+body.dark figure text[fill="#222"],body.dark figure text[fill="#333"],body.dark figure text[fill="#555"],body.dark figure text[fill="#666"],body.dark figure text[fill="#777"],body.dark figure text[fill="#173f5f"],body.dark figure text[fill="#1f5f8b"]{fill:var(--ink)}
+@media(max-width:560px){.persp dl{grid-template-columns:minmax(0,1fr);gap:.1rem}.persp dd{margin-bottom:.45rem}}
+@media(max-width:900px){main table{display:block;overflow-x:auto;max-width:100%}}
+select{max-width:100%}
+main{overflow-wrap:break-word}.sim .ctrl label{max-width:100%;flex-wrap:wrap}.sim .ctrl select{min-width:0;max-width:100%}
+body.dark .sim .sym th{background:#f4f2ec;color:#1f2328}body.dark .sim select{background:#fff;color:#1f2328}
+.law{background:var(--card);border:1px solid var(--line);border-left:5px solid #37474F;border-radius:8px;padding:.8rem 1rem;margin:1rem 0}
+.law::before{content:"⚖️ ฐานอำนาจตามกฎหมาย (LEGAL BASIS)";display:block;font-size:.75rem;font-weight:700;color:#37474F;margin-bottom:.3rem}
+body.dark .law{border-left-color:#90A4AE}body.dark .law::before{color:#B0BEC5}
+.law dl{display:grid;grid-template-columns:fit-content(34%) minmax(0,1fr);gap:.2rem .7rem;margin:.2rem 0}.law dt{font-weight:700}.law dd{margin:0}
+@media(max-width:560px){.law dl{grid-template-columns:minmax(0,1fr);gap:.1rem}.law dd{margin-bottom:.45rem}}
+a.srcchip{display:inline-block;font-size:.78rem;padding:.05rem .45rem;border:1px solid var(--line);border-radius:999px;text-decoration:none;white-space:nowrap}
+table.recap tr.grp td{background:var(--line);font-weight:700;font-size:.85rem}
+.agmap.hide li .ans{color:transparent;background:repeating-linear-gradient(45deg,var(--line),var(--line) 4px,transparent 4px,transparent 8px);cursor:pointer}
+.agmap.hide li.show .ans{color:inherit;background:none}
+
+.ckgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.6rem}.ckgrid .law{margin:.3rem 0;font-size:.9rem}.ckgrid .law dl{grid-template-columns:minmax(0,1fr)}.ckset summary{cursor:pointer}
+
+/* D49 phones/tablets/landscape: compact header (tools fold behind ⚙️) */
+#btn-more{display:none}
+@media (max-width:900px), (max-height:500px){
+  header.top{padding:.35rem .6rem;gap:.4rem}
+  header.top button,header.top label.btn{padding:.3rem .55rem;min-height:36px}
+  #btn-more{display:inline-block}
+  header.top:not(.open) > button:not(#btn-more),header.top:not(.open) > label.btn,
+  header.top:not(.open) .tools > :not(#btn-step){display:none}
+  header.top.open .tools,header.top.open > button,header.top.open > label.btn{display:inline-flex;flex-wrap:wrap;gap:.4rem}
+  body.stepmode .stepnav{gap:.45rem;padding:.5rem .6rem}
+  .stepnav button{white-space:nowrap;padding:.55rem .8rem;font-size:1rem}
+  .stepnav .bar{flex:1 1 auto;min-width:40px}
+  #pg-n{white-space:nowrap}
+}
+@media (pointer:coarse){main input[type=checkbox],main input[type=radio]{width:1.25rem;height:1.25rem;vertical-align:-.2rem}}
+
+/* D52–D54 focus tiers + skill profile */
+.tier{display:inline-block;min-width:1.3em;padding:0 .3em;border-radius:6px;font-size:.85em;font-weight:700;text-align:center;line-height:1.4;border:1px solid var(--line)}
+.tier.t1{background:var(--accent);color:var(--btntext,#fff);border-color:var(--accent)}
+.tier.t2{color:var(--accent);border-color:var(--accent)}
+.tier.t3{color:var(--muted)}
+.tier.t4{color:var(--muted);border-style:dashed}
+.skrow{display:flex;align-items:center;gap:.6rem;margin:.45rem 0 0}
+.skname{width:38%}
+.skbar{flex:1;position:relative;overflow:visible}
+.skbar .past{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--muted);transform:translateX(-1px)}
+.sknum{width:4.2rem;text-align:right}
+.skdet{margin:0 0 .2rem 38%;padding-left:.6rem;opacity:.8;font-size:.78rem}
+@media (max-width:600px){.skname{width:44%}.skdet{margin-left:44%}}
+.tier.lt{background:none;color:var(--accent);border:1px dashed var(--accent)}
+
+.nextrec{max-width:860px;margin:-3.5rem auto 2rem;padding:0 1rem}
+body.stepmode .nextrec{display:none}
+body.dark svg text[data-dk],body.dark svg text[data-dk] tspan{fill:var(--ink)}
+
+/* D57 constellation map */
+.jmain{padding-top:.6rem;padding-bottom:1rem}
+.jmain .rank{padding:.5rem .9rem;margin-bottom:.5rem}.jmain .rank .rkname{font-size:1.15rem}
+.treewrap{position:relative;overflow:auto;border-radius:16px;margin:.4rem 0;max-height:none;background:#080a17;box-shadow:0 4px 24px rgba(10,8,40,.45)}
+.treewrap.zoomed{cursor:grab}.treewrap.grab{cursor:grabbing;user-select:none}
+.treewrap svg{display:block;margin:0 auto}
+.treewrap .node{cursor:pointer;outline:none}
+.treewrap .node:focus-visible circle:nth-child(2),.treewrap .node.sel circle:nth-child(2){stroke:#fff;stroke-width:2}
+.treewrap .node:hover{filter:brightness(1.25)}
+.treewrap .ln.on{stroke:#ffe7a3;opacity:.9;stroke-width:1.4}
+.tctl{position:absolute;top:8px;right:8px;display:flex;gap:4px;z-index:2}
+.tctl button{background:rgba(20,24,50,.75);color:#f1e7c8;border:1px solid rgba(233,214,161,.35);min-width:2rem;padding:.15rem .4rem}
+.tleg{margin:.2rem 0 0;color:var(--muted)}
+#info.pop{position:absolute;z-index:3;width:min(320px,80%);margin:0;background:rgba(24,22,48,.96);color:#eef0fa;border:1px solid rgba(233,214,161,.45);box-shadow:0 6px 30px rgba(0,0,0,.5)}
+#info.pop .small{color:#cfd3e6}
+#info.sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;margin:0;border-radius:16px 16px 0 0;max-height:55vh;overflow:auto;background:rgba(24,22,48,.98);color:#eef0fa;border:1px solid rgba(233,214,161,.45)}
+#info.sheet .small{color:#cfd3e6}
+#info .x{float:right;background:transparent;color:inherit;border:0;font-size:1rem;padding:0 .2rem;min-width:0}
+.jabout{margin-top:.3rem}
+@keyframes twk{0%,100%{opacity:.25}50%{opacity:.95}}
+@keyframes pls{0%,100%{opacity:.35}50%{opacity:.95}}
+.treewrap .tw{animation:twk 4s ease-in-out infinite}.treewrap .tw1{animation-duration:5.5s;animation-delay:1s}.treewrap .tw2{animation-duration:7s;animation-delay:2.2s}
+.treewrap .pulse{animation:pls 3s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.treewrap .tw,.treewrap .pulse{animation:none}}
+
+.treebox{position:relative}
+</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#005A8C"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js")</script></head>
+<body>
+<script>/* Econ-Trade Course common runtime. Offline, no dependencies. */
+var ETC = (function(){
+  var KEY = 'etc.v1';
+  var INTERVALS = [0, 1, 3, 7, 21, 60]; // days for Leitner boxes 1..5 (index = box)
+  function blank(){ return {v:1, units:{}, cards:{}, diag:null, log:[], set:{}}; }
+  function load(){
+    try { var s = JSON.parse(localStorage.getItem(KEY)); return (s && s.v===1) ? s : blank(); }
+    catch(e){ return blank(); }
+  }
+  var S = load();
+  var storageOK = true;
+  function save(){
+    S.t = Date.now();
+    try { localStorage.setItem(KEY, JSON.stringify(S)); }
+    catch(e){ storageOK = false; warnStorage(); }
+    fileQueue();
+  }
+  /* ---------- linked save file (D48): File System Access API, desktop Chrome/Edge only ---------- */
+  var FH = null, fhOK = false, fhTimer = null;
+  var fsSupported = typeof window.showSaveFilePicker === 'function';
+  function idb(fn){
+    try {
+      var rq = indexedDB.open('etc-file', 1);
+      rq.onupgradeneeded = function(){ rq.result.createObjectStore('h'); };
+      rq.onsuccess = function(){ fn(rq.result); };
+      rq.onerror = function(){};
+    } catch(e){}
+  }
+  function idbPut(h){ idb(function(db){ var tx=db.transaction('h','readwrite'); if (h) tx.objectStore('h').put(h,'save'); else tx.objectStore('h').delete('save'); }); }
+  function idbGet(cb){ idb(function(db){ var r=db.transaction('h').objectStore('h').get('save'); r.onsuccess=function(){ cb(r.result||null); }; r.onerror=function(){ cb(null); }; }); }
+  function fileQueue(){
+    if (!FH || !fhOK) return;
+    clearTimeout(fhTimer); fhTimer = setTimeout(fileWrite, 1500);
+  }
+  function fileWrite(){
+    if (!FH || !fhOK) return Promise.resolve();
+    return FH.createWritable().then(function(w){
+      return w.write(JSON.stringify(S, null, 1)).then(function(){ return w.close(); });
+    }).then(function(){ fileLabel('ok'); })
+      .catch(function(){ fhOK = false; fileLabel('need'); });
+  }
+  function fileRead(){
+    return FH.getFile().then(function(f){ return f.text(); }).then(function(txt){
+      if (!txt.trim()) return null;
+      var d = JSON.parse(txt); return (d && d.v===1) ? d : null;
+    }).catch(function(){ return null; });
+  }
+  function fileSync(){
+    // pull: merge the file into this browser, then push the merged state back
+    return fileRead().then(function(d){
+      var changed = false;
+      if (d && (d.t||0) !== (S.t||0)) {
+        var before = JSON.stringify(S);
+        S = merge(S, d);
+        if (d.set) S.set = Object.assign({}, d.set, S.set);
+        if (d.recap && !S.recap) S.recap = d.recap;
+        changed = JSON.stringify(S) !== before;
+        try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){}
+      }
+      return fileWrite().then(function(){ return changed; });
+    });
+  }
+  function fileLabel(st){
+    var b = document.getElementById('btn-file'); if (!b) return;
+    if (st==='ok'){ b.textContent='📁 ✓'; b.title='บันทึกลงไฟล์อัตโนมัติอยู่ ('+(FH&&FH.name)+') — คลิกเพื่อเปลี่ยนไฟล์/เลิกเชื่อม'; }
+    else if (st==='need'){ b.textContent='📁 กดเพื่อเชื่อมไฟล์ต่อ'; b.title='เบราว์เซอร์ต้องขออนุญาตเขียนไฟล์ใหม่ทุกครั้งที่เปิด — คลิกครั้งเดียว'; }
+    else { b.textContent='📁 ไฟล์เซฟ'; b.title='เชื่อมไฟล์เซฟ (save file) — ความก้าวหน้าจะถูกเขียนลงไฟล์ .json อัตโนมัติ ย้ายไปเครื่องอื่นได้'; }
+  }
+  function fileLink(){
+    var opts = {suggestedName:'econ-course-save.json', types:[{description:'Econ course save', accept:{'application/json':['.json']}}]};
+    var pick = (window.confirm('มีไฟล์เซฟอยู่แล้วหรือไม่?\n\nOK = เปิดไฟล์เซฟเดิม (เช่น ที่ย้ายมาจากเครื่องอื่น)\nCancel = สร้างไฟล์เซฟใหม่')
+      ? window.showOpenFilePicker({types:opts.types}).then(function(a){ return a[0]; })
+      : window.showSaveFilePicker(opts));
+    return pick.then(function(h){
+      return h.requestPermission({mode:'readwrite'}).then(function(p){
+        if (p!=='granted') throw new Error('denied');
+        FH = h; fhOK = true; idbPut(h);
+        return fileSync();
+      });
+    }).then(function(changed){
+      alertBox('เชื่อมไฟล์เซฟแล้ว: '+FH.name+(changed?' — รวมความก้าวหน้าจากไฟล์แล้ว หน้าจะโหลดใหม่':''));
+      if (changed) setTimeout(function(){ location.reload(); }, 1200);
+    }).catch(function(e){ if (e && e.name!=='AbortError') alertBox('เชื่อมไฟล์ไม่สำเร็จ'); });
+  }
+  function fileClick(){
+    if (FH && !fhOK){
+      return FH.requestPermission({mode:'readwrite'}).then(function(p){
+        if (p!=='granted') return;
+        fhOK = true; return fileSync().then(function(changed){
+          fileLabel('ok');
+          if (changed){ alertBox('รวมความก้าวหน้าจากไฟล์แล้ว — หน้าจะโหลดใหม่'); setTimeout(function(){ location.reload(); }, 1200); }
+        });
+      }).catch(function(){ fileLabel('need'); });
+    }
+    if (FH && fhOK){
+      if (window.confirm('ตอนนี้บันทึกลงไฟล์ '+FH.name+' อยู่\n\nOK = เลือกไฟล์อื่น\nCancel = ปิด (ไม่เปลี่ยนอะไร)')) return fileLink();
+      return;
+    }
+    return fileLink();
+  }
+  function fileInit(){
+    if (!fsSupported) return;
+    idbGet(function(h){
+      if (!h) return;
+      if (typeof h.queryPermission !== 'function') return;
+      FH = h;
+      h.queryPermission({mode:'readwrite'}).then(function(p){
+        if (p==='granted'){ fhOK = true; fileSync().then(function(ch){ if (ch) location.reload(); }); }
+        else fileLabel('need');
+      }).catch(function(){ fileLabel('need'); });
+    });
+  }
+  function warnStorage(){
+    var el = document.getElementById('storage-warn');
+    if (el) el.style.display = 'block';
+  }
+  function u(id){ if(!S.units[id]) S.units[id] = {secs:{}, mcq:{}, num:{}, text:{}, rub:{}, started:Date.now()}; return S.units[id]; }
+  function today(){ var d=new Date(); d.setHours(0,0,0,0); return d.getTime(); }
+  function addDays(t,n){ return t + n*86400000; }
+  function logStudy(kind){ S.log.push([Date.now(), kind]); if (S.log.length>2000) S.log = S.log.slice(-2000); }
+
+  /* ---------- backup ---------- */
+  function exportData(){
+    var txt = JSON.stringify(S, null, 1);
+    var d = new Date(), p2 = function(n){ return (n<10?'0':'')+n; };
+    var name = 'econ-course-backup-' + d.getFullYear() + '-' + p2(d.getMonth()+1) + '-' + p2(d.getDate()) + '-' + p2(d.getHours()) + p2(d.getMinutes()) + '.json';
+    var blob = new Blob([txt], {type:'application/json'});
+    // phones: offer the share sheet (Drive, LINE, email...) when the browser supports sharing files
+    var mobile = /Android|iPhone|iPad/i.test(navigator.userAgent);
+    if (mobile && navigator.canShare) {
+      try {
+        var f = new File([txt], name, {type:'application/json'});
+        if (navigator.canShare({files:[f]})) {
+          navigator.share({files:[f], title:name}).catch(function(e){ if (e && e.name!=='AbortError') download(); });
+          return;
+        }
+      } catch(e){}
+    }
+    download();
+    function download(){
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = name;
+      document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); }, 100);
+    }
+  }
+  function merge(into, from){
+    // keep the "more progressed" value: union of keys, newer card schedules win
+    Object.keys(from.units||{}).forEach(function(k){
+      var a = into.units[k] || {secs:{},mcq:{},num:{},text:{},rub:{}}, b = from.units[k];
+      ['secs','mcq','num','text','rub'].forEach(function(f){
+        a[f] = a[f] || {};
+        Object.keys(b[f]||{}).forEach(function(x){ if (a[f][x]===undefined || a[f][x]==='' ) a[f][x] = b[f][x]; });
+      });
+      a.started = Math.min(a.started||Infinity, b.started||Infinity);
+      into.units[k] = a;
+    });
+    Object.keys(from.cards||{}).forEach(function(k){
+      var a = into.cards[k], b = from.cards[k];
+      if (!a || (b.last||0) > (a.last||0)) into.cards[k] = b;
+    });
+    if (from.floor) { into.floor = into.floor || {}; Object.keys(from.floor).forEach(function(k){ into.floor[k] = Math.max(into.floor[k]||0, from.floor[k]); }); }
+    if (from.diag && (!into.diag || (from.diag.t||0) > (into.diag.t||0))) into.diag = from.diag;
+    into.log = (into.log||[]).concat(from.log||[]).sort(function(x,y){return x[0]-y[0];});
+    return into;
+  }
+  function applyImport(data, label){
+    choose('นำเข้า '+label, 'จะใช้ข้อมูลนี้อย่างไร?', [
+      ['🔀 รวมกับของเดิม (merge)', function(){ S = merge(load(), data); done(); }],
+      ['↩️ แทนที่ของเดิมด้วยข้อมูลนี้ (replace)', function(){ var keep = S.set; S = data; if (!S.set) S.set = keep; done(); }],
+      ['ยกเลิก', null]]);
+    function done(){ save(); alertBox('นำเข้าข้อมูลสำเร็จ (Import OK) — หน้าจะโหลดใหม่'); setTimeout(function(){ location.reload(); }, 900); }
+  }
+  function importData(file){
+    var r = new FileReader();
+    r.onload = function(){
+      try {
+        var data = JSON.parse(r.result);
+        if (!data || data.v!==1) throw new Error('bad');
+        applyImport(data, 'ไฟล์ '+file.name);
+      } catch(e){ alertBox('ไฟล์ไม่ถูกต้อง (invalid backup file)'); }
+    };
+    r.readAsText(file);
+  }
+  /* ---------- progress code (D50): copy/paste text instead of a file ---------- */
+  function b64(bytes){ var s=''; for (var i=0;i<bytes.length;i+=0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i,i+0x8000)); return btoa(s); }
+  function unb64(t){ var s=atob(t), a=new Uint8Array(s.length); for (var i=0;i<s.length;i++) a[i]=s.charCodeAt(i); return a; }
+  function makeCode(){
+    var d = JSON.parse(JSON.stringify(S)); if (d.log && d.log.length > 400) d.log = d.log.slice(-400);
+    var bytes = new TextEncoder().encode(JSON.stringify(d));
+    if (typeof CompressionStream === 'function') {
+      var cs = new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'));
+      return new Response(cs).arrayBuffer().then(function(buf){ return 'ETCZ1.' + b64(new Uint8Array(buf)); });
+    }
+    return Promise.resolve('ETC1.' + b64(bytes));
+  }
+  function readCode(code){
+    code = (code||'').replace(/\s+/g,'');
+    var m = /^(ETCZ1|ETC1)\.(.+)$/.exec(code); if (!m) return Promise.reject(new Error('format'));
+    var bytes = unb64(m[2]), p;
+    if (m[1]==='ETCZ1') {
+      if (typeof DecompressionStream !== 'function') return Promise.reject(new Error('old'));
+      p = new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    } else p = Promise.resolve(new TextDecoder().decode(bytes));
+    return p.then(function(t){ var d = JSON.parse(t); if (!d || d.v!==1) throw new Error('bad'); return d; });
+  }
+  /* ---------- short code (D51): ~43 characters = level of each unit only ----------
+     level 0 none · 1 started · 2 ≥50% · 3 ≥80% (unlocks next) · 4 ≥90% done.
+     Units are packed base-5 into a big number, written in Crockford base32 (no I L O U),
+     plus a version letter and a check character. Append new units to a new list and bump the version. */
+  var SC_UNITS = {A: 'R1,Q1,M0,M1,M2,Q2,MA1,M3,MA2,T1,D1,D11,D14,M4,M5,M6,D15,F4,F5,PF1,PF2,B1,B6,B7,PF3,PF4,PF5,PF6,PF7,PF8,MA3,D12,MA4,F6,MA5,MA6,Q3,Q4,Q5,T2,T3,T4,G2,G4,G5,T5,F1,F2,F3,T6,T7,T11,T12,T8,K1,K2,K3,K4,D13,T9,T10,D2,D10,D3,D4,B2,G1,G3,D5,D6,D7,B3,B4,D8,D9,B5,C1,P1,P2,P3,P4,MA7,Q6,X1,X2,X3,X4'.split(',')};
+  SC_UNITS.B = SC_UNITS.A.concat('MK1,MK2,MK3,MK4,MK5,MK6,B8,F7,PF9'.split(','));   // D58: marketing track + B8 + F7 + PF9 appended
+  var SC_CUR = 'B', B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  function lvl(p){ return p >= 0.9 ? 4 : p >= 0.8 ? 3 : p >= 0.5 ? 2 : p > 0 ? 1 : 0; }
+  function scCheck(body){ var c = 0; for (var i = 0; i < body.length; i++) c = (c * 7 + B32.indexOf(body[i]) + i) % 32; return B32[c]; }
+  function makeShort(built){
+    var ids = SC_UNITS[SC_CUR], n = 0n;
+    for (var i = ids.length - 1; i >= 0; i--) {
+      var id = ids[i], p = built && built[id] ? unitProgress(id, built[id]) : (S.floor && S.floor[id] ? FLOOR[S.floor[id]] : 0);
+      n = n * 5n + BigInt(lvl(p));
+    }
+    var out = ''; var len = Math.ceil(ids.length * Math.log2(5) / 5);
+    for (var k = 0; k < len; k++) { out += B32[Number(n % 32n)]; n = n / 32n; }
+    var body = SC_CUR + out; return body + scCheck(body);
+  }
+  function readShort(code){
+    code = (code||'').toUpperCase().replace(/[\s\-_.]/g,'').replace(/[IL]/g,'1').replace(/O/g,'0');
+    var ver = code[0], ids = SC_UNITS[ver]; if (!ids) return null;
+    var len = Math.ceil(ids.length * Math.log2(5) / 5);
+    if (code.length !== len + 2) return null;
+    var body = code.slice(0, -1); if (scCheck(body) !== code.slice(-1)) return null;
+    var n = 0n; for (var k = len; k >= 1; k--) { var v = B32.indexOf(body[k]); if (v < 0) return null; n = n * 32n + BigInt(v); }
+    var lv = {}; ids.forEach(function(id){ var v = Number(n % 5n); n = n / 5n; if (v) lv[id] = v; });
+    return lv;
+  }
+  function groupCode(c){ return c.replace(/(.{8})(?=.)/g, '$1-'); }
+  function exportShort(){
+    var built = (typeof BUILT !== 'undefined') ? BUILT : null;
+    if (!built) {
+      choose('🔢 รหัสสั้น', 'รหัสสั้นสร้างได้ที่หน้าหลัก (Hub) เพราะต้องดูความก้าวหน้าของทุกบทพร้อมกัน', [
+        ['ไปหน้าหลัก', function(){ location.href = 'index.html'; }], ['ปิด', null]]);
+      return;
+    }
+    var code = groupCode(makeShort(built));
+    var ta = codeBox(true); ta.rows = 2; ta.style.fontSize = '1.1rem'; ta.value = code;
+    choose('🔢 รหัสสั้น (short code)', 'เก็บระดับความก้าวหน้าของทุกบท (ปลดล็อก แถบความคืบหน้า) แต่ไม่รวมคำตอบที่เขียนและบัตรทบทวน — ถ้าต้องการครบ ใช้ไฟล์หรือรหัสเต็ม', [
+      ['📋 คัดลอก', function(){ copyText(ta); }, true], ['ปิด', null]], ta);
+  }
+  function applyShort(lv){
+    var n = Object.keys(lv).length;
+    choose('🔢 นำเข้ารหัสสั้น', 'พบความก้าวหน้า '+n+' บท ระบบจะยกระดับบทเหล่านี้ขึ้นอย่างน้อยเท่าในรหัส (ของที่มีอยู่ไม่หาย)', [
+      ['⬆ นำเข้า', function(){
+        S.floor = S.floor || {};
+        Object.keys(lv).forEach(function(id){ S.floor[id] = Math.max(S.floor[id]||0, lv[id]); });
+        save(); alertBox('นำเข้าแล้ว — หน้าจะโหลดใหม่'); setTimeout(function(){ location.reload(); }, 900);
+      }], ['ยกเลิก', null]]);
+  }
+  function codeBox(ro){
+    var ta = document.createElement('textarea'); ta.rows = 5; ta.style.cssText = 'width:100%;font-family:monospace;font-size:.8rem;word-break:break-all';
+    if (ro) ta.readOnly = true; else ta.placeholder = 'รหัสสั้น เช่น A1B2C3-… หรือรหัสเต็ม ETCZ1.…';
+    return ta;
+  }
+  function copyText(ta){
+    var t = ta.value;
+    function legacy(){ ta.focus(); ta.select(); var ok=false; try { ok = document.execCommand('copy'); } catch(e){} alertBox(ok ? 'คัดลอกแล้ว ✓' : 'กดค้างที่รหัส → เลือกทั้งหมด → คัดลอก'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ alertBox('คัดลอกแล้ว ✓ นำไปวางในโน้ต/LINE/อีเมลได้'); }, legacy);
+    else legacy();
+  }
+  function exportCode(){
+    makeCode().then(function(code){
+      var ta = codeBox(true); ta.value = code;
+      choose('📋 รหัสความก้าวหน้า (progress code)', 'คัดลอกรหัสนี้ไปเก็บ (เช่น ส่ง LINE ถึงตัวเอง) แล้วไปที่เครื่องอื่น → ⬆ Import → วางรหัส · ยาว '+code.length.toLocaleString()+' ตัวอักษร', [
+        ['📋 คัดลอกรหัส', function(){ copyText(ta); }, true],
+        ['ปิด', null]], ta);
+    });
+  }
+  function importCode(){
+    var ta = codeBox(false);
+    choose('📋 ใส่รหัสความก้าวหน้า', 'พิมพ์รหัสสั้น หรือวางรหัสเต็มที่คัดลอกมาจากอีกเครื่อง แล้วกดนำเข้า', [
+      ['⬆ นำเข้ารหัสนี้', function(){
+        var lv = readShort(ta.value); if (lv) return applyShort(lv);
+        if (ta.value.replace(/[\s-]/g,'').length < 60) return alertBox('รหัสสั้นไม่ถูกต้อง ลองตรวจตัวอักษรอีกครั้ง');
+        readCode(ta.value).then(function(d){ applyImport(d, 'รหัสความก้าวหน้า'); })
+          .catch(function(e){ alertBox(e && e.message==='old' ? 'เบราว์เซอร์นี้เก่าเกินไปสำหรับรหัสแบบย่อ ลองใช้ไฟล์แทน' : 'รหัสไม่ถูกต้องหรือคัดลอกไม่ครบ'); });
+      }],
+      ['ยกเลิก', null]], ta);
+    setTimeout(function(){ ta.focus(); }, 50);
+  }
+  function choose(title, msg, opts, extra){
+    var bg = document.createElement('div');
+    bg.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;display:flex;align-items:center;justify-content:center;padding:1rem';
+    var box = document.createElement('div'); box.className = 'card';
+    box.style.cssText = 'background:var(--card,#fff);color:var(--ink);max-width:26rem;width:100%;padding:1rem 1.2rem;border-radius:10px';
+    var h = document.createElement('h3'); h.textContent = title; h.style.marginTop = '0'; box.appendChild(h);
+    var pm = document.createElement('p'); pm.textContent = msg; box.appendChild(pm);
+    if (extra) box.appendChild(extra);
+    opts.forEach(function(o){
+      var b = document.createElement('button'); b.textContent = o[0];
+      b.style.cssText = 'display:block;width:100%;margin:.4rem 0;text-align:left';
+      if (!o[1]) b.className = 'ghost';
+      b.onclick = function(){ if (!o[2]) bg.remove(); if (o[1]) o[1](); };
+      box.appendChild(b);
+    });
+    bg.appendChild(box); document.body.appendChild(bg);
+  }
+  function resetAll(){
+    choose('🔄 เริ่มใหม่ทั้งหมด (reset progress)', 'ความก้าวหน้าทุกบท บัตรทบทวน และคำตอบที่เขียนไว้จะถูกล้าง ระบบจะดาวน์โหลดไฟล์สำรองให้ก่อน ถ้าเปลี่ยนใจภายหลังให้ Import ไฟล์นั้นแบบ "แทนที่"', [
+      ['ดาวน์โหลดสำรอง แล้วเริ่มใหม่', function(){
+        exportData();
+        setTimeout(function(){ var keep = S.set; S = blank(); S.set = keep; save(); alertBox('เริ่มใหม่แล้ว — หน้าจะโหลดใหม่'); setTimeout(function(){ location.reload(); }, 900); }, 800);
+      }],
+      ['ยกเลิก', null]]);
+  }
+  function alertBox(msg){
+    var d = document.createElement('div');
+    d.textContent = msg;
+    d.style.cssText = 'position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:#1f2328;color:#fff;padding:.6rem 1rem;border-radius:8px;z-index:99';
+    document.body.appendChild(d); setTimeout(function(){ d.remove(); }, 2500);
+  }
+  function header(homeHref){
+    var h = document.createElement('header'); h.className='top';
+    h.innerHTML = (homeHref ? '<a href="'+homeHref+'">← หน้าหลัก (Hub)</a>' : '<b>Econ-Trade Course</b>') +
+      '<span class="sp"></span><span class="tools"><button class="ghost" id="btn-fs-" title="ตัวอักษรเล็กลง">ก−</button><button class="ghost" id="btn-fs" title="ตัวอักษรใหญ่ขึ้น">ก+</button><button class="ghost" id="btn-dark" title="โหมดกลางคืน">🌙</button><button class="ghost" id="btn-snd" title="เสียงตอบสนอง (ปิดเป็นค่าเริ่มต้น)">🔕</button></span>' +
+      (fsSupported ? '<button class="ghost" id="btn-file"></button>' : '') +
+      (homeHref ? '' : '<button class="ghost" id="btn-reset" title="เริ่มใหม่ทั้งหมด (ดาวน์โหลดสำรองให้ก่อน)">🔄</button>') +
+      '<button class="ghost" id="btn-exp" title="บันทึกความก้าวหน้าเป็นไฟล์">⬇ Export</button>' +
+      '<button class="ghost" id="btn-impc" title="นำเข้าความก้าวหน้า: จากไฟล์ หรือวางรหัส">⬆ Import</button><input type="file" accept=".json,application/json" id="btn-imp" style="display:none">';
+    document.body.insertBefore(h, document.body.firstChild);
+    // phones: one compact sticky row; the other tools fold behind ⚙️
+    var more = document.createElement('button'); more.className = 'ghost'; more.id = 'btn-more'; more.textContent = '⚙️';
+    more.title = 'เครื่องมือ: ขนาดตัวอักษร โหมดมืด เสียง บันทึก/สำรอง';
+    more.onclick = function(){ var o = h.classList.toggle('open'); more.textContent = o ? '✕' : '⚙️'; };
+    h.appendChild(more);
+    document.getElementById('btn-exp').onclick = function(){
+      choose('⬇ Export ความก้าวหน้า', 'เลือกรูปแบบที่สะดวก — ทั้งสองแบบนำเข้าได้ที่ปุ่ม ⬆ Import ทุกเครื่อง', [
+        ['📄 ไฟล์ .json (เก็บเป็นไฟล์สำรอง)', exportData],
+        ['🔢 รหัสสั้น ~45 ตัว (ระดับของแต่ละบท)', exportShort],
+        ['📋 รหัสเต็ม (ครบทุกอย่าง แต่ยาว)', exportCode],
+        ['ยกเลิก', null]]);
+    };
+    document.getElementById('btn-impc').onclick = function(){
+      choose('⬆ Import ความก้าวหน้า', 'นำเข้าจากไฟล์หรือรหัสที่ Export ไว้', [
+        ['📄 เลือกไฟล์ .json', function(){ var f = document.getElementById('btn-imp'); f.value = ''; f.click(); }],
+        ['🔢 ใส่รหัส (สั้นหรือเต็ม)', importCode],
+        ['ยกเลิก', null]]);
+    };
+    if (!homeHref) document.getElementById('btn-reset').onclick = resetAll;
+    if (fsSupported){ fileLabel(''); document.getElementById('btn-file').onclick = fileClick; fileInit(); }
+    S.set = S.set || {};
+    function applySet(){ document.body.classList.toggle('dark', !!S.set.dark); document.documentElement.style.setProperty('--fs', (S.set.fs||17)+'px'); }
+    applySet();
+    document.getElementById('btn-dark').onclick = function(){ S.set.dark = !S.set.dark; applySet(); save(); };
+    document.getElementById('btn-fs').onclick = function(){ S.set.fs = Math.min((S.set.fs||17)+1, 24); applySet(); save(); };
+    document.getElementById('btn-fs-').onclick = function(){ S.set.fs = Math.max((S.set.fs||17)-1, 14); applySet(); save(); };
+    var sb = document.getElementById('btn-snd');
+    function sndLabel(){ sb.textContent = S.set.snd ? '🔔' : '🔕'; }
+    sndLabel(); sb.onclick = function(){ S.set.snd = !S.set.snd; sndLabel(); save(); if (S.set.snd) tone('ok'); };
+    addSpeech();
+    ambButton();
+    document.getElementById('btn-imp').onchange = function(e){ if (e.target.files[0]) importData(e.target.files[0]); };
+    var w = document.createElement('div'); w.id='storage-warn'; w.className='flag';
+    w.style.cssText='display:none;margin:.5rem 1rem';
+    w.textContent = 'เบราว์เซอร์นี้บันทึกความก้าวหน้าไม่ได้ (localStorage ถูกปิด) — ให้กด Export บ่อย ๆ หรือเปิดด้วย Chrome/Edge';
+    h.after(w);
+    try { localStorage.setItem('etc.test','1'); localStorage.removeItem('etc.test'); } catch(e){ storageOK=false; w.style.display='block'; }
+  }
+
+
+  /* optional ambient background sound (generated with Web Audio: no files, no lyrics, off by default) */
+  var amb = {ctx:null, nodes:[], timer:null};
+  function ambStop(){ amb.nodes.forEach(function(n){ try{ n.stop ? n.stop() : 0; }catch(e){} try{ n.disconnect(); }catch(e){} }); amb.nodes=[]; if (amb.timer){ clearInterval(amb.timer); amb.timer=null; } }
+  function ambStart(kind){
+    ambStop(); if (!kind) return;
+    try {
+      amb.ctx = amb.ctx || new (window.AudioContext||window.webkitAudioContext)(); var c = amb.ctx; if (c.state==='suspended') c.resume();
+      var master = c.createGain(); master.gain.value = (S.set.ambVol||0.5) * 0.12; master.connect(c.destination); amb.nodes.push(master);
+      if (kind === 'rain'){
+        var len = c.sampleRate*4, buf = c.createBuffer(1,len,c.sampleRate), d = buf.getChannelData(0), last = 0;
+        for (var i=0;i<len;i++){ var w = Math.random()*2-1; last = (last + 0.02*w)/1.02; d[i] = last*3.5; }
+        var src = c.createBufferSource(); src.buffer = buf; src.loop = true;
+        var lp = c.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value = 900;
+        src.connect(lp); lp.connect(master); src.start(); amb.nodes.push(src, lp);
+      } else if (kind === 'pad'){
+        var chords = [[220,277.18,329.63],[196,246.94,293.66],[174.61,220,261.63],[196,246.94,329.63]], k = 0;
+        var lp2 = c.createBiquadFilter(); lp2.type='lowpass'; lp2.frequency.value = 1200; lp2.connect(master); amb.nodes.push(lp2);
+        function play(){
+          var t = c.currentTime;
+          chords[k%chords.length].forEach(function(f){
+            var o = c.createOscillator(), g = c.createGain(); o.type='sine'; o.frequency.value=f;
+            g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(0.25,t+3); g.gain.linearRampToValueAtTime(0.0001,t+9.5);
+            o.connect(g); g.connect(lp2); o.start(t); o.stop(t+10);
+          }); k++;
+        }
+        play(); amb.timer = setInterval(play, 8000);
+      }
+    } catch(e){}
+  }
+  function ambButton(){
+    var tools = document.querySelector('header.top .tools'); if (!tools) return;
+    var b = document.createElement('button'); b.className='ghost'; b.id='btn-amb';
+    var order = ['', 'rain', 'pad'], lab = {'':'🎵 ปิด', rain:'🌧️ ฝน', pad:'🎹 ambient'};
+    function label(){ b.textContent = lab[S.set.amb||'']; b.title = 'เสียงพื้นหลัง (ปิดเป็นค่าเริ่มต้น) · งานวิจัยพบว่าเพลงพื้นหลังทำให้อ่านเข้าใจลดลงเล็กน้อย จึงแนะนำใช้ตอนทบทวนบัตรหรือพัก ไม่ใช่ตอนอ่านเนื้อหาใหม่'; }
+    b.onclick = function(){ var i = order.indexOf(S.set.amb||''); S.set.amb = order[(i+1)%order.length]; save(); label(); ambStart(S.set.amb); };
+    label(); tools.appendChild(b);
+    if (S.set.amb){ var go = function(){ ambStart(S.set.amb); document.removeEventListener('pointerdown', go); document.removeEventListener('keydown', go); }; document.addEventListener('pointerdown', go); document.addEventListener('keydown', go); }
+  }
+
+  /* optional feedback sounds (Web Audio, no files, off by default) */
+  var actx = null;
+  function tone(kind){
+    if (!S.set || !S.set.snd) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      var seq = kind==='ok' ? [[660,0],[880,0.09]] : kind==='no' ? [[220,0],[196,0.11]] : [[1200,0]];
+      seq.forEach(function(n){
+        var o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + n[1];
+        o.type = 'sine'; o.frequency.value = n[0];
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.12, t+0.01); g.gain.exponentialRampToValueAtTime(0.0001, t+(kind==='tick'?0.05:0.16));
+        o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+0.2);
+      });
+    } catch(e){}
+  }
+
+  /* optional pronunciation: browser's built-in offline voices, never autoplay */
+  function speak(text){
+    if (!('speechSynthesis' in window)) return;
+    var u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = 0.9;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }
+  function addSpeech(){
+    if (!('speechSynthesis' in window)) return;
+    /* run now (not after a delay) so step mode measures table rows with their 🔊 buttons */
+    (function(){
+      document.querySelectorAll('table.vocab tr').forEach(function(tr){
+        var td = tr.children[1]; if (!td || td.tagName!=='TD' || td.querySelector('.speak')) return;
+        var txt = td.textContent; var b = document.createElement('button'); b.className='speak'; b.title='ฟังการออกเสียง (ต้องเปิดเสียง)'; b.textContent='🔊';
+        b.onclick = function(){ speak(txt.replace(/\(.*?\)/g,'')); }; td.appendChild(b);
+        var ex = tr.children[2]; if (ex && /[A-Za-z]{3}/.test(ex.textContent)){ var b2=b.cloneNode(true); b2.onclick=function(){ speak(ex.textContent); }; ex.appendChild(b2); }
+      });
+    })();
+  }
+
+  /* ---------- cards / spaced review ---------- */
+  function cardState(id){ return S.cards[id]; }
+  function gradeCard(id, grade){ // grade: 0 forgot, 1 unsure, 2 knew
+    var c = S.cards[id] || {box:0};
+    if (grade===2) c.box = Math.min((c.box||0)+1, 5);
+    else if (grade===1) c.box = Math.max(c.box||1, 1);
+    else c.box = 1;
+    c.last = Date.now(); tone('tick');
+    c.due = addDays(today(), INTERVALS[c.box]);
+    S.cards[id] = c; logStudy('card'); save();
+    return c;
+  }
+  function dueCards(all){
+    var t = today();
+    return all.filter(function(c){ var st=S.cards[c.id]; return st && st.due <= t; });
+  }
+
+  /* ---------- unit page widgets ---------- */
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  function renderMCQ(el, unitId, q, qid){
+    var st = u(unitId);
+    var name = 'mcq-'+qid;
+    var html = '<div class="q"><b>'+q.q+'</b></div><div class="opts">';
+    q.opts.forEach(function(o,i){ html += '<label><input type="radio" name="'+name+'" value="'+i+'"> '+o+'</label>'; });
+    html += '</div><div class="fb"></div>';
+    el.innerHTML = html; el.classList.add('card');
+    var fb = el.querySelector('.fb');
+    function show(i, record){
+      var labels = el.querySelectorAll('.opts label');
+      labels.forEach(function(l){ l.classList.remove('correct','wrong'); });
+      labels[q.ans].classList.add('correct');
+      if (i!==q.ans) labels[i].classList.add('wrong');
+      var why = typeof q.why === 'string' ? '<div><b>'+q.why+'</b></div>' : (q.why && q.why[i]) ? '<div>'+q.why[i]+'</div>' : '';
+      fb.className = 'fb show ' + (i===q.ans?'ok':'no'); if (record) tone(i===q.ans?'ok':'no');
+      fb.innerHTML = (i===q.ans ? '✓ ถูกต้อง. ' : '✗ ยังไม่ใช่. ') + why + '<div>'+ (q.ex||'') +'</div>';
+      if (record){ if (st.mcq[qid]===undefined) st.mcq[qid] = (i===q.ans?1:0); logStudy('mcq'); save(); updateProgress(unitId); }
+    }
+    el.querySelectorAll('input').forEach(function(inp){ inp.onchange = function(){ show(+inp.value, true); }; });
+    if (st.mcq[qid]!==undefined){ el.insertAdjacentHTML('beforeend','<div class="src">ตอบไปแล้ว: '+(st.mcq[qid]?'ครั้งแรกถูก':'ครั้งแรกผิด')+' (ลองใหม่ได้)</div>'); }
+  }
+
+  function renderNum(el, unitId, q, qid){
+    var st = u(unitId);
+    var html = '<div class="q"><b>'+q.q+'</b></div>' +
+      '<div><input type="number" step="any" style="width:10rem"> '+(q.unit||'')+' <button>ตรวจคำตอบ</button> <button class="ghost hint">ขอคำใบ้</button></div>' +
+      '<div class="hints"></div><div class="fb"></div>';
+    el.innerHTML = html; el.classList.add('card');
+    var inp = el.querySelector('input'), fb = el.querySelector('.fb'), hb = el.querySelector('.hints');
+    var hintN = 0, tries = 0;
+    el.querySelector('button').onclick = function(){
+      var v = parseFloat(inp.value); if (isNaN(v)) return;
+      tries++;
+      var ok = Math.abs(v - q.ans) <= (q.tol!==undefined ? q.tol : Math.abs(q.ans)*0.01 + 1e-9);
+      fb.className = 'fb show ' + (ok?'ok':'no'); tone(ok?'ok':'no');
+      if (ok){ fb.innerHTML = '✓ ถูกต้อง (' + q.ans + ' ' + (q.unit||'') + ')' + (q.sol? '<details><summary>ดูวิธีทำเต็ม</summary>'+q.sol+'</details>' : ''); }
+      else {
+        var extra = '';
+        (q.traps||[]).forEach(function(t){ if (Math.abs(v-t.v) <= Math.abs(t.v)*0.01+1e-9) extra = '<div>'+t.msg+'</div>'; });
+        fb.innerHTML = '✗ ยังไม่ใช่' + extra + (tries>=2 && q.sol ? '<details><summary>ดูวิธีทำเต็ม</summary>'+q.sol+'</details>' : '<div class="small">ลองใหม่ หรือกด "ขอคำใบ้"</div>');
+      }
+      if (st.num[qid]===undefined){ st.num[qid] = ok?1:0; }
+      else if (ok && st.num[qid]===0) st.num[qid]=0.5;
+      logStudy('num'); save(); updateProgress(unitId);
+    };
+    el.querySelector('.hint').onclick = function(){
+      if (!q.hints || hintN>=q.hints.length){ this.disabled = true; return; }
+      hb.insertAdjacentHTML('beforeend','<div class="fb show info">คำใบ้ '+(hintN+1)+': '+q.hints[hintN]+'</div>');
+      hintN++; if (hintN>=q.hints.length) this.disabled = true;
+    };
+  }
+
+  function renderText(el, unitId, tid){
+    var st = u(unitId);
+    var ta = document.createElement('textarea');
+    ta.placeholder = el.getAttribute('data-ph') || 'พิมพ์คำตอบของคุณที่นี่ (บันทึกอัตโนมัติ)';
+    ta.value = st.text[tid] || '';
+    if (el.getAttribute('data-rows')) ta.style.minHeight = el.getAttribute('data-rows')+'rem';
+    ta.oninput = function(){ st.text[tid] = ta.value; save(); gate(); };
+    el.appendChild(ta);
+    var minc = +(el.getAttribute('data-min')||0);
+    var target = el.getAttribute('data-reveal');
+    function gate(){
+      if (!target) return;
+      var t = document.getElementById(target); if (!t) return;
+      var ok = (ta.value.trim().length >= minc);
+      t.querySelectorAll('button.reveal').forEach(function(b){ b.disabled = !ok; });
+      var note = t.querySelector('.gate-note'); if (note) note.style.display = ok?'none':'block';
+    }
+    setTimeout(gate, 0);
+  }
+
+
+  /* capstones: gather every draft box on the page into one document to copy, download or print */
+  function renderCompile(el, U){
+    el.classList.add('card');
+    el.innerHTML = '<b>📄 รวมงานทั้งหมดเป็นเอกสารเดียว</b><div class="small">ดึงทุกช่องที่คุณเขียนในหน้านี้มาเรียงตามลำดับ เพื่อคัดลอกไปวางใน Word/Google Docs หรือบันทึกเป็นไฟล์ .txt</div>' +
+      '<button class="cmp-go">รวมงาน</button><div class="cmp-out" style="display:none"><textarea readonly style="min-height:14rem"></textarea>' +
+      '<button class="ghost cmp-copy">📋 คัดลอก</button><button class="ghost cmp-dl">💾 บันทึกเป็น .txt</button> <span class="small cmp-msg"></span></div>';
+    var out = el.querySelector('.cmp-out'), ta = out.querySelector('textarea'), msg = el.querySelector('.cmp-msg');
+    function build(){
+      var st = u(U.id), parts = [U.title, 'วันที่ ' + new Date().toLocaleDateString('th-TH'), ''];
+      document.querySelectorAll('[data-text]').forEach(function(t){
+        var id = t.getAttribute('data-text'), lab = t.getAttribute('data-label'); if (!lab) return;
+        parts.push('■ ' + lab); parts.push((st.text[id] || '(ยังไม่ได้เขียน)').trim()); parts.push('');
+      });
+      return parts.join('\n');
+    }
+    el.querySelector('.cmp-go').onclick = function(){ ta.value = build(); out.style.display = 'block'; };
+    el.querySelector('.cmp-copy').onclick = function(){ ta.select(); try { document.execCommand('copy'); msg.textContent = 'คัดลอกแล้ว'; } catch(e) { msg.textContent = 'กด Ctrl/Cmd+C เพื่อคัดลอก'; } };
+    el.querySelector('.cmp-dl').onclick = function(){ var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ta.value], {type:'text/plain;charset=utf-8'})); a.download = U.id + '-my-work.txt'; document.body.appendChild(a); a.click(); a.remove(); };
+  }
+
+  function renderReveal(el){
+    var inner = el.innerHTML;
+    el.innerHTML = '<div class="gate-note small">ลองเขียนคำตอบของตัวเองก่อน แล้วปุ่มนี้จะกดได้ (การลองก่อนช่วยให้จำและเข้าใจดีขึ้น)</div><button class="reveal">เปิดดูคำตอบตัวอย่าง</button><div class="hidden-body" style="display:none"></div>';
+    el.querySelector('.hidden-body').innerHTML = inner;
+    el.querySelector('button.reveal').onclick = function(){ el.querySelector('.hidden-body').style.display='block'; this.style.display='none'; };
+  }
+
+  function renderRubric(el, unitId, rid){
+    var st = u(unitId);
+    var items = el.querySelectorAll('li');
+    items.forEach(function(li, i){
+      var key = rid+'-'+i;
+      var cb = document.createElement('input'); cb.type='checkbox'; cb.checked = !!st.rub[key];
+      cb.onchange = function(){ st.rub[key] = cb.checked; save(); updateProgress(unitId); };
+      li.insertBefore(cb, li.firstChild);
+    });
+  }
+
+  function renderDone(el, unitId, sec){
+    var st = u(unitId);
+    el.className = 'done-row';
+    el.innerHTML = '<label><input type="checkbox"> ทำส่วนนี้เสร็จแล้ว</label>';
+    var cb = el.querySelector('input'); cb.checked = !!st.secs[sec];
+    cb.onchange = function(){ st.secs[sec] = cb.checked; logStudy('sec'); save(); updateProgress(unitId); };
+  }
+
+  function renderCards(el, unitId, cards){
+    var i = 0;
+    el.classList.add('card');
+    function draw(){
+      if (!cards.length) return;
+      var c = cards[i], cs = S.cards[c.id];
+      el.innerHTML = '<div class="small">บัตร '+(i+1)+' / '+cards.length + (cs? ' · กล่อง '+cs.box+' · ทบทวนครั้งถัดไป '+new Date(cs.due).toLocaleDateString('th-TH') : ' · ยังไม่เคยทบทวน')+'</div>' +
+        '<div class="q"><b>'+c.q+'</b></div>' +
+        '<div class="small">ตอบในใจหรือเขียนลงกระดาษก่อน แล้วค่อยเปิดเฉลย</div>' +
+        '<button class="flip">เปิดเฉลย</button><div class="ans" style="display:none"><div class="fb show info">'+c.a+'</div>' +
+        '<div style="margin-top:.4rem">ฉันตอบได้: <button data-g="2">ได้ครบ</button><button data-g="1" class="ghost">ได้บางส่วน</button><button data-g="0" class="ghost">ตอบไม่ได้</button></div></div>' +
+        '<div style="margin-top:.4rem"><button class="ghost prev">‹ ก่อนหน้า</button><button class="ghost next">ถัดไป ›</button></div>';
+      el.querySelector('.flip').onclick = function(){ el.querySelector('.ans').style.display='block'; this.style.display='none'; };
+      el.querySelectorAll('[data-g]').forEach(function(b){ b.onclick = function(){ gradeCard(c.id, +b.getAttribute('data-g')); updateProgress(unitId); i = (i+1)%cards.length; draw(); }; });
+      el.querySelector('.prev').onclick = function(){ i = (i-1+cards.length)%cards.length; draw(); };
+      el.querySelector('.next').onclick = function(){ i = (i+1)%cards.length; draw(); };
+    }
+    draw();
+  }
+
+  var FLOOR = [0, 0.25, 0.5, 0.8, 1];
+  function unitProgress(unitId, meta){
+    var fl = (S.floor && S.floor[unitId]) ? FLOOR[S.floor[unitId]] || 0 : 0;
+    return Math.max(fl, unitProgress0(unitId, meta));
+  }
+  function unitProgress0(unitId, meta){
+    var st = S.units[unitId]; if (!st) return 0;
+    var nSec = meta.secs||0, nQ = meta.nq||0, nC = meta.nc||0;
+    var doneSec = Object.keys(st.secs).filter(function(k){return st.secs[k];}).length;
+    var doneQ = Object.keys(st.mcq).length + Object.keys(st.num).length;
+    var doneC = (meta.cardIds||[]).filter(function(id){ return S.cards[id]; }).length;
+    var tot = nSec + nQ + nC; if (!tot) return 0;
+    return Math.min(1, (Math.min(doneSec,nSec) + Math.min(doneQ,nQ) + Math.min(doneC,nC)) / tot);
+  }
+  var META = null;
+  function updateProgress(unitId){
+    if (!META) return;
+    var p = unitProgress(unitId, META);
+    var b = document.getElementById('unit-progress');
+    if (b) b.innerHTML = '<div class="bar"><i style="width:'+Math.round(p*100)+'%"></i></div><div class="small">ความก้าวหน้าบทนี้ '+Math.round(p*100)+'%</div>' +
+      (p >= 0.9 && META.cando ? '<div class="card win"><b>จบบทนี้แล้ว!</b> ตอนนี้คุณ'+META.cando+' — บัตรทบทวนของบทนี้จะกลับมาตามกำหนดในหน้าหลัก</div>' : '');
+  }
+
+
+  /* step-by-step ("one screen at a time") mode — learner-paced segments (Mayer's segmenting principle) */
+  function setupPages(U){
+    var main = document.querySelector('main'); if (!main) return;
+    var kids = Array.prototype.slice.call(main.children), pages = [], cur = null, lastQuiz = false, fitted = null;
+    function isQuiz(el){ return el.hasAttribute && (el.hasAttribute('data-num') || el.hasAttribute('data-mcq')); }
+    function brk(el, prev){
+      if (el.tagName === 'H2') return true;
+      if (el.hasAttribute('data-text') && prev && prev.tagName === 'P') return false;
+      if (el.tagName === 'SCRIPT' || el.hasAttribute('data-done') || el.hasAttribute('data-rubric') || el.hasAttribute('data-reveal-body')) return false;
+      if (el.matches('.card.steps, .sim, [data-text], .persp, .gl, .law, #cards')) return !(cur && cur._fresh);
+      if (isQuiz(el)) return !lastQuiz && !(cur && cur._fresh);
+      return false;
+    }
+    var groups = [];
+    kids.forEach(function(el, i){
+      if (!cur || (i > 0 && brk(el, kids[i-1]))) { cur = []; cur._fresh = true; groups.push(cur); }
+      cur.push(el);
+      if (el.tagName !== 'H2' && el.tagName !== 'SCRIPT') cur._fresh = false;
+      if (el.tagName === 'H2') cur._fresh = true;
+      lastQuiz = isQuiz(el) ? true : (el.tagName === 'SCRIPT' || el.hasAttribute('data-done') ? lastQuiz : false);
+    });
+    if (!groups.length) return;
+    var sb = document.createElement('button'); sb.className = 'startbtn big'; sb.textContent = '▶ เริ่มเรียนทีละหน้า';
+    groups[0].push(sb);
+    function availH(){
+      var h = document.querySelector('header.top'), n = document.querySelector('.stepnav');
+      return Math.max(260, window.innerHeight - (h ? h.offsetHeight : 0) - (n ? n.offsetHeight : 64) - 36);
+    }
+    /* build pages: semantic groups, then split any group that is taller than one screen (step mode only) */
+    function paginate(fit){
+      pages.forEach(function(p){ if (p.parentNode) p.parentNode.removeChild(p); });
+      pages = [];
+      var H0 = availH(), H = H0 - 14;
+      document.documentElement.style.setProperty('--pgH', H0 + 'px');
+      var cs = getComputedStyle(main); document.documentElement.style.setProperty('--pgW', (main.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) + 'px');
+      main.classList.add('measuring');
+      groups.forEach(function(g, gi){
+        var pg = null;
+        function fresh(){ pg = document.createElement('div'); pg.className = 'pg'; if (gi === 0 && !pages.length) pg.classList.add('cover'); pages.push(pg); main.appendChild(pg); }
+        fresh();
+        function splittable(el){ return el && el.nodeType === 1 && el.matches('.card, .hist, .worked, table, ul, ol') && !el.matches('.sim, .toc') && rowsOf(el).length > 1; }
+        function rowsOf(el){ if (el.tagName === 'TABLE') { var rs = Array.prototype.slice.call(el.querySelectorAll('tr')); return rs.slice(1); } return Array.prototype.slice.call(el.children); }
+        function split(el){
+          /* move trailing children of an over-tall box into a continuation copy on a new page */
+          var rows = rowsOf(el), shell = el.cloneNode(false), body = shell;
+          if (el.tagName === 'TABLE') { var hr = el.querySelector('tr'); var tb = document.createElement('tbody'); tb.appendChild(hr.cloneNode(true)); shell.appendChild(tb); body = tb; }
+          shell.classList.add('cont'); shell.removeAttribute('id');
+          var moved = [];
+          while (pg.scrollHeight > H && rows.length > 1) { var r = rows.pop(); moved.unshift(r); r.parentNode.removeChild(r); }
+          if (!moved.length) return null;
+          moved.forEach(function(r){ body.appendChild(r); });
+          fresh(); pg.appendChild(shell); return shell;
+        }
+        g.forEach(function(el, k){
+          pg.appendChild(el);
+          if (!fit || el.tagName === 'SCRIPT') return;
+          /* a lone "done" checkbox never gets its own page: let the page scroll a little instead */
+          if (el.classList && el.classList.contains('done-row')) return;
+          if (!el.textContent.trim() && !(el.querySelector && el.querySelector('svg,input,textarea,select,canvas,img,button'))) return;
+          if (pg.scrollHeight > H && pg.children.length > 1) {
+            var prev = g[k-1], keep = [el];
+            /* keep a prompt paragraph together with its answer box, and a heading with what follows */
+            if (prev && pg.children.length > 2 && ((el.hasAttribute('data-text') && prev.tagName === 'P') || /^H[23]$/.test(prev.tagName))) keep.unshift(prev);
+            fresh(); keep.forEach(function(x){ pg.appendChild(x); });
+          }
+          var cur = el, guard = 0;
+          while (pg.scrollHeight > H && splittable(cur) && guard++ < 12) { cur = split(cur); if (!cur) break; }
+        });
+      });
+      /* fold pages that hold nothing to read (only a "done" tick or empty leftovers) into the page before */
+      var lastKept = null;
+      pages = pages.filter(function(p, i){
+        if (!i) { lastKept = p; return true; }
+        var real = Array.prototype.some.call(p.children, function(c){
+          return !c.classList.contains('done-row') && (c.textContent.trim() || c.querySelector('svg,input,textarea,select,canvas,img,button'));
+        });
+        if (real) { lastKept = p; return true; }
+        while (p.firstChild) lastKept.appendChild(p.firstChild); p.remove(); return false;
+      });
+      pages.forEach(function(p){ p.classList.toggle('scrolly', !!fit && p.scrollHeight > H0 + 2); });
+      main.classList.remove('measuring');
+    }
+    var st = u(U.id);
+    var nav = document.createElement('div'); nav.className = 'stepnav';
+    nav.innerHTML = '<button class="ghost" id="pg-prev">◀ ก่อนหน้า</button><span class="bar"><i></i></span><span class="small" id="pg-n"></span><button id="pg-next">ถัดไป ▶</button>';
+    document.body.appendChild(nav);
+    var idx = 0;
+    function show(i, scroll){
+      idx = Math.max(0, Math.min(pages.length - 1, i)); st.pg = idx; save();
+      pages.forEach(function(p, k){ p.classList.toggle('on', k === idx); });
+      nav.querySelector('.bar i').style.width = Math.round(100 * idx / Math.max(1, pages.length - 1)) + '%';
+      if (pages[idx]) pages[idx].scrollTop = 0;
+      document.getElementById('pg-n').textContent = (idx + 1) + ' / ' + pages.length;
+      document.getElementById('pg-prev').disabled = idx === 0;
+      var nx = document.getElementById('pg-next');
+      nx.textContent = idx === pages.length - 1 ? '▶ บทที่แนะนำต่อไป' : 'ถัดไป ▶';
+      nx.title = idx === pages.length - 1 ? 'ไปบทถัดไปที่ระบบแนะนำ (ตามเส้นทางที่เลือก) โดยไม่ต้องเลือกเอง' : '';
+      if (scroll !== false) window.scrollTo(0, 0);
+    }
+    sb.onclick = function(){ if (!document.body.classList.contains('stepmode')) setStep(true); show(idx || 1); };
+    document.getElementById('pg-prev').onclick = function(){ show(idx - 1); };
+    document.getElementById('pg-next').onclick = function(){ if (idx === pages.length - 1) location.href = 'index.html?go=next&from=' + U.id; else { show(idx + 1); tone('tick'); } };
+    document.addEventListener('keydown', function(e){
+      if (!document.body.classList.contains('stepmode')) return;
+      var t = e.target.tagName; if (t === 'TEXTAREA' || t === 'INPUT' || t === 'SELECT') return;
+      if (e.key === 'ArrowRight') show(idx + 1); if (e.key === 'ArrowLeft') show(idx - 1);
+    });
+    main.addEventListener('click', function(e){
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a || !document.body.classList.contains('stepmode')) return;
+      var tgt = document.getElementById(a.getAttribute('href').slice(1)); if (!tgt) return;
+      var k = pages.indexOf(tgt.closest('.pg')); if (k >= 0) { e.preventDefault(); show(k); }
+    });
+    var tb = document.createElement('button'); tb.className = 'ghost'; tb.id = 'btn-step';
+    var tools = document.querySelector('header.top .tools'); if (tools) tools.insertBefore(tb, tools.firstChild);
+    function setStep(on){ S.set.step = on; save(); document.body.classList.toggle('stepmode', on);
+      if (on !== fitted) { var anchor = pages[idx] && pages[idx].firstElementChild; paginate(on); fitted = on; if (anchor) { var k = pages.indexOf(anchor.closest('.pg')); if (k >= 0) idx = k; } idx = Math.min(idx, pages.length - 1); }
+      tb.textContent = on ? '📜 เลื่อนอ่าน' : '🎴 ทีละหน้า'; tb.title = on ? 'กลับไปแบบเลื่อนอ่านทั้งหน้า' : 'เรียนทีละหน้าจอ กดถัดไปเรื่อย ๆ'; if (on) show(idx, false); }
+    tb.onclick = function(){ setStep(!S.set.step); };
+    paginate(false); idx = Math.min(st.pg || 0, pages.length - 1);
+    setStep(!!S.set.step);
+    var rt = null;
+    window.addEventListener('resize', function(){ if (!S.set.step) return; clearTimeout(rt); rt = setTimeout(function(){ var a = pages[idx] && pages[idx].firstElementChild; paginate(true); if (a) { var k = pages.indexOf(a.closest('.pg')); if (k >= 0) idx = k; } show(idx, false); }, 250); });
+  }
+
+
+  /* fast-changing tags: add "latest news" search + official source links (open only when online) */
+  // D57: dark-ink figure text (fill #333 etc.) turns light in dark mode, unless it sits on a light-filled box
+  function markDarkText(root){
+    function lum(c){ if (!c) return -1; c = c.trim().toLowerCase(); if (c === 'none' || c === 'transparent') return -1;
+      var m = c.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/); if (!m) return c === 'white' ? 1 : c === 'black' ? 0 : 0.5;
+      var h = m[1].length === 3 ? m[1].replace(/(.)/g, '$1$1') : m[1];
+      var r = parseInt(h.substr(0,2),16), g = parseInt(h.substr(2,2),16), b = parseInt(h.substr(4,2),16);
+      return (0.2126*r + 0.7152*g + 0.0722*b) / 255; }
+    function fillOf(el){ while (el && el.getAttribute){ var f = el.getAttribute('fill'); if (f) return f; el = el.parentNode; if (el && el.tagName && el.tagName.toLowerCase() === 'svg') return el.getAttribute('fill'); } return null; }
+    (root || document).querySelectorAll('svg').forEach(function(svg){
+      if (svg.closest('.sim') || svg.classList.contains('map')) return;
+      var boxes = [].slice.call(svg.querySelectorAll('rect')).map(function(r){
+        return {x:+r.getAttribute('x')||0, y:+r.getAttribute('y')||0, w:+r.getAttribute('width')||0, h:+r.getAttribute('height')||0, l:lum(fillOf(r))}; })
+        .filter(function(b){ return b.l > 0.35 && b.w > 0 && b.h > 0; });
+      svg.querySelectorAll('text').forEach(function(t){
+        var l = lum(fillOf(t)); if (l < 0 || l > 0.35) return;
+        var x = parseFloat(t.getAttribute('x'))||0, y = parseFloat(t.getAttribute('y'))||0;
+        var onLight = boxes.some(function(b){ return x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h + 4; });
+        if (!onLight) t.setAttribute('data-dk', '');
+      });
+    });
+  }
+  function renderLive(){
+    document.querySelectorAll('.live[data-q]').forEach(function(el){
+      var q = el.getAttribute('data-q'), src = el.getAttribute('data-src');
+      var w = document.createElement('span'); w.className = 'live-links';
+      w.innerHTML = '<a target="_blank" rel="noopener" href="https://www.google.com/search?tbs=qdr:m&q='+encodeURIComponent(q)+'" title="เปิด Google ค้นข่าว 1 เดือนล่าสุด (ต้องต่ออินเทอร์เน็ต)">🔎 เช็กข่าวล่าสุด</a>' +
+        (src ? ' <a target="_blank" rel="noopener" href="'+src+'" title="เว็บไซต์หน่วยงานที่เป็นแหล่งข้อมูลทางการ">🏛️ แหล่งทางการ</a>' : '');
+      el.after(w);
+    });
+  }
+
+
+  /* prerequisite gate on unit pages (only when lock mode is on and the unit has not been started) */
+  function gateUnit(U){
+    if (!U.pre || (S.set && S.set.lock === false)) return;
+    var st = S.units[U.id]; if (st && (Object.keys(st.secs).length || Object.keys(st.mcq).length || Object.keys(st.num).length)) return;
+    var lt = (S.set && S.set.light) || [];
+    var miss = Object.keys(U.pre).filter(function(k){ var m = U.pre[k]; return !(m && unitProgress(k, m) >= (lt.indexOf(k) >= 0 ? 0.3 : 0.8)); });
+    if (!miss.length) return;
+    var o = document.createElement('div'); o.className = 'gate';
+    o.innerHTML = '<div class="card"><h2 style="border:0;margin-top:0">🔒 บทนี้ยังล็อกอยู่</h2><p>บทนี้ใช้ความรู้จาก <b>'+miss.join(', ')+'</b> เรียนบทนั้นให้ได้อย่างน้อย 80% แล้วบทนี้จะปลดล็อกเอง</p>' +
+      miss.filter(function(k){ return U.pre[k]; }).map(function(k){ return '<a class="btn big" href="'+U.pre[k].file+'">▶ ไปเรียน '+k+'</a> '; }).join('') +
+      '<p class="small" style="margin-top:1rem">อยากเลือกเรียนเองโดยไม่ต้องรอ? <button class="ghost" id="gate-off">🔓 ปลดล็อกทุกบท</button> (เปลี่ยนกลับได้ที่หน้าหลัก)</p><p><a href="index.html">← กลับหน้าหลัก</a></p></div>';
+    document.body.appendChild(o); document.body.classList.add('gated');
+    document.getElementById('gate-off').onclick = function(){ S.set.lock = false; save(); o.remove(); document.body.classList.remove('gated'); };
+  }
+
+  function initUnit(U){
+    header('index.html');
+    var st = u(U.id); save();
+    META = {secs: document.querySelectorAll('[data-done]').length,
+            nq: Object.keys(U.mcq||{}).length + Object.keys(U.num||{}).length,
+            cando: U.cando||'', nc: (U.cards||[]).length, cardIds: (U.cards||[]).map(function(c){return c.id;})};
+    document.querySelectorAll('[data-mcq]').forEach(function(el){ var id=el.getAttribute('data-mcq'); renderMCQ(el, U.id, U.mcq[id], id); });
+    document.querySelectorAll('[data-num]').forEach(function(el){ var id=el.getAttribute('data-num'); renderNum(el, U.id, U.num[id], id); });
+    document.querySelectorAll('[data-reveal-body]').forEach(renderReveal);
+    document.querySelectorAll('[data-text]').forEach(function(el){ renderText(el, U.id, el.getAttribute('data-text')); });
+    document.querySelectorAll('[data-rubric]').forEach(function(el){ renderRubric(el, U.id, el.getAttribute('data-rubric')); });
+    document.querySelectorAll('[data-done]').forEach(function(el){ renderDone(el, U.id, el.getAttribute('data-done')); });
+    document.querySelectorAll('[data-compile]').forEach(function(el){ renderCompile(el, U); });
+    var cel = document.getElementById('cards'); if (cel) renderCards(cel, U.id, U.cards||[]);
+    updateProgress(U.id);
+    renderLive();
+    markDarkText();
+    var main = document.querySelector('main');
+    if (main){ var nr = document.createElement('div'); nr.className = 'nextrec';
+      nr.innerHTML = '<a class="btn" href="index.html?go=next&from='+U.id+'">▶ ไปบทที่แนะนำต่อไป</a> <span class="small">ไม่ต้องเลือกเอง ระบบเลือกตามเส้นทางที่ตั้งไว้ที่หน้าหลัก</span>';
+      main.parentNode.insertBefore(nr, main.nextSibling); }
+    setupPages(U);
+    gateUnit(U);
+  }
+
+  return {_short:{make:function(b){return makeShort(b);},read:readShort}, S:function(){return S;}, save:save, header:header, initUnit:initUnit, unitProgress:unitProgress,
+          gradeCard:gradeCard, speak:speak, tone:tone, dueCards:dueCards, today:today, exportData:exportData, esc:esc, logStudy:logStudy,
+          setDiag:function(d){ S.diag=d; S.diagHist=(S.diagHist||[]).concat([d]); save(); }, getDiag:function(){ return S.diag; }};
+})();
+</script>
+<main><div class="small"><span class="pill W">W ใช้ในงาน</span> Track F · ประมาณ 4 ชม. (แบ่ง 2 ครั้ง)</div>
+<div class="small" style="margin-top:.6rem">💰 การคลังและหนี้สาธารณะ (Public finance)</div><h1>F7 การร่วมลงทุนระหว่างรัฐและเอกชน (PPP) <span class="en">(Public-private partnerships: models, risk allocation, value for money &amp; fiscal risk)</span></h1>
+<div class="small">ควรเรียนก่อน: F1,Q5 (ถ้ายังไม่ได้เรียน ยังเรียนบทนี้ได้ แต่อาจต้องย้อนไปดูบางส่วน)</div><div id="unit-progress"></div>
+<div class="card toc"><b>ในบทนี้</b>
+<ol><li><a href="#s1">กรณีเปิด: "ทำ PPP เพราะไม่ต้องใช้เงินรัฐ"</a></li>
+<li><a href="#s2">PPP คืออะไร และมีกี่แบบ</a></li><li><a href="#s3">ใครรับความเสี่ยงอะไร</a></li>
+<li><a href="#s4">ความคุ้มค่า (VfM) และความเสี่ยงทางการคลัง</a></li><li><a href="#s5">กรณีไทย + เครื่องจำลอง + มุมมอง</a></li>
+<li><a href="#s6">งานจริง: บันทึกความเห็นต่อข้อเสนอ PPP</a></li><li><a href="#s7">ดึงความจำ + ศัพท์</a></li></ol>
+<p class="small"><b>เป้าหมายการเรียนรู้:</b> (1) แยก PPP ออกจากการจ้างก่อสร้างและการแปรรูป และแยกรูปแบบหลัก (2) จัดสรรความเสี่ยงตามหลักฝ่ายที่บริหารได้ดีที่สุด (3) คำนวณ PSC และ VfM และอธิบายผลของอัตราคิดลด (4) ระบุภาระผูกพันและหนี้ที่อาจเกิดขึ้นจาก PPP (5) อธิบายขั้นตอนตาม พ.ร.บ.การร่วมลงทุนฯ พ.ศ. 2562 และวิเคราะห์กรณีไทย</p>
+<p class="why">เชื่อมกับงานของคุณ: สศค. ดูแลความเสี่ยงทางการคลัง และกระทรวงการคลังเป็นผู้ให้ความเห็นต่อโครงการ PPP ขนาดใหญ่ ส่วนในต่างประเทศ ทูตพาณิชย์มักถูกถามจากนักลงทุนต่างชาติที่สนใจโครงการ PPP ในไทย บทนี้ต่อจาก F1 (งบประมาณ) F2 (หนี้สาธารณะ) F3 (ความยั่งยืนทางการคลัง) Q5 (มูลค่าปัจจุบันและการคิดลด) และ B8 (การขายให้รัฐ)</p>
+</div>
+
+<h2 id="s1"><span class="ic" aria-hidden="true">📌</span> 1. กรณีเปิด</h2>
+<div class="card case">
+<p>(กรณีสมมติ) กระทรวงหนึ่งเสนอทางด่วนสายใหม่มูลค่าก่อสร้าง 1,000 ล้านบาท (ตัวเลขย่อส่วนเพื่อคำนวณง่าย) ผ่าน PPP โดยให้เหตุผลว่า "ไม่ต้องกู้เงิน ไม่เพิ่มหนี้สาธารณะ รัฐแค่จ่ายค่าบริการรายปี" ผู้บริหารของคุณขอความเห็นภายในสัปดาห์นี้ว่าข้อเสนอนี้คุ้มจริงไหม และมีความเสี่ยงทางการคลังอะไร</p>
+</div>
+<p><b>ทายก่อนเรียน:</b> ประโยค "ไม่ต้องใช้เงินรัฐ" ถูกหรือผิด และคุณต้องรู้ข้อมูลอะไรบ้างก่อนบอกว่าคุ้ม?</p>
+<div data-text="predict" data-min="30" data-rows="3"></div>
+<div data-done="s1"></div>
+
+<h2 id="s2"><span class="ic" aria-hidden="true">📘</span> 2. PPP คืออะไร และมีกี่แบบ</h2>
+<div class="card intuition">
+<p><b>สัญชาตญาณ:</b> ถ้ารัฐจ้างบริษัทหนึ่งสร้างถนนแล้วจ้างอีกบริษัทดูแล ผู้สร้างไม่มีแรงจูงใจสร้างให้ดูแลง่าย PPP รวมสองงานไว้กับเอกชนรายเดียวในสัญญายาว 20–50 ปี เอกชนจึงคิดต้นทุนตลอดอายุ (whole-life cost) และได้เงินตามผลงาน (ถนนเปิดใช้ได้ตามมาตรฐาน) ข้อดีคือแรงจูงใจและการรับความเสี่ยง แต่แลกกับสัญญาที่ซับซ้อน ต้นทุนเงินกู้เอกชนที่สูงกว่ารัฐ และความยืดหยุ่นที่น้อยลง</p></div>
+<table><tr><th>รูปแบบ</th><th>เอกชนทำอะไร</th><th>ได้เงินจากใคร</th><th>ความเป็นเจ้าของ</th></tr>
+<tr><td>จ้างก่อสร้างปกติ (ไม่ใช่ PPP)</td><td>ก่อสร้าง</td><td>รัฐ ตามงวดงาน</td><td>รัฐ</td></tr>
+<tr><td>O&amp;M (ดำเนินงานและบำรุงรักษา)</td><td>เดินระบบ ดูแล</td><td>รัฐ หรือผู้ใช้</td><td>รัฐ</td></tr>
+<tr><td>BTO (สร้าง-โอน-ดำเนินงาน)</td><td>สร้าง โอนให้รัฐ แล้วได้สิทธิดำเนินงาน</td><td>ผู้ใช้ หรือรัฐ</td><td>รัฐ ตั้งแต่สร้างเสร็จ</td></tr>
+<tr><td>BOT (สร้าง-ดำเนินงาน-โอน)</td><td>สร้าง ดำเนินงานตามอายุสัญญา แล้วโอน</td><td>ผู้ใช้ หรือรัฐ</td><td>เอกชนระหว่างสัญญา แล้วโอนให้รัฐ</td></tr>
+<tr><td>BOO (สร้าง-เป็นเจ้าของ-ดำเนินงาน)</td><td>ทุกอย่างและเป็นเจ้าของต่อ</td><td>ผู้ใช้ หรือรัฐ</td><td>เอกชน</td></tr>
+<tr><td>PPP Gross Cost</td><td>ลงทุน/เดินระบบ</td><td>รัฐจ่ายตามสัญญา รัฐเก็บรายได้</td><td>ตามสัญญา</td></tr>
+<tr><td>PPP Net Cost</td><td>ลงทุน/เดินระบบ เก็บรายได้เอง</td><td>ผู้ใช้ (อาจแบ่งรายได้ให้รัฐ)</td><td>ตามสัญญา</td></tr></table>
+<p>แหล่งเงินตอบแทนเอกชนมีสองแบบหลัก: <b>ผู้ใช้จ่าย</b> (ค่าผ่านทาง ค่าโดยสาร) หรือ <b>รัฐจ่าย</b> (ค่าความพร้อมให้บริการ availability payment ซึ่งจ่ายเมื่อบริการพร้อมตามมาตรฐาน หักเงินถ้าไม่ได้มาตรฐาน)</p>
+<div data-mcq="m1"></div>
+<div data-mcq="m2"></div>
+<div data-done="s2"></div>
+
+<h2 id="s3"><span class="ic" aria-hidden="true">📘</span> 3. ใครรับความเสี่ยงอะไร</h2>
+<div class="card intuition">
+<p><b>สัญชาตญาณ:</b> ความเสี่ยงไม่หายไปเพราะเขียนสัญญา มันแค่ถูกย้าย และฝ่ายที่รับต้อง "คิดราคา" สำหรับความเสี่ยงนั้น หลักคือให้ <b>ฝ่ายที่ควบคุมหรือบริหารความเสี่ยงได้ดีที่สุดในต้นทุนต่ำที่สุด</b> เป็นผู้รับ ถ้าโยนความเสี่ยงที่เอกชนคุมไม่ได้ให้ เอกชนจะบวกราคาสูง หรือชนะประมูลด้วยราคาต่ำแล้วมาขอแก้สัญญาทีหลัง</p></div>
+<table><tr><th>ความเสี่ยง</th><th>ผู้รับที่เหมาะโดยทั่วไป</th><th>เหตุผล</th></tr>
+<tr><td>ออกแบบและก่อสร้าง (เกินงบ ล่าช้า)</td><td>เอกชน</td><td>ควบคุมการจัดการงานได้</td></tr>
+<tr><td>บำรุงรักษาและคุณภาพบริการ</td><td>เอกชน</td><td>เป็นแกนของแรงจูงใจ PPP</td></tr>
+<tr><td>ปริมาณผู้ใช้ (demand)</td><td>แบ่งกันหรือรัฐ ขึ้นกับความแน่นอนของการพยากรณ์</td><td>ขึ้นกับนโยบายรัฐ (เช่น ค่าโดยสาร เส้นทางเชื่อม) มาก</td></tr>
+<tr><td>เวนคืนที่ดิน ส่งมอบพื้นที่</td><td>รัฐ</td><td>มีอำนาจตามกฎหมาย</td></tr>
+<tr><td>เปลี่ยนกฎหมายหรือนโยบายเฉพาะโครงการ</td><td>รัฐ</td><td>รัฐเป็นผู้เปลี่ยน</td></tr>
+<tr><td>อัตราดอกเบี้ย อัตราแลกเปลี่ยน</td><td>ส่วนใหญ่เอกชน (ป้องกันความเสี่ยงได้)</td><td>มีเครื่องมือทางการเงิน</td></tr>
+<tr><td>เหตุสุดวิสัย</td><td>แบ่งกัน</td><td>ไม่มีใครคุมได้</td></tr></table>
+<div data-mcq="m3"></div>
+<div data-mcq="m4"></div>
+<div data-done="s3"></div>
+
+<h2 id="s4"><span class="ic" aria-hidden="true">📘</span> 4. ความคุ้มค่า (VfM) และความเสี่ยงทางการคลัง</h2>
+<div class="card intuition">
+<p><b>สัญชาตญาณ:</b> PPP คุ้มเมื่อ "ต้นทุนรวมต่อรัฐตลอดอายุโครงการ" ถูกกว่าการทำเอง หลังนับความเสี่ยงที่โอนไปแล้ว ไม่ใช่เมื่อ "ไม่ต้องใช้เงินปีนี้" ต้องเทียบด้วยมูลค่าปัจจุบัน (Q5) เพราะ PSC มักจ่ายก้อนใหญ่ตอนต้น ส่วน PPP จ่ายเป็นงวดยาว อัตราคิดลดที่ใช้จึงเปลี่ยนคำตอบได้มาก ยิ่งคิดลดสูง เงินในอนาคตยิ่งดูถูก PPP ยิ่งดูคุ้ม</p></div>
+<div class="formula"><b>PSC</b> = มูลค่าปัจจุบันของ (ค่าก่อสร้าง + ค่าดำเนินงาน + ความเสี่ยงที่รัฐรับถ้าทำเอง) − รายได้ที่รัฐได้<br><b>PPP ต่อรัฐ</b> = มูลค่าปัจจุบันของ (เงินที่รัฐจ่ายเอกชน + ความเสี่ยงที่รัฐยังรับ + ค่าบริหารสัญญา)<br><b>VfM</b> = PSC − PPP ต่อรัฐ (บวก = PPP คุ้มกว่า) · <b>ตัวคูณเงินงวด</b> = [1 − (1 + r)<sup>−n</sup>] ÷ r</div>
+<div class="worked"><p><b>✅ ตัวอย่างทำทีละขั้น:</b> ทางด่วนในกรณีเปิด อัตราคิดลด 5% 20 ปี (ตัวคูณ 12.4622)</p>
+<p>ขั้น 1 PSC = 1,000 + 50 × 12.4622 + 150 = 1,000 + 623.11 + 150 = 1,773.11 ล้านบาท</p>
+<p>ขั้น 2 PPP ต่อรัฐ = 125 × 12.4622 + 30 = 1,557.78 + 30 = 1,587.78 ล้านบาท</p>
+<p>ขั้น 3 VfM = 185.33 ล้านบาท (10.5%) → ดูคุ้ม · ขั้น 4 ทดสอบความอ่อนไหว: ที่อัตราคิดลด 3% VfM เหลือราว 4.2 ล้านบาท แทบไม่ต่าง · ขั้น 5 ความเสี่ยง 150 ล้านบาทที่ใส่ใน PSC เป็นการประมาณ ถ้าประมาณสูงเกินไป PPP จะดูคุ้มเกินจริง</p></div>
+<div data-num="n1"></div>
+<div data-num="n2"></div>
+<p><b>ความเสี่ยงทางการคลัง:</b> PPP สร้างภาระสองแบบ (1) <b>ภาระผูกพันแน่นอน</b> เช่น ค่าความพร้อมให้บริการที่ต้องจ่ายทุกปี ซึ่งมีลักษณะเหมือนหนี้ และ (2) <b>หนี้ที่อาจเกิดขึ้น</b> (contingent liabilities) เช่น การค้ำประกันรายได้ขั้นต่ำ ค่าชดเชยเมื่อยกเลิกสัญญา หรือการต้องเข้าช่วยเมื่อเอกชนล้ม นักเศรษฐศาสตร์ Engel, Fischer และ Galetovic (2014) ชี้ว่าการคิดว่า PPP "ปลดล็อกเงินใหม่" เป็นภาพลวง เพราะสุดท้ายผู้ใช้หรือผู้เสียภาษีต้องจ่าย ข้อดีที่แท้จริงของ PPP คือประสิทธิภาพ ไม่ใช่การหลบเพดานหนี้</p>
+<div data-num="n3"></div>
+<div data-mcq="m6"></div>
+<div data-done="s4"></div>
+
+<h2 id="s5"><span class="ic" aria-hidden="true">📘</span> 5. กรณีไทย + เครื่องจำลอง + มุมมอง</h2>
+<table><tr><th>โครงการ</th><th>รูปแบบ</th><th>ประเด็น</th><th>สถานะที่พบ</th></tr>
+<tr><td>มอเตอร์เวย์ M6 M81 (ที่พักริมทาง) M5 M9 M82</td><td>M5 Gross Cost · M9 Net Cost · M82 ลงทุน O&amp;M</td><td>รวมกว่า 1.5 แสนล้านบาท ทยอยประมูลปี 2569–2570</td><td>InfoQuest 13 ก.พ. 2569 ⏳</td></tr>
+<tr><td>รถไฟความเร็วสูงเชื่อม 3 สนามบิน</td><td>PPP Net Cost อายุสัญญา 50 ปี มูลค่าลงทุน 224,544 ล้านบาท</td><td>ล่าช้ากว่า 6 ปี เจรจาแก้เงื่อนไขการจ่ายเงินของรัฐ ต้องเสนอ ครม. ตาม ม.27 พ.ร.บ.วินัยการเงินการคลังฯ เอกชนขอให้รัฐใช้สิทธิยกเลิกสัญญาเมื่อ 6 ก.ค. 2569</td><td>ฐานเศรษฐกิจ 9 ก.ค. 2569 ⏳ ติดตามข่าวล่าสุด</td></tr></table>
+<p class="small">กรณีรถไฟเชื่อม 3 สนามบินเป็นตัวอย่างจริงของทุกประเด็นในบทนี้: ความเสี่ยงการส่งมอบพื้นที่ ผลของเหตุการณ์ที่คาดไม่ถึง (COVID-19) การเจรจาแก้สัญญา และภาระทางการคลังที่ต้องผ่านกลไกวินัยการเงินการคลัง ข้อมูลยังเปลี่ยนแปลง ใช้เป็นกรณีศึกษา ไม่ใช่ข้อสรุป</p>
+<div data-mcq="m5"></div>
+<div class="sim" id="sim-f7">
+<b>เครื่องจำลอง: PSC เทียบ PPP ที่อัตราคิดลดและความเสี่ยงต่างกัน</b> <span class="small">ตัวเลขย่อส่วน (ล้านบาท) · เส้นแสดง VfM ตามอัตราคิดลด 1–10%</span>
+<div class="ctrl" id="f7-c"></div>
+<svg id="f7-svg" viewBox="0 0 560 190" role="img" aria-label="VfM ตามอัตราคิดลด"></svg>
+<div id="f7-out" class="small"></div>
+</div>
+<script>
+(function(){
+  function g(i){ return document.getElementById(i); }
+  var F=[['cap','ค่าก่อสร้างถ้ารัฐทำเอง',1000,200,5000,50],['om','ค่าดำเนินงานต่อปี (รัฐทำเอง)',50,0,300,5],['rk','ความเสี่ยงที่รัฐรับถ้าทำเอง',150,0,1000,10],['ap','ค่าความพร้อมให้บริการต่อปี (PPP)',125,0,500,5],['rr','ความเสี่ยงที่รัฐยังรับใน PPP',30,0,500,5],['n','อายุสัญญา (ปี)',20,5,50,1],['r','อัตราคิดลด (%)',5,1,10,0.5]];
+  var h=''; F.forEach(function(f){ h+='<label>'+f[1]+' <input type="range" id="p'+f[0]+'" min="'+f[3]+'" max="'+f[4]+'" step="'+f[5]+'" value="'+f[2]+'"> <b id="p'+f[0]+'v"></b></label> '; });
+  g('f7-c').innerHTML=h;
+  function v(k){ var x=+g('p'+k).value; g('p'+k+'v').textContent=x.toLocaleString(); return x; }
+  function af(r,n){ return (1-Math.pow(1+r,-n))/r; }
+  function draw(){
+    var cap=v('cap'), om=v('om'), rk=v('rk'), ap=v('ap'), rr=v('rr'), n=v('n'), r=v('r')/100;
+    function vfm(rate){ var a=af(rate,n); return (cap+om*a+rk)-(ap*a+rr); }
+    var pts=[], mn=0, mx=0; for(var i=0;i<=18;i++){ var rate=0.01+i*0.005, y=vfm(rate); pts.push([rate,y]); mn=Math.min(mn,y); mx=Math.max(mx,y); }
+    var X=function(rate){ return 60+460*(rate-0.01)/0.09; }, Y=function(y){ return 165-140*(y-mn)/((mx-mn)||1); }, s='';
+    s+='<line x1="60" y1="'+Y(0).toFixed(1)+'" x2="520" y2="'+Y(0).toFixed(1)+'" stroke="#888"/>';
+    s+='<polyline fill="none" stroke="#1565C0" stroke-width="2" points="'+pts.map(function(p){ return X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1); }).join(' ')+'"/>';
+    s+='<circle cx="'+X(r).toFixed(1)+'" cy="'+Y(vfm(r)).toFixed(1)+'" r="5" fill="#C62828"/>';
+    s+='<text x="60" y="185" font-size="11">อัตราคิดลด 1%</text><text x="520" y="185" font-size="11" text-anchor="end">10%</text><text x="62" y="14" font-size="11">VfM (บวก = PPP คุ้มกว่า)</text>';
+    g('f7-svg').innerHTML=s;
+    var a=af(r,n), psc=cap+om*a+rk, ppp=ap*a+rr;
+    g('f7-out').innerHTML='PSC = <b>'+psc.toFixed(1)+'</b> · PPP ต่อรัฐ = <b>'+ppp.toFixed(1)+'</b> · VfM = <b>'+(psc-ppp).toFixed(1)+'</b> ('+((psc-ppp)/psc*100).toFixed(1)+'% ของ PSC) · ภาระผูกพันไม่คิดลด = '+(ap*n).toLocaleString()+' ล้านบาท'+((psc-ppp)>0&&vfm(0.03)<0?' ⚠️ คำตอบกลับด้านที่อัตราคิดลด 3%':'');
+  }
+  F.forEach(function(f){ g('p'+f[0]).oninput=draw; }); draw();
+})();
+</script>
+<p><b>ลองทำ:</b> (1) ลดความเสี่ยงที่รัฐรับถ้าทำเองจาก 150 เป็น 50 PPP ยังคุ้มไหม? (2) หาอัตราคิดลดที่ VfM = 0 (3) เพิ่มอายุสัญญาเป็น 30 ปีโดยค่าความพร้อมเท่าเดิม ภาระผูกพันเปลี่ยนเท่าไร</p>
+<div class="gl">
+<p><b>⚖️ ใครได้ ใครเสีย: ทำทางด่วนผ่าน PPP แบบ Net Cost (เอกชนเก็บค่าผ่านทาง)</b></p>
+<table><tr><th>กลุ่ม</th><th>ได้</th><th>เสีย / เสี่ยง</th></tr>
+<tr><td>ผู้ใช้ทาง</td><td>ได้ถนนเร็วกว่ารอบงบประมาณ</td><td>จ่ายค่าผ่านทางที่ขึ้นตามสัญญา</td></tr>
+<tr><td>ผู้เสียภาษี</td><td>ไม่ต้องจ่ายผ่านงบประมาณโดยตรง</td><td>ถ้าแก้สัญญาหรือค้ำประกันรายได้ ภาระกลับมาที่รัฐ</td></tr>
+<tr><td>เอกชนผู้รับสัมปทาน</td><td>รายได้ระยะยาว</td><td>ความเสี่ยงผู้ใช้น้อยกว่าคาด</td></tr>
+<tr><td>ผู้ถูกเวนคืนและชุมชนข้างทาง</td><td>ค่าทดแทน</td><td>เสียที่ดิน ผลกระทบสิ่งแวดล้อม</td></tr>
+<tr><td>คนไม่มีรถ</td><td>-</td><td>ไม่ได้ใช้ แต่บางส่วนจ่ายผ่านภาษี</td></tr></table></div>
+<div class="law" id="law-F7-1" data-agency="SEPO" data-law="พ.ร.บ.การร่วมลงทุนระหว่างรัฐและเอกชน พ.ศ. 2562"><dl>
+<dt>กฎหมายและมาตรา</dt><dd>พ.ร.บ.การร่วมลงทุนระหว่างรัฐและเอกชน พ.ศ. 2562 (แทนฉบับ พ.ศ. 2556) · โครงการตั้งแต่ 5,000 ล้านบาทใช้กระบวนการเต็ม: หน่วยงานเจ้าของโครงการศึกษาและวิเคราะห์ → สคร. พิจารณา → คณะกรรมการนโยบายการร่วมลงทุน → คณะรัฐมนตรีอนุมัติ → คัดเลือกเอกชน → ทำสัญญา และกำกับดูแลตลอดอายุสัญญา · โครงการ 1,000–5,000 ล้านบาท คณะกรรมการฯ พิจารณาว่าต้องใช้กระบวนการเต็มหรือไม่ · ประกอบ พ.ร.บ.วินัยการเงินการคลังของรัฐ พ.ศ. 2561 ม.27 (กิจกรรมที่ก่อภาระต่องบประมาณต้องเสนอ ครม. พร้อมประมาณการภาระ)</dd>
+<dt>ใครมีอำนาจ</dt><dd>คณะกรรมการนโยบายการร่วมลงทุน (ประธานคือนายกรัฐมนตรีหรือรองนายกรัฐมนตรีที่ได้รับมอบหมาย) · สำนักงานคณะกรรมการนโยบายรัฐวิสาหกิจ (สคร.) เป็นฝ่ายเลขานุการ · โครงการในพื้นที่ EEC มีกระบวนการตามกฎหมาย EEC</dd>
+<dt>ทำไมเกี่ยวกับการคลัง</dt><dd>สัญญา PPP ผูกงบประมาณในอนาคตหลายสิบปี กฎหมายบังคับให้มีการวิเคราะห์ความคุ้มค่าและความเสี่ยงก่อนอนุมัติ และมีผู้กำกับดูแลสัญญา</dd>
+<dt>ถ้าไม่มีกฎหมายรองรับ</dt><dd>หน่วยงานทำสัญญาระยะยาวที่ผูกพันรัฐได้โดยไม่มีการตรวจสอบความคุ้มค่า และใช้ PPP หลบการกู้เงินในงบประมาณ</dd></dl>
+<p class="small">หน่วยงาน: สคร. · แหล่ง: พ.ร.บ.การร่วมลงทุนระหว่างรัฐและเอกชน พ.ศ. 2562; โพสต์ทูเดย์ (28 มิ.ย. 2563) สรุปเกณฑ์มูลค่าโครงการ; ฐานเศรษฐกิจ (9 ก.ค. 2569) · ข้อมูล ณ 10 ธ.ค. 2569 · ⚠️ ตรวจเกณฑ์และขั้นตอนล่าสุดที่ sepo.go.th</p></div>
+<div class="persp">
+<dl>
+<dt>🏛️ รัฐ</dt><dd>หน่วยงานเจ้าของโครงการอยากได้โครงการเร็ว กระทรวงการคลังและ สศค. ต้องถามว่าคุ้มไหมและผูกพันอนาคตเท่าไร สคร. ดูกระบวนการ ส่วน BOI ให้สิทธิประโยชน์การลงทุน ความขัดแย้งของมุมมองเหล่านี้เป็นเรื่องปกติและเป็นการถ่วงดุลที่จำเป็น</dd>
+<dt>🏭 ผู้ประกอบการ / ประชาชน</dt><dd>เอกชนต้องการสัญญาที่ชัดและคาดการณ์ได้ และการส่งมอบพื้นที่ตรงเวลา ธนาคารผู้ให้กู้ดูว่ารายได้มั่นคงไหม ประชาชนต้องการบริการดี ค่าบริการเป็นธรรม และความโปร่งใสของสัญญา</dd>
+<dt>🌐 องค์การระหว่างประเทศ / ภาคประชาสังคม</dt><dd>ธนาคารโลกและ ADB ให้คำปรึกษาและเครื่องมือ PPP IMF และธนาคารโลกพัฒนา PFRAM เพื่อประเมินความเสี่ยงทางการคลังของ PPP OECD มีหลักการธรรมาภิบาล PPP (2012) ภาคประชาสังคมเรียกร้องให้เปิดเผยสัญญา PPP ต่อสาธารณะ</dd>
+</dl></div>
+<div data-done="s5"></div>
+
+<h2 id="s6"><span class="ic" aria-hidden="true">📘</span> 6. งานจริง: บันทึกความเห็นต่อข้อเสนอ PPP</h2>
+<div class="card task">
+<p>เขียนบันทึก 1 หน้าถึงผู้บริหารของคุณเกี่ยวกับข้อเสนอทางด่วนในกรณีเปิด: (1) ตอบข้ออ้าง "ไม่ต้องใช้เงินรัฐ" (2) คำนวณ PSC และ VfM ที่อัตราคิดลด 5% และทดสอบที่ 3% (3) ระบุความเสี่ยง 4 ข้อและเสนอว่าใครควรรับ (4) ระบุภาระผูกพันและหนี้ที่อาจเกิดขึ้นที่ต้องรายงาน (5) เสนอเงื่อนไข 3 ข้อที่ต้องมีก่อนให้ความเห็นชอบ (เช่น กติกาการแก้สัญญา การเปิดเผยข้อมูล การทดสอบความอ่อนไหว)</p>
+<div data-text="task1" data-min="200" data-reveal="model1" data-rows="12"></div>
+<ul data-rubric="r1" class="rubric">
+<li>อธิบายภาพลวงทางการคลังได้ชัด ด้วยตัวเลขภาระผูกพัน</li>
+<li>คำนวณ PSC VfM ถูก และแสดงความอ่อนไหวต่ออัตราคิดลด</li>
+<li>จัดสรรความเสี่ยงตามหลักฝ่ายที่บริหารได้ดีที่สุด</li>
+<li>ระบุหนี้ที่อาจเกิดขึ้นและกลไกการรายงาน</li>
+<li>เงื่อนไขก่อนอนุมัติเป็นรูปธรรมและป้องกันปัญหาการแก้สัญญา</li></ul>
+<div id="model1" data-reveal-body><div class="card">
+<p><b>ตัวอย่างคำตอบ (ย่อ):</b> (1) PPP ไม่ได้ทำให้เงินฟรี รัฐผูกพันจ่ายค่าความพร้อมให้บริการ 125 ล้านบาทต่อปี 20 ปี รวม 2,500 ล้านบาท (มูลค่าปัจจุบัน 1,558 ล้านบาท) ซึ่งเป็นภาระคล้ายหนี้ ควรรายงานในกรอบความเสี่ยงทางการคลัง (2) ที่ 5%: PSC 1,773.11 PPP 1,587.78 VfM 185.33 (10.5%) ที่ 3% VfM เหลือราว 4.2 ล้านบาท ข้อสรุปจึงขึ้นกับอัตราคิดลดและตัวเลขความเสี่ยง 150 ล้านบาท ต้องขอที่มาของตัวเลขนี้ (3) ก่อสร้างเกินงบ → เอกชน · บำรุงรักษา → เอกชน (หักเงินเมื่อไม่ได้มาตรฐาน) · เวนคืนล่าช้า → รัฐ ควรเวนคืนให้เสร็จก่อนประมูล · ปริมาณรถ → ไม่กระทบเพราะเป็นค่าความพร้อมให้บริการ แต่รัฐรับความเสี่ยงนี้แทน (4) ภาระแน่นอน: ค่าความพร้อมให้บริการ · หนี้ที่อาจเกิดขึ้น: ค่าชดเชยกรณียกเลิกสัญญา ค่าชดเชยเมื่อรัฐเปลี่ยนกฎหมาย (5) เงื่อนไข: วิเคราะห์ความอ่อนไหวที่อัตราคิดลด 3–7% และความเสี่ยงต่ำ-สูง · กำหนดกติกาการแก้สัญญาและการยกเลิกล่วงหน้า ห้ามแก้ภายใน 3 ปีแรกเว้นเหตุตามสัญญา · เปิดเผยสัญญาและรายงานผลงานประจำปีต่อสาธารณะ</p></div></div>
+</div>
+<div data-done="s6"></div>
+
+<h2 id="s7"><span class="ic" aria-hidden="true">🧠</span> 7. ดึงความจำ + ศัพท์</h2>
+<div id="cards"></div>
+<h3>ศัพท์ไทย–อังกฤษ</h3>
+<table class="terms vocab"><tr><th>ไทย</th><th>English</th><th>ใช้ในประโยค / หมายเหตุ</th></tr><tr><td>การร่วมลงทุนระหว่างรัฐและเอกชน</td><td>public-private partnership (PPP)</td><td class="small">สัญญาระยะยาว</td></tr><tr><td>สร้าง-ดำเนินงาน-โอน</td><td>BOT</td><td class="small">โอนให้รัฐเมื่อจบสัญญา</td></tr><tr><td>ค่าความพร้อมให้บริการ</td><td>availability payment</td><td class="small">รัฐจ่ายตามมาตรฐานบริการ</td></tr><tr><td>ต้นทุนภาครัฐเปรียบเทียบ</td><td>public sector comparator (PSC)</td><td class="small">ฐานเทียบ VfM</td></tr><tr><td>ความคุ้มค่า</td><td>value for money (VfM)</td><td class="small">PSC − PPP</td></tr><tr><td>การจัดสรรความเสี่ยง</td><td>risk allocation</td><td class="small">ให้ฝ่ายที่บริหารได้</td></tr><tr><td>หนี้ที่อาจเกิดขึ้น</td><td>contingent liabilities</td><td class="small">ต้องรายงาน</td></tr><tr><td>ภาพลวงทางการคลัง</td><td>fiscal illusion</td><td class="small">PPP ไม่ใช่เงินฟรี</td></tr><tr><td>การเจรจาแก้สัญญา</td><td>renegotiation</td><td class="small">คมนาคม 55%</td></tr></table>
+<div class="more"><p><b>📺 สื่อเสริม (ไม่บังคับ)</b></p><ul>
+<li><b>World Bank PPP Resource Center</b> (ppp.worldbank.org) และ PPP Reference Guide</li>
+<li><b>IMF Online Learning</b> หลักสูตร Public Investment Management / Fiscal risks</li>
+<li><b>สคร.</b> (sepo.go.th) แผนยุทธศาสตร์การร่วมลงทุนและรายชื่อโครงการ</li></ul></div>
+<h3>แหล่งข้อมูลของบทนี้</h3>
+<ul class="src"><li>Engel, E., Fischer, R. &amp; Galetovic, A. (2014). <i>The Economics of Public-Private Partnerships: A Basic Guide</i>. Cambridge University Press</li>
+<li>Guasch, J. L. (2004). <i>Granting and Renegotiating Infrastructure Concessions: Doing It Right</i>. World Bank (คมนาคม 55% น้ำ 74% เฉลี่ย 2.2 ปี)</li>
+<li>World Bank et al. (2017). <i>PPP Reference Guide 3.0</i> · IMF &amp; World Bank. PPP Fiscal Risk Assessment Model (PFRAM)</li>
+<li>OECD (2012). Recommendation of the Council on Principles for Public Governance of Public-Private Partnerships</li>
+<li>พ.ร.บ.การร่วมลงทุนระหว่างรัฐและเอกชน พ.ศ. 2562 · พ.ร.บ.วินัยการเงินการคลังของรัฐ พ.ศ. 2561 · โพสต์ทูเดย์ (28 มิ.ย. 2563)</li>
+<li>InfoQuest (13 ก.พ. 2569) โครงการมอเตอร์เวย์ PPP · ฐานเศรษฐกิจ (9 ก.ค. 2569) รถไฟความเร็วสูงเชื่อม 3 สนามบิน</li>
+<li>กรณีทางด่วนและตัวเลขในบทเป็นกรณีสมมติ (ย่อส่วน)</li></ul>
+<div data-done="s7"></div>
+<p><a href="index.html">← กลับหน้าหลัก</a></p>
+</main>
+<script>var U={"id": "F7", "title": "F7 การร่วมลงทุนระหว่างรัฐและเอกชน (PPP): รูปแบบ การแบ่งความเสี่ยง ความคุ้มค่า และความเสี่ยงทางการคลัง", "mcq": {"m1": {"q": "ข้อใดอธิบาย PPP ได้ถูกต้องที่สุด?", "opts": ["รัฐขายรัฐวิสาหกิจให้เอกชนถาวร", "สัญญาระยะยาวที่เอกชนลงทุนและ/หรือบริหารโครงสร้างพื้นฐานหรือบริการสาธารณะ รับความเสี่ยงสำคัญ และได้ผลตอบแทนตามผลงาน (จากผู้ใช้หรือจากรัฐ) โดยรัฐยังรับผิดชอบต่อบริการนั้น", "รัฐจ้างเอกชนก่อสร้างแล้วจบสัญญา", "เอกชนบริจาคเงินสร้างโครงการ"], "ans": 1, "ex": "ต่างจากการจ้างก่อสร้างปกติที่จ่ายตามงานแล้วจบ และต่างจากการแปรรูปที่ความเป็นเจ้าของย้ายถาวร หัวใจของ PPP คือการรวมออกแบบ ก่อสร้าง ดำเนินงาน (และบางครั้งการเงิน) ไว้ในสัญญาเดียว ให้เอกชนมีแรงจูงใจคิดต้นทุนตลอดอายุโครงการ"}, "m2": {"q": "รถไฟฟ้าที่รัฐเก็บค่าโดยสารเองและจ่ายค่าจ้างคงที่ให้เอกชนเดินรถ เทียบกับแบบที่เอกชนเก็บค่าโดยสารเองและรับความเสี่ยงจำนวนผู้โดยสาร แบบแรกเรียกว่าอะไร และใครรับความเสี่ยงด้านปริมาณผู้โดยสาร?", "opts": ["PPP Net Cost · เอกชน", "PPP Gross Cost · รัฐ", "BOO · เอกชน", "สัมปทาน · ผู้โดยสาร"], "ans": 1, "ex": "Gross Cost: รัฐเก็บรายได้ทั้งหมดและจ่ายเอกชนตามสัญญา รัฐรับความเสี่ยงผู้โดยสารน้อยกว่าคาด แต่ได้ควบคุมค่าโดยสารและเชื่อมระบบตั๋วได้ง่าย · Net Cost: เอกชนเก็บค่าโดยสารและรับความเสี่ยง เหมาะเมื่อพยากรณ์ผู้ใช้ได้ค่อนข้างแน่นอน ไทยใช้ทั้งสองแบบ เช่น M5 วางแผนแบบ Gross Cost และ M9 แบบ Net Cost (InfoQuest, 13 ก.พ. 2569)"}, "m3": {"q": "ความเสี่ยงใดควรให้ <b>รัฐ</b> เป็นผู้รับตามหลักให้ฝ่ายที่บริหารได้ดีที่สุดเป็นผู้รับ?", "opts": ["ต้นทุนก่อสร้างเกินงบ", "ประสิทธิภาพการบำรุงรักษา", "การเวนคืนที่ดินและการส่งมอบพื้นที่ตรงเวลา และการเปลี่ยนนโยบายหรือกฎหมายที่กระทบโครงการเฉพาะ", "การออกแบบทางวิศวกรรม"], "ans": 2, "ex": "เอกชนบริหารการก่อสร้างและการบำรุงรักษาได้ดีกว่า แต่ไม่มีอำนาจเวนคืนหรือเปลี่ยนกฎหมาย ถ้าโยนความเสี่ยงที่เอกชนคุมไม่ได้ไปให้ เอกชนจะบวกค่าความเสี่ยงสูงหรือไม่ยื่นประมูล และมักนำไปสู่การขอแก้สัญญาภายหลัง (เช่น การส่งมอบพื้นที่ล่าช้าเป็นหนึ่งในเหตุผลที่เอกชนอ้างในโครงการรถไฟความเร็วสูงเชื่อม 3 สนามบิน)"}, "m4": {"q": "งานศึกษาสัมปทานกว่า 1,000 สัญญาในละตินอเมริกา (Guasch, 2004) พบอะไรเกี่ยวกับการเจรจาแก้สัญญา?", "opts": ["แทบไม่มีการแก้สัญญา", "สัมปทานด้านคมนาคม 55% และน้ำประปา 74% ถูกเจรจาแก้สัญญา โดยเฉลี่ยเพียง 2.2 ปีหลังได้สัญญา (คมนาคม 3.1 ปี) มักเป็นประโยชน์ต่อผู้รับสัมปทาน", "แก้สัญญาเฉพาะเมื่อรัฐผิดสัญญา", "การแก้สัญญาทำให้ค่าบริการลดลงเสมอ"], "ans": 1, "ex": "บทเรียน: การประมูลที่ชนะด้วยข้อเสนอที่ดีเกินจริงแล้วมาขอแก้ทีหลัง (low-balling) เป็นความเสี่ยงหลักของ PPP สัญญาที่ดีต้องกำหนดกติกาการแก้ไขล่วงหน้า และรัฐต้องพร้อมยกเลิกจริงถ้าจำเป็น"}, "m5": {"q": "ตาม พ.ร.บ.การร่วมลงทุนระหว่างรัฐและเอกชน พ.ศ. 2562 โครงการมูลค่าเท่าใดต้องใช้กระบวนการเต็มของกฎหมาย (เสนอผ่าน สคร. คณะกรรมการนโยบายการร่วมลงทุน และคณะรัฐมนตรี)?", "opts": ["ทุกโครงการทุกมูลค่า", "ตั้งแต่ 5,000 ล้านบาทขึ้นไป ส่วน 1,000–5,000 ล้านบาทเสนอให้คณะกรรมการฯ พิจารณาว่าต้องใช้กระบวนการเต็มหรือไม่ และต่ำกว่า 1,000 ล้านบาทหน่วยงานดำเนินการได้ตามกฎหมายลำดับรอง", "เฉพาะโครงการต่างประเทศ", "ต่ำกว่า 100 ล้านบาท"], "ans": 1, "ex": "กฎหมายปี 2562 ปรับเกณฑ์จากกฎหมายเดิมปี 2556 เพื่อให้โครงการขนาดเล็กเร็วขึ้น ⏳ ตรวจประกาศของคณะกรรมการนโยบายการร่วมลงทุนฉบับล่าสุดที่ สคร. เพราะรายละเอียดเกณฑ์อาจปรับ ⚠️ เกณฑ์นี้มาจากการสรุปของสื่อ (โพสต์ทูเดย์ 28 มิ.ย. 2563) และ สคร."}, "m6": {"q": "ทำไม สศค. และกระทรวงการคลังต้องสนใจ PPP แม้โครงการไม่ได้ใช้เงินกู้ของรัฐโดยตรง?", "opts": ["เพราะ PPP ห้ามใช้ในไทย", "เพราะการจ่ายค่าความพร้อมให้บริการ การค้ำประกันรายได้ขั้นต่ำ และภาระที่อาจเกิดเมื่อยกเลิกสัญญา เป็นภาระผูกพันและหนี้ที่อาจเกิดขึ้น (contingent liabilities) ที่ต้องประเมินและรายงาน เช่น ตามกรอบวินัยการเงินการคลัง", "เพราะ PPP ทำให้ภาษีลดลง", "ไม่จำเป็นต้องสนใจ"], "ans": 1, "ex": "IMF และธนาคารโลกมีเครื่องมือ PFRAM สำหรับประเมินความเสี่ยงทางการคลังของ PPP ในกรณีรถไฟเชื่อม 3 สนามบิน ข้อสรุปปลายปี 2568 คือการแก้เงื่อนไขการจ่ายเงินของรัฐต้องเสนอคณะรัฐมนตรีพิจารณาตามมาตรา 27 ของ พ.ร.บ.วินัยการเงินการคลังของรัฐ พ.ศ. 2561"}}, "num": {"n1": {"q": "โครงการทางด่วนทำเองโดยรัฐ (PSC): ก่อสร้าง 1,000 ล้านบาทวันนี้ ค่าบำรุงรักษา 50 ล้านบาทต่อปี 20 ปี ความเสี่ยงที่รัฐรับเอง (ปรับมูลค่าแล้ว) 150 ล้านบาท ใช้อัตราคิดลด 5% (ตัวคูณมูลค่าปัจจุบันของเงินงวด 20 ปี = 12.4622) PSC เท่ากับเท่าไร? (ล้านบาท ทศนิยม 2 ตำแหน่ง)", "ans": 1773.11, "tol": 0.05, "unit": "ล้านบาท", "hints": ["มูลค่าปัจจุบันค่าบำรุงรักษา = 50 × 12.4622", "รวม 1,000 + 623.11 + 150"], "sol": "50 × 12.4622 = 623.11 · PSC = 1,000 + 623.11 + 150 = <b>1,773.11 ล้านบาท</b> PSC คือ \"ต้นทุนถ้ารัฐทำเอง\" ที่ใช้เป็นมาตรฐานเทียบ ต้องรวมความเสี่ยงที่รัฐต้องรับ (เช่น ก่อสร้างเกินงบ) ไม่ใช่แค่ราคาก่อสร้าง", "traps": [{"v": 1623.11, "msg": "ลืมรวมความเสี่ยงที่รัฐรับเอง"}, {"v": 2150, "msg": "ใช้ 50 × 20 ไม่คิดลดเป็นมูลค่าปัจจุบัน"}]}, "n2": {"q": "ทางเลือก PPP: เอกชนสร้างและดูแล รัฐจ่ายค่าความพร้อมให้บริการ (availability payment) 125 ล้านบาทต่อปี 20 ปี และรัฐยังรับความเสี่ยงบางส่วนมูลค่า 30 ล้านบาท ที่อัตราคิดลด 5% ความคุ้มค่า (VfM = PSC − PPP) เท่ากับเท่าไร? (ล้านบาท ทศนิยม 2 ตำแหน่ง)", "ans": 185.33, "tol": 0.05, "unit": "ล้านบาท", "hints": ["PPP = 125 × 12.4622 + 30", "VfM = 1,773.11 − PPP"], "sol": "PPP = 1,557.78 + 30 = 1,587.78 · VfM = 1,773.11 − 1,587.78 = <b>185.33 ล้านบาท</b> (ราว 10.5% ของ PSC) ถ้าใช้อัตราคิดลด 3% แทน VfM ลดเหลือราว 4.2 ล้านบาทเท่านั้น เพราะเงินที่รัฐต้องจ่ายในอนาคตมีค่ามากขึ้นเมื่อคิดลดน้อยลง ผลการวิเคราะห์ PPP จึงอ่อนไหวต่ออัตราคิดลดมาก", "traps": [{"v": -185.33, "msg": "กลับลำดับ VfM = PSC − PPP (บวก = PPP ถูกกว่า)"}, {"v": 215.33, "msg": "ลืมรวมความเสี่ยง 30 ล้านที่รัฐยังรับ"}]}, "n3": {"q": "จากข้อก่อน รัฐผูกพันจ่ายค่าความพร้อมให้บริการ 125 ล้านบาทต่อปี 20 ปี ภาระผูกพันรวมแบบไม่คิดลด (ตัวเลขที่ผู้เสียภาษีจะจ่ายจริงในอนาคต) เท่าไร?", "ans": 2500, "tol": 0, "unit": "ล้านบาท", "hints": ["125 × 20"], "sol": "125 × 20 = <b>2,500 ล้านบาท</b> แม้ไม่มีการกู้เงินในงบประมาณปีนี้ แต่รัฐมีภาระจ่ายแน่นอนเหมือนหนี้ IMF และนักวิชาการเรียกการมองว่า PPP \"ไม่ใช้เงินรัฐ\" ว่าภาพลวงทางการคลัง (fiscal illusion) จึงต้องรายงานภาระผูกพันนี้และนับในการวิเคราะห์ความยั่งยืนทางการคลัง (F2, F3)", "traps": [{"v": 1557.78, "msg": "นั่นคือมูลค่าปัจจุบัน ข้อนี้ถามยอดไม่คิดลด"}, {"v": 125, "msg": "นั่นคือต่อปี"}]}}, "cards": [{"id": "F7-c1", "q": "PPP ต่างจากจ้างก่อสร้างปกติอย่างไร?", "a": "สัญญาระยะยาวรวมออกแบบ-ก่อสร้าง-ดำเนินงาน (บางครั้งการเงิน) เอกชนรับความเสี่ยงสำคัญ จ่ายตามผลงาน", "unit": "F7"}, {"id": "F7-c2", "q": "Gross Cost vs Net Cost?", "a": "Gross: รัฐเก็บรายได้ จ่ายเอกชนคงที่ รัฐรับความเสี่ยงผู้ใช้ · Net: เอกชนเก็บรายได้ รับความเสี่ยงผู้ใช้", "unit": "F7"}, {"id": "F7-c3", "q": "Value for Money คำนวณอย่างไร?", "a": "VfM = PSC (ต้นทุนรัฐทำเอง รวมความเสี่ยง) − ต้นทุน PPP ต่อรัฐ (รวมความเสี่ยงที่รัฐยังรับ) ทั้งหมดเป็นมูลค่าปัจจุบัน อ่อนไหวต่ออัตราคิดลด", "unit": "F7"}, {"id": "F7-c4", "q": "หลักจัดสรรความเสี่ยง?", "a": "ให้ฝ่ายที่ควบคุม/บริหารความเสี่ยงได้ดีที่สุดในต้นทุนต่ำที่สุดเป็นผู้รับ (ก่อสร้าง → เอกชน เวนคืน/กฎหมาย → รัฐ)", "unit": "F7"}, {"id": "F7-c5", "q": "การแก้สัญญาสัมปทานพบบ่อยแค่ไหน?", "a": "คมนาคม 55% น้ำ 74% เฉลี่ย 2.2 ปีหลังได้สัญญา (Guasch 2004 ละตินอเมริกา)", "unit": "F7"}, {"id": "F7-c6", "q": "PPP ในไทยใช้กฎหมายอะไร ใครเป็นเลขานุการ?", "a": "พ.ร.บ.การร่วมลงทุนระหว่างรัฐและเอกชน พ.ศ. 2562 · สคร. เป็นฝ่ายเลขานุการคณะกรรมการนโยบายการร่วมลงทุน", "unit": "F7"}], "cando": "อธิบายว่า PPP ต่างจากการจัดซื้อจัดจ้างปกติและการแปรรูปอย่างไร แยกรูปแบบ (BOT BTO BOO สัมปทาน PPP Gross Cost / Net Cost การจ่ายค่าความพร้อมให้บริการ O&M) จัดสรรความเสี่ยงให้ฝ่ายที่บริหารได้ดีที่สุด คำนวณความคุ้มค่า (Value for Money) โดยเทียบต้นทุนภาครัฐ (PSC) กับ PPP และเห็นว่าอัตราคิดลดเปลี่ยนคำตอบได้ มองภาระผูกพันและหนี้ที่อาจเกิดขึ้นในอนาคต และอธิบายขั้นตอนตาม พ.ร.บ.การร่วมลงทุนฯ พ.ศ. 2562 พร้อมกรณีไทย"};U.pre={"F1": {"file": "F1-budget-process-fiscal-institutions.html", "secs": 7, "nq": 10, "nc": 7, "cardIds": ["F1-c1", "F1-c2", "F1-c3", "F1-c4", "F1-c5", "F1-c6", "F1-law1"]}, "Q5": {"file": "Q5-time-value-npv-cba.html", "secs": 7, "nq": 10, "nc": 8, "cardIds": ["Q5-c1", "Q5-c2", "Q5-c3", "Q5-c4", "Q5-c5", "Q5-c6", "Q5-c7", "Q5-c8"]}};ETC.initUnit(U);</script>
+</body></html>

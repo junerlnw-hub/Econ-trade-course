@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M2 ความยืดหยุ่น</title><style>:root{--fs:17px;--bg:#fbfaf7;--card:#fff;--ink:#1f2328;--muted:#5b6470;--line:#e3e0d8;--accent:#005A8C;--accent2:#9A4A00;--ok:#007A55;--bad:#C62828;--soft:#eef4f8;--warn:#fff6e5;--btntext:#fff}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+a{color:var(--accent)}a:visited{color:var(--accent)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Sarabun","Thonburi","Leelawadee UI","Tahoma",system-ui,sans-serif;line-height:1.75}
+header.top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);padding:.5rem 1rem;display:flex;gap:.75rem;align-items:center;flex-wrap:wrap}
+header.top a{color:var(--accent);text-decoration:none;font-weight:600}
+header.top .sp{flex:1}
+main{max-width:860px;margin:0 auto;padding:1.25rem 1rem 5rem}
+h1{font-size:1.7rem;line-height:1.3;margin:.5rem 0}
+h2{font-size:1.3rem;margin-top:2.2rem;padding-top:.6rem;border-top:2px solid var(--line)}
+h3{font-size:1.08rem;margin-top:1.5rem}
+.en{color:var(--muted);font-style:italic}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem 1.1rem;margin:1rem 0}
+.case{background:var(--warn);border-left:5px solid var(--accent2)}
+.intuition{background:var(--soft);border-left:5px solid var(--accent)}
+.formula{background:#fff;border:2px dashed var(--accent);text-align:center;font-size:1.15rem;padding:.8rem;border-radius:10px;margin:1rem 0;font-family:"Cambria Math","STIX Two Math",serif}
+.sym{width:100%;border-collapse:collapse;margin:.5rem 0}
+.sym td,.sym th{border:1px solid var(--line);padding:.35rem .55rem;vertical-align:top}
+.sym th{background:#f4f2ec;text-align:left}
+.step{counter-increment:st;margin:.45rem 0;padding-left:2.1rem;position:relative}
+.step::before{content:counter(st);position:absolute;left:0;top:.1rem;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--accent);color:#fff;text-align:center;font-size:.85rem;line-height:1.5rem}
+.steps{counter-reset:st}
+.src{font-size:.85rem;color:var(--muted)}
+.flag{background:#fdecea;border-left:4px solid var(--bad);padding:.5rem .8rem;border-radius:6px;font-size:.92rem}
+.why{font-size:.9rem;color:var(--muted);border-left:3px solid var(--line);padding-left:.7rem}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--btntext);border-radius:8px;padding:.35rem .9rem;margin:.2rem .2rem .2rem 0}
+button.ghost{background:#fff;color:var(--accent)}
+button:disabled{opacity:.5;cursor:default}
+input[type=number],input[type=text],textarea,select{font:inherit;border:1px solid #bbb;border-radius:6px;padding:.3rem .5rem}
+textarea{width:100%;min-height:8rem}
+.q{margin:.6rem 0}
+.opts label{display:block;padding:.35rem .6rem;border:1px solid var(--line);border-radius:8px;margin:.3rem 0;cursor:pointer;background:#fff}
+.opts label:hover{background:#f6f8fa}
+.opts label.correct{border-color:var(--ok);background:#e8f5e9}
+.opts label.wrong{border-color:var(--bad);background:#ffebee}
+.fb{margin-top:.4rem;padding:.5rem .75rem;border-radius:8px;display:none}
+.fb.show{display:block}
+.fb.ok{background:#e8f5e9;border-left:4px solid var(--ok)}
+.fb.no{background:#ffebee;border-left:4px solid var(--bad)}
+.fb.info{background:var(--soft);border-left:4px solid var(--accent)}
+details{margin:.5rem 0}
+summary{cursor:pointer;color:var(--accent);font-weight:600}
+.done-row{display:flex;justify-content:flex-end;margin-top:.6rem}
+.done-row label{font-size:.9rem;color:var(--muted)}
+.terms{width:100%;border-collapse:collapse}
+.terms td,.terms th{border-bottom:1px solid var(--line);padding:.35rem .4rem;text-align:left;vertical-align:top}
+.pill{display:inline-block;font-size:.78rem;padding:.05rem .55rem;border-radius:999px;background:#eee;color:#333;margin-right:.3rem}
+.pill.M{background:#1f5f8b;color:#fff}.pill.W{background:#6c8ebf;color:#fff}.pill.A{background:#ccc}
+.bar{height:10px;background:#eee;border-radius:6px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--ok)}
+.sim{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.8rem;margin:1rem 0}
+.sim svg{width:100%;height:auto;display:block}
+.sim .ctrl{display:flex;flex-wrap:wrap;gap:.8rem 1.5rem;margin-top:.5rem;font-size:.92rem}
+.sim .ctrl label{display:flex;align-items:center;gap:.4rem}
+.toc{font-size:.95rem}
+.toc a{color:var(--accent)}
+.rubric td{font-size:.92rem}
+.small{font-size:.88rem}
+@media print{header.top,button{display:none}}
+.sim svg text{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+
+/* signaling: label each block type so the eye knows what kind of content it is */
+.case::before,.intuition::before,.formula::before{display:block;font-size:.75rem;font-weight:700;letter-spacing:.04em;margin-bottom:.3rem;font-family:"Sarabun","Thonburi",system-ui,sans-serif}
+.case::before{content:"📌 กรณีจริง (CASE)";color:var(--accent2)}
+.intuition::before{content:"💡 สัญชาตญาณ (INTUITION)";color:var(--accent)}
+.formula::before{content:"∑ สูตร (FORMULA)";color:var(--accent);text-align:left}
+.steps>b:first-child,.steps>p:first-child{display:block}
+h2{color:#173f5f}
+.card{box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.speak{border:none;background:none;color:var(--accent);padding:0 .2rem;margin:0;cursor:pointer;font-size:1rem}
+.tools{display:flex;gap:.3rem;align-items:center}
+.tools button{padding:.2rem .55rem}
+/* dark mode for night study: dark grey (not pure black) + desaturated light accents, all text >= 4.5:1 contrast (WCAG AA) */
+body.dark{--bg:#121417;--card:#1c2026;--ink:#e6e6e6;--muted:#b0b8c2;--line:#323843;--soft:#1a2733;--warn:#2b2416;--accent:#7CC4F0;--accent2:#F0B44C;--ok:#6FD3A0;--bad:#FF8A80;--btntext:#0d1b26}
+body.dark header.top{background:#1c2026}
+body.dark .formula,body.dark .opts label{background:#1c2026}
+body.dark .sym th{background:#232831}
+body.dark .opts label.correct{background:#173327}body.dark .opts label.wrong{background:#3a1f1f}
+body.dark .fb.ok{background:#173327}body.dark .fb.no{background:#3a1f1f}body.dark .fb.info{background:#1a2733}
+body.dark input,body.dark textarea,body.dark select{background:#121417;color:#e6e6e6;border-color:#4a515c}
+body.dark button.ghost,body.dark label.btn{background:#1c2026!important;color:var(--accent)!important}
+body.dark h2{color:#a9d6f5}
+body.dark .flag{background:#3a1f1f}
+body.dark .bar{background:#323843}
+body.dark .pill{background:#323843;color:#e6e6e6}body.dark .pill.M{background:#7CC4F0;color:#0d1b26}body.dark .pill.W{background:#4b7fa6;color:#fff}
+/* charts keep a light "paper" panel in dark mode so their colours stay readable */
+body.dark .sim{background:#eceae4;color:#1f2328;border-color:#4a515c}
+body.dark .sim .small,body.dark .sim b{color:#1f2328}
+body.dark .sim input{background:#fff;color:#1f2328}
+body.dark .sim button.ghost{background:#fff!important;color:#005A8C!important}
+@media (max-width:600px){html{font-size:calc(var(--fs) - 1px)}main{padding:.8rem .6rem 4rem}.formula{font-size:1rem}}
+.win{background:#eef7ee;border-left:5px solid var(--ok)}
+.win::before{content:"🎉 ความสำเร็จ (ACHIEVEMENTS)";display:block;font-size:.75rem;font-weight:700;color:var(--ok);margin-bottom:.3rem}
+body.dark .win{background:#1d3321}
+.persp{background:var(--card);border:1px solid var(--line,#ccc);border-left:5px solid var(--accent2);border-radius:8px;padding:.8rem 1rem;margin:1rem 0}
+.persp::before{content:"👥 หลายมุมมอง (PERSPECTIVES): รัฐ · ผู้ประกอบการ · NGO/องค์การระหว่างประเทศ";display:block;font-size:.75rem;font-weight:700;color:var(--accent2);margin-bottom:.3rem}
+.persp dl{display:grid;grid-template-columns:fit-content(40%) minmax(0,1fr);gap:.3rem .8rem;margin:0}.persp dt{font-weight:700}.persp dd{margin:0}
+
+/* hub hero + simple mode */
+.hero{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:.6rem}
+a.btn.big,.btn.big{display:inline-block;font-size:1.1rem;padding:.8rem 1.2rem;border-radius:12px;text-decoration:none;background:var(--accent);color:var(--btntext);font-weight:700}
+a.btn.big.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+body.simple main > :not(#today){display:none}
+body.simple main{display:flex;flex-direction:column;justify-content:center;min-height:70vh}
+body.simple #today{font-size:1.1rem;padding:2rem}
+/* fast-changing info tag */
+.live{display:inline-block;font-size:.78rem;font-weight:700;color:var(--accent2);border:1px solid var(--accent2);border-radius:999px;padding:.05rem .55rem;margin:.1rem .2rem;white-space:nowrap}
+.live::before{content:"⏳ ข้อมูลเปลี่ยนเร็ว · "}
+/* step-by-step mode */
+body.stepmode main{max-width:760px}
+body.stepmode .pg{display:none}
+body.stepmode .pg.on{display:block;animation:pgin .18s ease-out;max-height:var(--pgH,70vh);overflow-y:auto;overflow-x:hidden}
+html:has(body.stepmode),body.stepmode{overflow:hidden;height:100%}
+body.stepmode main.measuring .pg{display:block!important;visibility:hidden;position:absolute;left:-9999px;width:var(--pgW,min(760px,100vw - 32px))}
+body.stepmode .pg.scrolly{box-shadow:inset 0 -14px 10px -10px rgba(0,0,0,.18)}
+@keyframes pgin{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){body.stepmode .pg.on{animation:none}}
+.stepnav{display:none}
+body.stepmode .stepnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;gap:.6rem;align-items:center;justify-content:center;padding:.6rem;background:var(--card);border-top:1px solid var(--line)}
+body.stepmode{padding-bottom:70px}
+.stepnav button{font-size:1.05rem;padding:.6rem 1.2rem}
+.stepnav .bar{flex:0 1 260px;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.stepnav .bar i{display:block;height:100%;background:var(--accent)}
+.pg.cover .startbtn{margin-top:1rem}
+.live-links{font-size:.8rem;white-space:nowrap}.live-links a{margin-left:.35rem;text-decoration:none;border-bottom:1px dotted var(--accent)}
+.hist{background:var(--card);border:1px solid var(--line);border-left:5px solid #7A5C99;border-radius:8px;padding:.8rem 1rem;margin:1rem 0}
+.hist::before{content:"📜 บริบทประวัติศาสตร์ (HISTORY)";display:block;font-size:.75rem;font-weight:700;color:#7A5C99;margin-bottom:.3rem}
+body.dark .hist{border-left-color:#C3A6E0}body.dark .hist::before{color:#C3A6E0}
+.worked{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:8px;padding:.8rem 1rem;margin:1rem 0}
+.worked::before{content:"✅ มาตรการที่ได้ผล และเงื่อนไขที่ทำให้ได้ผล (WHAT WORKED)";display:block;font-size:.75rem;font-weight:700;color:var(--ok);margin-bottom:.3rem}
+/* recap page */
+.tabs{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.6rem}
+.tab{background:transparent;color:var(--accent)}.tab.on{background:var(--accent);color:var(--btntext)}
+table.recap{width:100%;border-collapse:collapse}table.recap td,table.recap th{border-bottom:1px solid var(--line);padding:.35rem .4rem;vertical-align:top;text-align:left}
+table.recap.hide tr:not(:first-child) td.ans{color:transparent;text-shadow:none;cursor:pointer;background:repeating-linear-gradient(45deg,var(--line),var(--line) 4px,transparent 4px,transparent 8px)}
+table.recap.hide tr:not(:first-child) td.ans *{visibility:hidden}
+table.recap.hide tr.show td.ans{color:inherit;background:none}table.recap.hide tr.show td.ans *{visibility:visible}
+.pill.ok{background:var(--ok);color:var(--btntext)}.pill.mid{background:var(--accent2);color:var(--btntext)}.pill.no{background:transparent;color:var(--muted);border:1px solid var(--muted)}
+ul.stat li.muted{color:var(--muted)}ul.keys li{margin:.4rem 0}
+.gate{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:1rem}
+.gate .card{max-width:560px;background:var(--card)}
+body.gated{overflow:hidden}
+.locked{color:var(--muted)}.lockbar{margin:.3rem 0 .8rem}
+.pill.ready{background:#e8f5e9;color:#1b5e20}body.dark .pill.ready{background:#1d3321;color:#6FD3A0}
+/* journey / skill tree */
+main.wide{max-width:1200px}
+.treewrap{overflow:auto;border-radius:14px;margin:1rem 0;max-height:75vh;box-shadow:0 2px 14px rgba(0,0,0,.25)}
+.treewrap svg{display:block}
+.node:focus circle{stroke:#F0B44C;stroke-width:3}
+.rank{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center;background:linear-gradient(120deg,#1d2a3a,#2b2140);color:#eef2f7;border:0}
+.rank .small,.rank .muted{color:#cfd8e3}.rank .rkname{font-size:1.4rem;font-weight:700;color:#F0B44C}.rank .bar{flex:1 1 200px}
+.dot{display:inline-block;width:.8rem;height:.8rem;border-radius:50%;vertical-align:middle;border:1px solid #888}
+.dot.d0{background:#3a3f4b}.dot.d1{background:#565d6b}.dot.d2{background:#7CC4F0}.dot.d3{background:#F0B44C}.dot.d4{background:#6FD3A0}
+.rank .bar{background:rgba(255,255,255,.15)}.rank .bar i{background:#F0B44C}
+.node{outline:none}
+img.cflag{height:.95em;width:1.27em;object-fit:cover;vertical-align:-.1em;border:1px solid var(--line);border-radius:2px;margin-right:.2em}
+.more{background:var(--card);border:1px dashed var(--accent);border-radius:8px;padding:.8rem 1rem;margin:1rem 0}
+.more::before{content:"📺 สื่อเสริม (ออนไลน์ · ไม่บังคับ)";display:block;font-size:.75rem;font-weight:700;color:var(--accent);margin-bottom:.3rem}
+figure.viz{margin:1rem 0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.6rem}
+figure.viz svg{width:100%;height:auto;display:block}
+figure.viz figcaption{font-size:.85rem;color:var(--muted);margin-top:.3rem}
+svg.map .sea{fill:#d7e8f3}svg.map .land{fill:#e8e1cf;stroke:#a89a7a;stroke-width:.6}svg.map .land.hl{fill:#f2c46d;stroke:#9A4A00;stroke-width:1}svg.map .land.hl2{fill:#005A8C}
+svg.map .route{fill:none;stroke:#C62828;stroke-width:3;stroke-linejoin:round}svg.map .route.alt{stroke:#9A4A00;stroke-width:2;stroke-dasharray:6 5}svg.map .route.kra{stroke:#7A5C99;stroke-width:4;stroke-dasharray:3 3}
+svg.map .mk{fill:#C62828;stroke:#fff;stroke-width:1.5}svg.map .mk.alt{fill:#9A4A00}svg.map .mk.sg{fill:#005A8C}svg.map .mknum{fill:#fff;font-size:10px;font-weight:700;text-anchor:middle}
+svg.map .lb{font-size:13px;font-weight:700;fill:#1f2328;paint-order:stroke;stroke:#fff;stroke-width:3px}svg.map .lb.s{font-size:11px;font-weight:600}svg.map .lb.b{font-size:15px}svg.map .lb.sea{font-size:12px;font-style:italic;fill:#4a6a85;font-weight:400}
+body.dark svg.map .sea{fill:#1b2a38}body.dark svg.map .land{fill:#3a3a33;stroke:#6b6450}body.dark svg.map .lb{fill:#e6e6e6;stroke:#121417}body.dark svg.map .lb.sea{fill:#8fb3cf}
+.sim svg text:not([fill]),.vt text:not([fill]){fill:var(--ink)}
+body.dark .sim svg text:not([fill]),body.dark .sim .vt text:not([fill]){fill:#1f2328}
+body.dark svg.map .land.hl{fill:#9a7a2e;stroke:#F0B44C}body.dark svg.map .land.hl2{fill:#7CC4F0}
+svg.tl .axis{stroke:var(--muted);stroke-width:3}svg.tl .stem{stroke:var(--line);stroke-width:1.5}svg.tl .yr{font-size:14px;font-weight:700;text-anchor:middle}svg.tl .ev{font-size:11px;fill:var(--ink);text-anchor:middle}svg.tl .lg{font-size:12px;fill:var(--ink)}
+
+body.stepmode .cont::before{opacity:.6}
+.live{white-space:normal}
+body.stepmode .sim svg,body.stepmode figure.viz svg{max-height:38vh}body.stepmode .toc{margin-top:0}
+/* D36 who gains / who loses lens */
+.gl{background:var(--card);border:1px solid var(--line);border-left:5px solid #B8860B;border-radius:8px;padding:.8rem 1rem;margin:1rem 0}
+.gl::before{content:"⚖️ ใครได้ ใครเสีย (WHO GAINS, WHO LOSES)";display:block;font-size:.75rem;font-weight:700;color:#8A6400;margin-bottom:.3rem}
+body.dark .gl{border-left-color:#E0B84A}body.dark .gl::before{color:#E0B84A}
+.gl table{width:100%}
+
+body.dark figure text[fill="#222"],body.dark figure text[fill="#333"],body.dark figure text[fill="#555"],body.dark figure text[fill="#666"],body.dark figure text[fill="#777"],body.dark figure text[fill="#173f5f"],body.dark figure text[fill="#1f5f8b"]{fill:var(--ink)}
+@media(max-width:560px){.persp dl{grid-template-columns:minmax(0,1fr);gap:.1rem}.persp dd{margin-bottom:.45rem}}
+@media(max-width:900px){main table{display:block;overflow-x:auto;max-width:100%}}
+select{max-width:100%}
+main{overflow-wrap:break-word}.sim .ctrl label{max-width:100%;flex-wrap:wrap}.sim .ctrl select{min-width:0;max-width:100%}
+body.dark .sim .sym th{background:#f4f2ec;color:#1f2328}body.dark .sim select{background:#fff;color:#1f2328}
+.law{background:var(--card);border:1px solid var(--line);border-left:5px solid #37474F;border-radius:8px;padding:.8rem 1rem;margin:1rem 0}
+.law::before{content:"⚖️ ฐานอำนาจตามกฎหมาย (LEGAL BASIS)";display:block;font-size:.75rem;font-weight:700;color:#37474F;margin-bottom:.3rem}
+body.dark .law{border-left-color:#90A4AE}body.dark .law::before{color:#B0BEC5}
+.law dl{display:grid;grid-template-columns:fit-content(34%) minmax(0,1fr);gap:.2rem .7rem;margin:.2rem 0}.law dt{font-weight:700}.law dd{margin:0}
+@media(max-width:560px){.law dl{grid-template-columns:minmax(0,1fr);gap:.1rem}.law dd{margin-bottom:.45rem}}
+a.srcchip{display:inline-block;font-size:.78rem;padding:.05rem .45rem;border:1px solid var(--line);border-radius:999px;text-decoration:none;white-space:nowrap}
+table.recap tr.grp td{background:var(--line);font-weight:700;font-size:.85rem}
+.agmap.hide li .ans{color:transparent;background:repeating-linear-gradient(45deg,var(--line),var(--line) 4px,transparent 4px,transparent 8px);cursor:pointer}
+.agmap.hide li.show .ans{color:inherit;background:none}
+
+.ckgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.6rem}.ckgrid .law{margin:.3rem 0;font-size:.9rem}.ckgrid .law dl{grid-template-columns:minmax(0,1fr)}.ckset summary{cursor:pointer}
+
+/* D49 phones/tablets/landscape: compact header (tools fold behind ⚙️) */
+#btn-more{display:none}
+@media (max-width:900px), (max-height:500px){
+  header.top{padding:.35rem .6rem;gap:.4rem}
+  header.top button,header.top label.btn{padding:.3rem .55rem;min-height:36px}
+  #btn-more{display:inline-block}
+  header.top:not(.open) > button:not(#btn-more),header.top:not(.open) > label.btn,
+  header.top:not(.open) .tools > :not(#btn-step){display:none}
+  header.top.open .tools,header.top.open > button,header.top.open > label.btn{display:inline-flex;flex-wrap:wrap;gap:.4rem}
+  body.stepmode .stepnav{gap:.45rem;padding:.5rem .6rem}
+  .stepnav button{white-space:nowrap;padding:.55rem .8rem;font-size:1rem}
+  .stepnav .bar{flex:1 1 auto;min-width:40px}
+  #pg-n{white-space:nowrap}
+}
+@media (pointer:coarse){main input[type=checkbox],main input[type=radio]{width:1.25rem;height:1.25rem;vertical-align:-.2rem}}
+
+/* D52–D54 focus tiers + skill profile */
+.tier{display:inline-block;min-width:1.3em;padding:0 .3em;border-radius:6px;font-size:.85em;font-weight:700;text-align:center;line-height:1.4;border:1px solid var(--line)}
+.tier.t1{background:var(--accent);color:var(--btntext,#fff);border-color:var(--accent)}
+.tier.t2{color:var(--accent);border-color:var(--accent)}
+.tier.t3{color:var(--muted)}
+.tier.t4{color:var(--muted);border-style:dashed}
+.skrow{display:flex;align-items:center;gap:.6rem;margin:.45rem 0 0}
+.skname{width:38%}
+.skbar{flex:1;position:relative;overflow:visible}
+.skbar .past{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--muted);transform:translateX(-1px)}
+.sknum{width:4.2rem;text-align:right}
+.skdet{margin:0 0 .2rem 38%;padding-left:.6rem;opacity:.8;font-size:.78rem}
+@media (max-width:600px){.skname{width:44%}.skdet{margin-left:44%}}
+.tier.lt{background:none;color:var(--accent);border:1px dashed var(--accent)}
+
+.nextrec{max-width:860px;margin:-3.5rem auto 2rem;padding:0 1rem}
+body.stepmode .nextrec{display:none}
+body.dark svg text[data-dk],body.dark svg text[data-dk] tspan{fill:var(--ink)}
+
+/* D57 constellation map */
+.jmain{padding-top:.6rem;padding-bottom:1rem}
+.jmain .rank{padding:.5rem .9rem;margin-bottom:.5rem}.jmain .rank .rkname{font-size:1.15rem}
+.treewrap{position:relative;overflow:auto;border-radius:16px;margin:.4rem 0;max-height:none;background:#080a17;box-shadow:0 4px 24px rgba(10,8,40,.45)}
+.treewrap.zoomed{cursor:grab}.treewrap.grab{cursor:grabbing;user-select:none}
+.treewrap svg{display:block;margin:0 auto}
+.treewrap .node{cursor:pointer;outline:none}
+.treewrap .node:focus-visible circle:nth-child(2),.treewrap .node.sel circle:nth-child(2){stroke:#fff;stroke-width:2}
+.treewrap .node:hover{filter:brightness(1.25)}
+.treewrap .ln.on{stroke:#ffe7a3;opacity:.9;stroke-width:1.4}
+.tctl{position:absolute;top:8px;right:8px;display:flex;gap:4px;z-index:2}
+.tctl button{background:rgba(20,24,50,.75);color:#f1e7c8;border:1px solid rgba(233,214,161,.35);min-width:2rem;padding:.15rem .4rem}
+.tleg{margin:.2rem 0 0;color:var(--muted)}
+#info.pop{position:absolute;z-index:3;width:min(320px,80%);margin:0;background:rgba(24,22,48,.96);color:#eef0fa;border:1px solid rgba(233,214,161,.45);box-shadow:0 6px 30px rgba(0,0,0,.5)}
+#info.pop .small{color:#cfd3e6}
+#info.sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;margin:0;border-radius:16px 16px 0 0;max-height:55vh;overflow:auto;background:rgba(24,22,48,.98);color:#eef0fa;border:1px solid rgba(233,214,161,.45)}
+#info.sheet .small{color:#cfd3e6}
+#info .x{float:right;background:transparent;color:inherit;border:0;font-size:1rem;padding:0 .2rem;min-width:0}
+.jabout{margin-top:.3rem}
+@keyframes twk{0%,100%{opacity:.25}50%{opacity:.95}}
+@keyframes pls{0%,100%{opacity:.35}50%{opacity:.95}}
+.treewrap .tw{animation:twk 4s ease-in-out infinite}.treewrap .tw1{animation-duration:5.5s;animation-delay:1s}.treewrap .tw2{animation-duration:7s;animation-delay:2.2s}
+.treewrap .pulse{animation:pls 3s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.treewrap .tw,.treewrap .pulse{animation:none}}
+
+.treebox{position:relative}
+</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#005A8C"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js")</script></head>
+<body>
+<script>/* Econ-Trade Course common runtime. Offline, no dependencies. */
+var ETC = (function(){
+  var KEY = 'etc.v1';
+  var INTERVALS = [0, 1, 3, 7, 21, 60]; // days for Leitner boxes 1..5 (index = box)
+  function blank(){ return {v:1, units:{}, cards:{}, diag:null, log:[], set:{}}; }
+  function load(){
+    try { var s = JSON.parse(localStorage.getItem(KEY)); return (s && s.v===1) ? s : blank(); }
+    catch(e){ return blank(); }
+  }
+  var S = load();
+  var storageOK = true;
+  function save(){
+    S.t = Date.now();
+    try { localStorage.setItem(KEY, JSON.stringify(S)); }
+    catch(e){ storageOK = false; warnStorage(); }
+    fileQueue();
+  }
+  /* ---------- linked save file (D48): File System Access API, desktop Chrome/Edge only ---------- */
+  var FH = null, fhOK = false, fhTimer = null;
+  var fsSupported = typeof window.showSaveFilePicker === 'function';
+  function idb(fn){
+    try {
+      var rq = indexedDB.open('etc-file', 1);
+      rq.onupgradeneeded = function(){ rq.result.createObjectStore('h'); };
+      rq.onsuccess = function(){ fn(rq.result); };
+      rq.onerror = function(){};
+    } catch(e){}
+  }
+  function idbPut(h){ idb(function(db){ var tx=db.transaction('h','readwrite'); if (h) tx.objectStore('h').put(h,'save'); else tx.objectStore('h').delete('save'); }); }
+  function idbGet(cb){ idb(function(db){ var r=db.transaction('h').objectStore('h').get('save'); r.onsuccess=function(){ cb(r.result||null); }; r.onerror=function(){ cb(null); }; }); }
+  function fileQueue(){
+    if (!FH || !fhOK) return;
+    clearTimeout(fhTimer); fhTimer = setTimeout(fileWrite, 1500);
+  }
+  function fileWrite(){
+    if (!FH || !fhOK) return Promise.resolve();
+    return FH.createWritable().then(function(w){
+      return w.write(JSON.stringify(S, null, 1)).then(function(){ return w.close(); });
+    }).then(function(){ fileLabel('ok'); })
+      .catch(function(){ fhOK = false; fileLabel('need'); });
+  }
+  function fileRead(){
+    return FH.getFile().then(function(f){ return f.text(); }).then(function(txt){
+      if (!txt.trim()) return null;
+      var d = JSON.parse(txt); return (d && d.v===1) ? d : null;
+    }).catch(function(){ return null; });
+  }
+  function fileSync(){
+    // pull: merge the file into this browser, then push the merged state back
+    return fileRead().then(function(d){
+      var changed = false;
+      if (d && (d.t||0) !== (S.t||0)) {
+        var before = JSON.stringify(S);
+        S = merge(S, d);
+        if (d.set) S.set = Object.assign({}, d.set, S.set);
+        if (d.recap && !S.recap) S.recap = d.recap;
+        changed = JSON.stringify(S) !== before;
+        try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){}
+      }
+      return fileWrite().then(function(){ return changed; });
+    });
+  }
+  function fileLabel(st){
+    var b = document.getElementById('btn-file'); if (!b) return;
+    if (st==='ok'){ b.textContent='📁 ✓'; b.title='บันทึกลงไฟล์อัตโนมัติอยู่ ('+(FH&&FH.name)+') — คลิกเพื่อเปลี่ยนไฟล์/เลิกเชื่อม'; }
+    else if (st==='need'){ b.textContent='📁 กดเพื่อเชื่อมไฟล์ต่อ'; b.title='เบราว์เซอร์ต้องขออนุญาตเขียนไฟล์ใหม่ทุกครั้งที่เปิด — คลิกครั้งเดียว'; }
+    else { b.textContent='📁 ไฟล์เซฟ'; b.title='เชื่อมไฟล์เซฟ (save file) — ความก้าวหน้าจะถูกเขียนลงไฟล์ .json อัตโนมัติ ย้ายไปเครื่องอื่นได้'; }
+  }
+  function fileLink(){
+    var opts = {suggestedName:'econ-course-save.json', types:[{description:'Econ course save', accept:{'application/json':['.json']}}]};
+    var pick = (window.confirm('มีไฟล์เซฟอยู่แล้วหรือไม่?\n\nOK = เปิดไฟล์เซฟเดิม (เช่น ที่ย้ายมาจากเครื่องอื่น)\nCancel = สร้างไฟล์เซฟใหม่')
+      ? window.showOpenFilePicker({types:opts.types}).then(function(a){ return a[0]; })
+      : window.showSaveFilePicker(opts));
+    return pick.then(function(h){
+      return h.requestPermission({mode:'readwrite'}).then(function(p){
+        if (p!=='granted') throw new Error('denied');
+        FH = h; fhOK = true; idbPut(h);
+        return fileSync();
+      });
+    }).then(function(changed){
+      alertBox('เชื่อมไฟล์เซฟแล้ว: '+FH.name+(changed?' — รวมความก้าวหน้าจากไฟล์แล้ว หน้าจะโหลดใหม่':''));
+      if (changed) setTimeout(function(){ location.reload(); }, 1200);
+    }).catch(function(e){ if (e && e.name!=='AbortError') alertBox('เชื่อมไฟล์ไม่สำเร็จ'); });
+  }
+  function fileClick(){
+    if (FH && !fhOK){
+      return FH.requestPermission({mode:'readwrite'}).then(function(p){
+        if (p!=='granted') return;
+        fhOK = true; return fileSync().then(function(changed){
+          fileLabel('ok');
+          if (changed){ alertBox('รวมความก้าวหน้าจากไฟล์แล้ว — หน้าจะโหลดใหม่'); setTimeout(function(){ location.reload(); }, 1200); }
+        });
+      }).catch(function(){ fileLabel('need'); });
+    }
+    if (FH && fhOK){
+      if (window.confirm('ตอนนี้บันทึกลงไฟล์ '+FH.name+' อยู่\n\nOK = เลือกไฟล์อื่น\nCancel = ปิด (ไม่เปลี่ยนอะไร)')) return fileLink();
+      return;
+    }
+    return fileLink();
+  }
+  function fileInit(){
+    if (!fsSupported) return;
+    idbGet(function(h){
+      if (!h) return;
+      if (typeof h.queryPermission !== 'function') return;
+      FH = h;
+      h.queryPermission({mode:'readwrite'}).then(function(p){
+        if (p==='granted'){ fhOK = true; fileSync().then(function(ch){ if (ch) location.reload(); }); }
+        else fileLabel('need');
+      }).catch(function(){ fileLabel('need'); });
+    });
+  }
+  function warnStorage(){
+    var el = document.getElementById('storage-warn');
+    if (el) el.style.display = 'block';
+  }
+  function u(id){ if(!S.units[id]) S.units[id] = {secs:{}, mcq:{}, num:{}, text:{}, rub:{}, started:Date.now()}; return S.units[id]; }
+  function today(){ var d=new Date(); d.setHours(0,0,0,0); return d.getTime(); }
+  function addDays(t,n){ return t + n*86400000; }
+  function logStudy(kind){ S.log.push([Date.now(), kind]); if (S.log.length>2000) S.log = S.log.slice(-2000); }
+
+  /* ---------- backup ---------- */
+  function exportData(){
+    var txt = JSON.stringify(S, null, 1);
+    var d = new Date(), p2 = function(n){ return (n<10?'0':'')+n; };
+    var name = 'econ-course-backup-' + d.getFullYear() + '-' + p2(d.getMonth()+1) + '-' + p2(d.getDate()) + '-' + p2(d.getHours()) + p2(d.getMinutes()) + '.json';
+    var blob = new Blob([txt], {type:'application/json'});
+    // phones: offer the share sheet (Drive, LINE, email...) when the browser supports sharing files
+    var mobile = /Android|iPhone|iPad/i.test(navigator.userAgent);
+    if (mobile && navigator.canShare) {
+      try {
+        var f = new File([txt], name, {type:'application/json'});
+        if (navigator.canShare({files:[f]})) {
+          navigator.share({files:[f], title:name}).catch(function(e){ if (e && e.name!=='AbortError') download(); });
+          return;
+        }
+      } catch(e){}
+    }
+    download();
+    function download(){
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = name;
+      document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); }, 100);
+    }
+  }
+  function merge(into, from){
+    // keep the "more progressed" value: union of keys, newer card schedules win
+    Object.keys(from.units||{}).forEach(function(k){
+      var a = into.units[k] || {secs:{},mcq:{},num:{},text:{},rub:{}}, b = from.units[k];
+      ['secs','mcq','num','text','rub'].forEach(function(f){
+        a[f] = a[f] || {};
+        Object.keys(b[f]||{}).forEach(function(x){ if (a[f][x]===undefined || a[f][x]==='' ) a[f][x] = b[f][x]; });
+      });
+      a.started = Math.min(a.started||Infinity, b.started||Infinity);
+      into.units[k] = a;
+    });
+    Object.keys(from.cards||{}).forEach(function(k){
+      var a = into.cards[k], b = from.cards[k];
+      if (!a || (b.last||0) > (a.last||0)) into.cards[k] = b;
+    });
+    if (from.floor) { into.floor = into.floor || {}; Object.keys(from.floor).forEach(function(k){ into.floor[k] = Math.max(into.floor[k]||0, from.floor[k]); }); }
+    if (from.diag && (!into.diag || (from.diag.t||0) > (into.diag.t||0))) into.diag = from.diag;
+    into.log = (into.log||[]).concat(from.log||[]).sort(function(x,y){return x[0]-y[0];});
+    return into;
+  }
+  function applyImport(data, label){
+    choose('นำเข้า '+label, 'จะใช้ข้อมูลนี้อย่างไร?', [
+      ['🔀 รวมกับของเดิม (merge)', function(){ S = merge(load(), data); done(); }],
+      ['↩️ แทนที่ของเดิมด้วยข้อมูลนี้ (replace)', function(){ var keep = S.set; S = data; if (!S.set) S.set = keep; done(); }],
+      ['ยกเลิก', null]]);
+    function done(){ save(); alertBox('นำเข้าข้อมูลสำเร็จ (Import OK) — หน้าจะโหลดใหม่'); setTimeout(function(){ location.reload(); }, 900); }
+  }
+  function importData(file){
+    var r = new FileReader();
+    r.onload = function(){
+      try {
+        var data = JSON.parse(r.result);
+        if (!data || data.v!==1) throw new Error('bad');
+        applyImport(data, 'ไฟล์ '+file.name);
+      } catch(e){ alertBox('ไฟล์ไม่ถูกต้อง (invalid backup file)'); }
+    };
+    r.readAsText(file);
+  }
+  /* ---------- progress code (D50): copy/paste text instead of a file ---------- */
+  function b64(bytes){ var s=''; for (var i=0;i<bytes.length;i+=0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i,i+0x8000)); return btoa(s); }
+  function unb64(t){ var s=atob(t), a=new Uint8Array(s.length); for (var i=0;i<s.length;i++) a[i]=s.charCodeAt(i); return a; }
+  function makeCode(){
+    var d = JSON.parse(JSON.stringify(S)); if (d.log && d.log.length > 400) d.log = d.log.slice(-400);
+    var bytes = new TextEncoder().encode(JSON.stringify(d));
+    if (typeof CompressionStream === 'function') {
+      var cs = new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'));
+      return new Response(cs).arrayBuffer().then(function(buf){ return 'ETCZ1.' + b64(new Uint8Array(buf)); });
+    }
+    return Promise.resolve('ETC1.' + b64(bytes));
+  }
+  function readCode(code){
+    code = (code||'').replace(/\s+/g,'');
+    var m = /^(ETCZ1|ETC1)\.(.+)$/.exec(code); if (!m) return Promise.reject(new Error('format'));
+    var bytes = unb64(m[2]), p;
+    if (m[1]==='ETCZ1') {
+      if (typeof DecompressionStream !== 'function') return Promise.reject(new Error('old'));
+      p = new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    } else p = Promise.resolve(new TextDecoder().decode(bytes));
+    return p.then(function(t){ var d = JSON.parse(t); if (!d || d.v!==1) throw new Error('bad'); return d; });
+  }
+  /* ---------- short code (D51): ~43 characters = level of each unit only ----------
+     level 0 none · 1 started · 2 ≥50% · 3 ≥80% (unlocks next) · 4 ≥90% done.
+     Units are packed base-5 into a big number, written in Crockford base32 (no I L O U),
+     plus a version letter and a check character. Append new units to a new list and bump the version. */
+  var SC_UNITS = {A: 'R1,Q1,M0,M1,M2,Q2,MA1,M3,MA2,T1,D1,D11,D14,M4,M5,M6,D15,F4,F5,PF1,PF2,B1,B6,B7,PF3,PF4,PF5,PF6,PF7,PF8,MA3,D12,MA4,F6,MA5,MA6,Q3,Q4,Q5,T2,T3,T4,G2,G4,G5,T5,F1,F2,F3,T6,T7,T11,T12,T8,K1,K2,K3,K4,D13,T9,T10,D2,D10,D3,D4,B2,G1,G3,D5,D6,D7,B3,B4,D8,D9,B5,C1,P1,P2,P3,P4,MA7,Q6,X1,X2,X3,X4'.split(',')};
+  SC_UNITS.B = SC_UNITS.A.concat('MK1,MK2,MK3,MK4,MK5,MK6,B8,F7,PF9'.split(','));   // D58: marketing track + B8 + F7 + PF9 appended
+  var SC_CUR = 'B', B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  function lvl(p){ return p >= 0.9 ? 4 : p >= 0.8 ? 3 : p >= 0.5 ? 2 : p > 0 ? 1 : 0; }
+  function scCheck(body){ var c = 0; for (var i = 0; i < body.length; i++) c = (c * 7 + B32.indexOf(body[i]) + i) % 32; return B32[c]; }
+  function makeShort(built){
+    var ids = SC_UNITS[SC_CUR], n = 0n;
+    for (var i = ids.length - 1; i >= 0; i--) {
+      var id = ids[i], p = built && built[id] ? unitProgress(id, built[id]) : (S.floor && S.floor[id] ? FLOOR[S.floor[id]] : 0);
+      n = n * 5n + BigInt(lvl(p));
+    }
+    var out = ''; var len = Math.ceil(ids.length * Math.log2(5) / 5);
+    for (var k = 0; k < len; k++) { out += B32[Number(n % 32n)]; n = n / 32n; }
+    var body = SC_CUR + out; return body + scCheck(body);
+  }
+  function readShort(code){
+    code = (code||'').toUpperCase().replace(/[\s\-_.]/g,'').replace(/[IL]/g,'1').replace(/O/g,'0');
+    var ver = code[0], ids = SC_UNITS[ver]; if (!ids) return null;
+    var len = Math.ceil(ids.length * Math.log2(5) / 5);
+    if (code.length !== len + 2) return null;
+    var body = code.slice(0, -1); if (scCheck(body) !== code.slice(-1)) return null;
+    var n = 0n; for (var k = len; k >= 1; k--) { var v = B32.indexOf(body[k]); if (v < 0) return null; n = n * 32n + BigInt(v); }
+    var lv = {}; ids.forEach(function(id){ var v = Number(n % 5n); n = n / 5n; if (v) lv[id] = v; });
+    return lv;
+  }
+  function groupCode(c){ return c.replace(/(.{8})(?=.)/g, '$1-'); }
+  function exportShort(){
+    var built = (typeof BUILT !== 'undefined') ? BUILT : null;
+    if (!built) {
+      choose('🔢 รหัสสั้น', 'รหัสสั้นสร้างได้ที่หน้าหลัก (Hub) เพราะต้องดูความก้าวหน้าของทุกบทพร้อมกัน', [
+        ['ไปหน้าหลัก', function(){ location.href = 'index.html'; }], ['ปิด', null]]);
+      return;
+    }
+    var code = groupCode(makeShort(built));
+    var ta = codeBox(true); ta.rows = 2; ta.style.fontSize = '1.1rem'; ta.value = code;
+    choose('🔢 รหัสสั้น (short code)', 'เก็บระดับความก้าวหน้าของทุกบท (ปลดล็อก แถบความคืบหน้า) แต่ไม่รวมคำตอบที่เขียนและบัตรทบทวน — ถ้าต้องการครบ ใช้ไฟล์หรือรหัสเต็ม', [
+      ['📋 คัดลอก', function(){ copyText(ta); }, true], ['ปิด', null]], ta);
+  }
+  function applyShort(lv){
+    var n = Object.keys(lv).length;
+    choose('🔢 นำเข้ารหัสสั้น', 'พบความก้าวหน้า '+n+' บท ระบบจะยกระดับบทเหล่านี้ขึ้นอย่างน้อยเท่าในรหัส (ของที่มีอยู่ไม่หาย)', [
+      ['⬆ นำเข้า', function(){
+        S.floor = S.floor || {};
+        Object.keys(lv).forEach(function(id){ S.floor[id] = Math.max(S.floor[id]||0, lv[id]); });
+        save(); alertBox('นำเข้าแล้ว — หน้าจะโหลดใหม่'); setTimeout(function(){ location.reload(); }, 900);
+      }], ['ยกเลิก', null]]);
+  }
+  function codeBox(ro){
+    var ta = document.createElement('textarea'); ta.rows = 5; ta.style.cssText = 'width:100%;font-family:monospace;font-size:.8rem;word-break:break-all';
+    if (ro) ta.readOnly = true; else ta.placeholder = 'รหัสสั้น เช่น A1B2C3-… หรือรหัสเต็ม ETCZ1.…';
+    return ta;
+  }
+  function copyText(ta){
+    var t = ta.value;
+    function legacy(){ ta.focus(); ta.select(); var ok=false; try { ok = document.execCommand('copy'); } catch(e){} alertBox(ok ? 'คัดลอกแล้ว ✓' : 'กดค้างที่รหัส → เลือกทั้งหมด → คัดลอก'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ alertBox('คัดลอกแล้ว ✓ นำไปวางในโน้ต/LINE/อีเมลได้'); }, legacy);
+    else legacy();
+  }
+  function exportCode(){
+    makeCode().then(function(code){
+      var ta = codeBox(true); ta.value = code;
+      choose('📋 รหัสความก้าวหน้า (progress code)', 'คัดลอกรหัสนี้ไปเก็บ (เช่น ส่ง LINE ถึงตัวเอง) แล้วไปที่เครื่องอื่น → ⬆ Import → วางรหัส · ยาว '+code.length.toLocaleString()+' ตัวอักษร', [
+        ['📋 คัดลอกรหัส', function(){ copyText(ta); }, true],
+        ['ปิด', null]], ta);
+    });
+  }
+  function importCode(){
+    var ta = codeBox(false);
+    choose('📋 ใส่รหัสความก้าวหน้า', 'พิมพ์รหัสสั้น หรือวางรหัสเต็มที่คัดลอกมาจากอีกเครื่อง แล้วกดนำเข้า', [
+      ['⬆ นำเข้ารหัสนี้', function(){
+        var lv = readShort(ta.value); if (lv) return applyShort(lv);
+        if (ta.value.replace(/[\s-]/g,'').length < 60) return alertBox('รหัสสั้นไม่ถูกต้อง ลองตรวจตัวอักษรอีกครั้ง');
+        readCode(ta.value).then(function(d){ applyImport(d, 'รหัสความก้าวหน้า'); })
+          .catch(function(e){ alertBox(e && e.message==='old' ? 'เบราว์เซอร์นี้เก่าเกินไปสำหรับรหัสแบบย่อ ลองใช้ไฟล์แทน' : 'รหัสไม่ถูกต้องหรือคัดลอกไม่ครบ'); });
+      }],
+      ['ยกเลิก', null]], ta);
+    setTimeout(function(){ ta.focus(); }, 50);
+  }
+  function choose(title, msg, opts, extra){
+    var bg = document.createElement('div');
+    bg.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;display:flex;align-items:center;justify-content:center;padding:1rem';
+    var box = document.createElement('div'); box.className = 'card';
+    box.style.cssText = 'background:var(--card,#fff);color:var(--ink);max-width:26rem;width:100%;padding:1rem 1.2rem;border-radius:10px';
+    var h = document.createElement('h3'); h.textContent = title; h.style.marginTop = '0'; box.appendChild(h);
+    var pm = document.createElement('p'); pm.textContent = msg; box.appendChild(pm);
+    if (extra) box.appendChild(extra);
+    opts.forEach(function(o){
+      var b = document.createElement('button'); b.textContent = o[0];
+      b.style.cssText = 'display:block;width:100%;margin:.4rem 0;text-align:left';
+      if (!o[1]) b.className = 'ghost';
+      b.onclick = function(){ if (!o[2]) bg.remove(); if (o[1]) o[1](); };
+      box.appendChild(b);
+    });
+    bg.appendChild(box); document.body.appendChild(bg);
+  }
+  function resetAll(){
+    choose('🔄 เริ่มใหม่ทั้งหมด (reset progress)', 'ความก้าวหน้าทุกบท บัตรทบทวน และคำตอบที่เขียนไว้จะถูกล้าง ระบบจะดาวน์โหลดไฟล์สำรองให้ก่อน ถ้าเปลี่ยนใจภายหลังให้ Import ไฟล์นั้นแบบ "แทนที่"', [
+      ['ดาวน์โหลดสำรอง แล้วเริ่มใหม่', function(){
+        exportData();
+        setTimeout(function(){ var keep = S.set; S = blank(); S.set = keep; save(); alertBox('เริ่มใหม่แล้ว — หน้าจะโหลดใหม่'); setTimeout(function(){ location.reload(); }, 900); }, 800);
+      }],
+      ['ยกเลิก', null]]);
+  }
+  function alertBox(msg){
+    var d = document.createElement('div');
+    d.textContent = msg;
+    d.style.cssText = 'position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:#1f2328;color:#fff;padding:.6rem 1rem;border-radius:8px;z-index:99';
+    document.body.appendChild(d); setTimeout(function(){ d.remove(); }, 2500);
+  }
+  function header(homeHref){
+    var h = document.createElement('header'); h.className='top';
+    h.innerHTML = (homeHref ? '<a href="'+homeHref+'">← หน้าหลัก (Hub)</a>' : '<b>Econ-Trade Course</b>') +
+      '<span class="sp"></span><span class="tools"><button class="ghost" id="btn-fs-" title="ตัวอักษรเล็กลง">ก−</button><button class="ghost" id="btn-fs" title="ตัวอักษรใหญ่ขึ้น">ก+</button><button class="ghost" id="btn-dark" title="โหมดกลางคืน">🌙</button><button class="ghost" id="btn-snd" title="เสียงตอบสนอง (ปิดเป็นค่าเริ่มต้น)">🔕</button></span>' +
+      (fsSupported ? '<button class="ghost" id="btn-file"></button>' : '') +
+      (homeHref ? '' : '<button class="ghost" id="btn-reset" title="เริ่มใหม่ทั้งหมด (ดาวน์โหลดสำรองให้ก่อน)">🔄</button>') +
+      '<button class="ghost" id="btn-exp" title="บันทึกความก้าวหน้าเป็นไฟล์">⬇ Export</button>' +
+      '<button class="ghost" id="btn-impc" title="นำเข้าความก้าวหน้า: จากไฟล์ หรือวางรหัส">⬆ Import</button><input type="file" accept=".json,application/json" id="btn-imp" style="display:none">';
+    document.body.insertBefore(h, document.body.firstChild);
+    // phones: one compact sticky row; the other tools fold behind ⚙️
+    var more = document.createElement('button'); more.className = 'ghost'; more.id = 'btn-more'; more.textContent = '⚙️';
+    more.title = 'เครื่องมือ: ขนาดตัวอักษร โหมดมืด เสียง บันทึก/สำรอง';
+    more.onclick = function(){ var o = h.classList.toggle('open'); more.textContent = o ? '✕' : '⚙️'; };
+    h.appendChild(more);
+    document.getElementById('btn-exp').onclick = function(){
+      choose('⬇ Export ความก้าวหน้า', 'เลือกรูปแบบที่สะดวก — ทั้งสองแบบนำเข้าได้ที่ปุ่ม ⬆ Import ทุกเครื่อง', [
+        ['📄 ไฟล์ .json (เก็บเป็นไฟล์สำรอง)', exportData],
+        ['🔢 รหัสสั้น ~45 ตัว (ระดับของแต่ละบท)', exportShort],
+        ['📋 รหัสเต็ม (ครบทุกอย่าง แต่ยาว)', exportCode],
+        ['ยกเลิก', null]]);
+    };
+    document.getElementById('btn-impc').onclick = function(){
+      choose('⬆ Import ความก้าวหน้า', 'นำเข้าจากไฟล์หรือรหัสที่ Export ไว้', [
+        ['📄 เลือกไฟล์ .json', function(){ var f = document.getElementById('btn-imp'); f.value = ''; f.click(); }],
+        ['🔢 ใส่รหัส (สั้นหรือเต็ม)', importCode],
+        ['ยกเลิก', null]]);
+    };
+    if (!homeHref) document.getElementById('btn-reset').onclick = resetAll;
+    if (fsSupported){ fileLabel(''); document.getElementById('btn-file').onclick = fileClick; fileInit(); }
+    S.set = S.set || {};
+    function applySet(){ document.body.classList.toggle('dark', !!S.set.dark); document.documentElement.style.setProperty('--fs', (S.set.fs||17)+'px'); }
+    applySet();
+    document.getElementById('btn-dark').onclick = function(){ S.set.dark = !S.set.dark; applySet(); save(); };
+    document.getElementById('btn-fs').onclick = function(){ S.set.fs = Math.min((S.set.fs||17)+1, 24); applySet(); save(); };
+    document.getElementById('btn-fs-').onclick = function(){ S.set.fs = Math.max((S.set.fs||17)-1, 14); applySet(); save(); };
+    var sb = document.getElementById('btn-snd');
+    function sndLabel(){ sb.textContent = S.set.snd ? '🔔' : '🔕'; }
+    sndLabel(); sb.onclick = function(){ S.set.snd = !S.set.snd; sndLabel(); save(); if (S.set.snd) tone('ok'); };
+    addSpeech();
+    ambButton();
+    document.getElementById('btn-imp').onchange = function(e){ if (e.target.files[0]) importData(e.target.files[0]); };
+    var w = document.createElement('div'); w.id='storage-warn'; w.className='flag';
+    w.style.cssText='display:none;margin:.5rem 1rem';
+    w.textContent = 'เบราว์เซอร์นี้บันทึกความก้าวหน้าไม่ได้ (localStorage ถูกปิด) — ให้กด Export บ่อย ๆ หรือเปิดด้วย Chrome/Edge';
+    h.after(w);
+    try { localStorage.setItem('etc.test','1'); localStorage.removeItem('etc.test'); } catch(e){ storageOK=false; w.style.display='block'; }
+  }
+
+
+  /* optional ambient background sound (generated with Web Audio: no files, no lyrics, off by default) */
+  var amb = {ctx:null, nodes:[], timer:null};
+  function ambStop(){ amb.nodes.forEach(function(n){ try{ n.stop ? n.stop() : 0; }catch(e){} try{ n.disconnect(); }catch(e){} }); amb.nodes=[]; if (amb.timer){ clearInterval(amb.timer); amb.timer=null; } }
+  function ambStart(kind){
+    ambStop(); if (!kind) return;
+    try {
+      amb.ctx = amb.ctx || new (window.AudioContext||window.webkitAudioContext)(); var c = amb.ctx; if (c.state==='suspended') c.resume();
+      var master = c.createGain(); master.gain.value = (S.set.ambVol||0.5) * 0.12; master.connect(c.destination); amb.nodes.push(master);
+      if (kind === 'rain'){
+        var len = c.sampleRate*4, buf = c.createBuffer(1,len,c.sampleRate), d = buf.getChannelData(0), last = 0;
+        for (var i=0;i<len;i++){ var w = Math.random()*2-1; last = (last + 0.02*w)/1.02; d[i] = last*3.5; }
+        var src = c.createBufferSource(); src.buffer = buf; src.loop = true;
+        var lp = c.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value = 900;
+        src.connect(lp); lp.connect(master); src.start(); amb.nodes.push(src, lp);
+      } else if (kind === 'pad'){
+        var chords = [[220,277.18,329.63],[196,246.94,293.66],[174.61,220,261.63],[196,246.94,329.63]], k = 0;
+        var lp2 = c.createBiquadFilter(); lp2.type='lowpass'; lp2.frequency.value = 1200; lp2.connect(master); amb.nodes.push(lp2);
+        function play(){
+          var t = c.currentTime;
+          chords[k%chords.length].forEach(function(f){
+            var o = c.createOscillator(), g = c.createGain(); o.type='sine'; o.frequency.value=f;
+            g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(0.25,t+3); g.gain.linearRampToValueAtTime(0.0001,t+9.5);
+            o.connect(g); g.connect(lp2); o.start(t); o.stop(t+10);
+          }); k++;
+        }
+        play(); amb.timer = setInterval(play, 8000);
+      }
+    } catch(e){}
+  }
+  function ambButton(){
+    var tools = document.querySelector('header.top .tools'); if (!tools) return;
+    var b = document.createElement('button'); b.className='ghost'; b.id='btn-amb';
+    var order = ['', 'rain', 'pad'], lab = {'':'🎵 ปิด', rain:'🌧️ ฝน', pad:'🎹 ambient'};
+    function label(){ b.textContent = lab[S.set.amb||'']; b.title = 'เสียงพื้นหลัง (ปิดเป็นค่าเริ่มต้น) · งานวิจัยพบว่าเพลงพื้นหลังทำให้อ่านเข้าใจลดลงเล็กน้อย จึงแนะนำใช้ตอนทบทวนบัตรหรือพัก ไม่ใช่ตอนอ่านเนื้อหาใหม่'; }
+    b.onclick = function(){ var i = order.indexOf(S.set.amb||''); S.set.amb = order[(i+1)%order.length]; save(); label(); ambStart(S.set.amb); };
+    label(); tools.appendChild(b);
+    if (S.set.amb){ var go = function(){ ambStart(S.set.amb); document.removeEventListener('pointerdown', go); document.removeEventListener('keydown', go); }; document.addEventListener('pointerdown', go); document.addEventListener('keydown', go); }
+  }
+
+  /* optional feedback sounds (Web Audio, no files, off by default) */
+  var actx = null;
+  function tone(kind){
+    if (!S.set || !S.set.snd) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      var seq = kind==='ok' ? [[660,0],[880,0.09]] : kind==='no' ? [[220,0],[196,0.11]] : [[1200,0]];
+      seq.forEach(function(n){
+        var o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + n[1];
+        o.type = 'sine'; o.frequency.value = n[0];
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.12, t+0.01); g.gain.exponentialRampToValueAtTime(0.0001, t+(kind==='tick'?0.05:0.16));
+        o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+0.2);
+      });
+    } catch(e){}
+  }
+
+  /* optional pronunciation: browser's built-in offline voices, never autoplay */
+  function speak(text){
+    if (!('speechSynthesis' in window)) return;
+    var u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = 0.9;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }
+  function addSpeech(){
+    if (!('speechSynthesis' in window)) return;
+    /* run now (not after a delay) so step mode measures table rows with their 🔊 buttons */
+    (function(){
+      document.querySelectorAll('table.vocab tr').forEach(function(tr){
+        var td = tr.children[1]; if (!td || td.tagName!=='TD' || td.querySelector('.speak')) return;
+        var txt = td.textContent; var b = document.createElement('button'); b.className='speak'; b.title='ฟังการออกเสียง (ต้องเปิดเสียง)'; b.textContent='🔊';
+        b.onclick = function(){ speak(txt.replace(/\(.*?\)/g,'')); }; td.appendChild(b);
+        var ex = tr.children[2]; if (ex && /[A-Za-z]{3}/.test(ex.textContent)){ var b2=b.cloneNode(true); b2.onclick=function(){ speak(ex.textContent); }; ex.appendChild(b2); }
+      });
+    })();
+  }
+
+  /* ---------- cards / spaced review ---------- */
+  function cardState(id){ return S.cards[id]; }
+  function gradeCard(id, grade){ // grade: 0 forgot, 1 unsure, 2 knew
+    var c = S.cards[id] || {box:0};
+    if (grade===2) c.box = Math.min((c.box||0)+1, 5);
+    else if (grade===1) c.box = Math.max(c.box||1, 1);
+    else c.box = 1;
+    c.last = Date.now(); tone('tick');
+    c.due = addDays(today(), INTERVALS[c.box]);
+    S.cards[id] = c; logStudy('card'); save();
+    return c;
+  }
+  function dueCards(all){
+    var t = today();
+    return all.filter(function(c){ var st=S.cards[c.id]; return st && st.due <= t; });
+  }
+
+  /* ---------- unit page widgets ---------- */
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  function renderMCQ(el, unitId, q, qid){
+    var st = u(unitId);
+    var name = 'mcq-'+qid;
+    var html = '<div class="q"><b>'+q.q+'</b></div><div class="opts">';
+    q.opts.forEach(function(o,i){ html += '<label><input type="radio" name="'+name+'" value="'+i+'"> '+o+'</label>'; });
+    html += '</div><div class="fb"></div>';
+    el.innerHTML = html; el.classList.add('card');
+    var fb = el.querySelector('.fb');
+    function show(i, record){
+      var labels = el.querySelectorAll('.opts label');
+      labels.forEach(function(l){ l.classList.remove('correct','wrong'); });
+      labels[q.ans].classList.add('correct');
+      if (i!==q.ans) labels[i].classList.add('wrong');
+      var why = typeof q.why === 'string' ? '<div><b>'+q.why+'</b></div>' : (q.why && q.why[i]) ? '<div>'+q.why[i]+'</div>' : '';
+      fb.className = 'fb show ' + (i===q.ans?'ok':'no'); if (record) tone(i===q.ans?'ok':'no');
+      fb.innerHTML = (i===q.ans ? '✓ ถูกต้อง. ' : '✗ ยังไม่ใช่. ') + why + '<div>'+ (q.ex||'') +'</div>';
+      if (record){ if (st.mcq[qid]===undefined) st.mcq[qid] = (i===q.ans?1:0); logStudy('mcq'); save(); updateProgress(unitId); }
+    }
+    el.querySelectorAll('input').forEach(function(inp){ inp.onchange = function(){ show(+inp.value, true); }; });
+    if (st.mcq[qid]!==undefined){ el.insertAdjacentHTML('beforeend','<div class="src">ตอบไปแล้ว: '+(st.mcq[qid]?'ครั้งแรกถูก':'ครั้งแรกผิด')+' (ลองใหม่ได้)</div>'); }
+  }
+
+  function renderNum(el, unitId, q, qid){
+    var st = u(unitId);
+    var html = '<div class="q"><b>'+q.q+'</b></div>' +
+      '<div><input type="number" step="any" style="width:10rem"> '+(q.unit||'')+' <button>ตรวจคำตอบ</button> <button class="ghost hint">ขอคำใบ้</button></div>' +
+      '<div class="hints"></div><div class="fb"></div>';
+    el.innerHTML = html; el.classList.add('card');
+    var inp = el.querySelector('input'), fb = el.querySelector('.fb'), hb = el.querySelector('.hints');
+    var hintN = 0, tries = 0;
+    el.querySelector('button').onclick = function(){
+      var v = parseFloat(inp.value); if (isNaN(v)) return;
+      tries++;
+      var ok = Math.abs(v - q.ans) <= (q.tol!==undefined ? q.tol : Math.abs(q.ans)*0.01 + 1e-9);
+      fb.className = 'fb show ' + (ok?'ok':'no'); tone(ok?'ok':'no');
+      if (ok){ fb.innerHTML = '✓ ถูกต้อง (' + q.ans + ' ' + (q.unit||'') + ')' + (q.sol? '<details><summary>ดูวิธีทำเต็ม</summary>'+q.sol+'</details>' : ''); }
+      else {
+        var extra = '';
+        (q.traps||[]).forEach(function(t){ if (Math.abs(v-t.v) <= Math.abs(t.v)*0.01+1e-9) extra = '<div>'+t.msg+'</div>'; });
+        fb.innerHTML = '✗ ยังไม่ใช่' + extra + (tries>=2 && q.sol ? '<details><summary>ดูวิธีทำเต็ม</summary>'+q.sol+'</details>' : '<div class="small">ลองใหม่ หรือกด "ขอคำใบ้"</div>');
+      }
+      if (st.num[qid]===undefined){ st.num[qid] = ok?1:0; }
+      else if (ok && st.num[qid]===0) st.num[qid]=0.5;
+      logStudy('num'); save(); updateProgress(unitId);
+    };
+    el.querySelector('.hint').onclick = function(){
+      if (!q.hints || hintN>=q.hints.length){ this.disabled = true; return; }
+      hb.insertAdjacentHTML('beforeend','<div class="fb show info">คำใบ้ '+(hintN+1)+': '+q.hints[hintN]+'</div>');
+      hintN++; if (hintN>=q.hints.length) this.disabled = true;
+    };
+  }
+
+  function renderText(el, unitId, tid){
+    var st = u(unitId);
+    var ta = document.createElement('textarea');
+    ta.placeholder = el.getAttribute('data-ph') || 'พิมพ์คำตอบของคุณที่นี่ (บันทึกอัตโนมัติ)';
+    ta.value = st.text[tid] || '';
+    if (el.getAttribute('data-rows')) ta.style.minHeight = el.getAttribute('data-rows')+'rem';
+    ta.oninput = function(){ st.text[tid] = ta.value; save(); gate(); };
+    el.appendChild(ta);
+    var minc = +(el.getAttribute('data-min')||0);
+    var target = el.getAttribute('data-reveal');
+    function gate(){
+      if (!target) return;
+      var t = document.getElementById(target); if (!t) return;
+      var ok = (ta.value.trim().length >= minc);
+      t.querySelectorAll('button.reveal').forEach(function(b){ b.disabled = !ok; });
+      var note = t.querySelector('.gate-note'); if (note) note.style.display = ok?'none':'block';
+    }
+    setTimeout(gate, 0);
+  }
+
+
+  /* capstones: gather every draft box on the page into one document to copy, download or print */
+  function renderCompile(el, U){
+    el.classList.add('card');
+    el.innerHTML = '<b>📄 รวมงานทั้งหมดเป็นเอกสารเดียว</b><div class="small">ดึงทุกช่องที่คุณเขียนในหน้านี้มาเรียงตามลำดับ เพื่อคัดลอกไปวางใน Word/Google Docs หรือบันทึกเป็นไฟล์ .txt</div>' +
+      '<button class="cmp-go">รวมงาน</button><div class="cmp-out" style="display:none"><textarea readonly style="min-height:14rem"></textarea>' +
+      '<button class="ghost cmp-copy">📋 คัดลอก</button><button class="ghost cmp-dl">💾 บันทึกเป็น .txt</button> <span class="small cmp-msg"></span></div>';
+    var out = el.querySelector('.cmp-out'), ta = out.querySelector('textarea'), msg = el.querySelector('.cmp-msg');
+    function build(){
+      var st = u(U.id), parts = [U.title, 'วันที่ ' + new Date().toLocaleDateString('th-TH'), ''];
+      document.querySelectorAll('[data-text]').forEach(function(t){
+        var id = t.getAttribute('data-text'), lab = t.getAttribute('data-label'); if (!lab) return;
+        parts.push('■ ' + lab); parts.push((st.text[id] || '(ยังไม่ได้เขียน)').trim()); parts.push('');
+      });
+      return parts.join('\n');
+    }
+    el.querySelector('.cmp-go').onclick = function(){ ta.value = build(); out.style.display = 'block'; };
+    el.querySelector('.cmp-copy').onclick = function(){ ta.select(); try { document.execCommand('copy'); msg.textContent = 'คัดลอกแล้ว'; } catch(e) { msg.textContent = 'กด Ctrl/Cmd+C เพื่อคัดลอก'; } };
+    el.querySelector('.cmp-dl').onclick = function(){ var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ta.value], {type:'text/plain;charset=utf-8'})); a.download = U.id + '-my-work.txt'; document.body.appendChild(a); a.click(); a.remove(); };
+  }
+
+  function renderReveal(el){
+    var inner = el.innerHTML;
+    el.innerHTML = '<div class="gate-note small">ลองเขียนคำตอบของตัวเองก่อน แล้วปุ่มนี้จะกดได้ (การลองก่อนช่วยให้จำและเข้าใจดีขึ้น)</div><button class="reveal">เปิดดูคำตอบตัวอย่าง</button><div class="hidden-body" style="display:none"></div>';
+    el.querySelector('.hidden-body').innerHTML = inner;
+    el.querySelector('button.reveal').onclick = function(){ el.querySelector('.hidden-body').style.display='block'; this.style.display='none'; };
+  }
+
+  function renderRubric(el, unitId, rid){
+    var st = u(unitId);
+    var items = el.querySelectorAll('li');
+    items.forEach(function(li, i){
+      var key = rid+'-'+i;
+      var cb = document.createElement('input'); cb.type='checkbox'; cb.checked = !!st.rub[key];
+      cb.onchange = function(){ st.rub[key] = cb.checked; save(); updateProgress(unitId); };
+      li.insertBefore(cb, li.firstChild);
+    });
+  }
+
+  function renderDone(el, unitId, sec){
+    var st = u(unitId);
+    el.className = 'done-row';
+    el.innerHTML = '<label><input type="checkbox"> ทำส่วนนี้เสร็จแล้ว</label>';
+    var cb = el.querySelector('input'); cb.checked = !!st.secs[sec];
+    cb.onchange = function(){ st.secs[sec] = cb.checked; logStudy('sec'); save(); updateProgress(unitId); };
+  }
+
+  function renderCards(el, unitId, cards){
+    var i = 0;
+    el.classList.add('card');
+    function draw(){
+      if (!cards.length) return;
+      var c = cards[i], cs = S.cards[c.id];
+      el.innerHTML = '<div class="small">บัตร '+(i+1)+' / '+cards.length + (cs? ' · กล่อง '+cs.box+' · ทบทวนครั้งถัดไป '+new Date(cs.due).toLocaleDateString('th-TH') : ' · ยังไม่เคยทบทวน')+'</div>' +
+        '<div class="q"><b>'+c.q+'</b></div>' +
+        '<div class="small">ตอบในใจหรือเขียนลงกระดาษก่อน แล้วค่อยเปิดเฉลย</div>' +
+        '<button class="flip">เปิดเฉลย</button><div class="ans" style="display:none"><div class="fb show info">'+c.a+'</div>' +
+        '<div style="margin-top:.4rem">ฉันตอบได้: <button data-g="2">ได้ครบ</button><button data-g="1" class="ghost">ได้บางส่วน</button><button data-g="0" class="ghost">ตอบไม่ได้</button></div></div>' +
+        '<div style="margin-top:.4rem"><button class="ghost prev">‹ ก่อนหน้า</button><button class="ghost next">ถัดไป ›</button></div>';
+      el.querySelector('.flip').onclick = function(){ el.querySelector('.ans').style.display='block'; this.style.display='none'; };
+      el.querySelectorAll('[data-g]').forEach(function(b){ b.onclick = function(){ gradeCard(c.id, +b.getAttribute('data-g')); updateProgress(unitId); i = (i+1)%cards.length; draw(); }; });
+      el.querySelector('.prev').onclick = function(){ i = (i-1+cards.length)%cards.length; draw(); };
+      el.querySelector('.next').onclick = function(){ i = (i+1)%cards.length; draw(); };
+    }
+    draw();
+  }
+
+  var FLOOR = [0, 0.25, 0.5, 0.8, 1];
+  function unitProgress(unitId, meta){
+    var fl = (S.floor && S.floor[unitId]) ? FLOOR[S.floor[unitId]] || 0 : 0;
+    return Math.max(fl, unitProgress0(unitId, meta));
+  }
+  function unitProgress0(unitId, meta){
+    var st = S.units[unitId]; if (!st) return 0;
+    var nSec = meta.secs||0, nQ = meta.nq||0, nC = meta.nc||0;
+    var doneSec = Object.keys(st.secs).filter(function(k){return st.secs[k];}).length;
+    var doneQ = Object.keys(st.mcq).length + Object.keys(st.num).length;
+    var doneC = (meta.cardIds||[]).filter(function(id){ return S.cards[id]; }).length;
+    var tot = nSec + nQ + nC; if (!tot) return 0;
+    return Math.min(1, (Math.min(doneSec,nSec) + Math.min(doneQ,nQ) + Math.min(doneC,nC)) / tot);
+  }
+  var META = null;
+  function updateProgress(unitId){
+    if (!META) return;
+    var p = unitProgress(unitId, META);
+    var b = document.getElementById('unit-progress');
+    if (b) b.innerHTML = '<div class="bar"><i style="width:'+Math.round(p*100)+'%"></i></div><div class="small">ความก้าวหน้าบทนี้ '+Math.round(p*100)+'%</div>' +
+      (p >= 0.9 && META.cando ? '<div class="card win"><b>จบบทนี้แล้ว!</b> ตอนนี้คุณ'+META.cando+' — บัตรทบทวนของบทนี้จะกลับมาตามกำหนดในหน้าหลัก</div>' : '');
+  }
+
+
+  /* step-by-step ("one screen at a time") mode — learner-paced segments (Mayer's segmenting principle) */
+  function setupPages(U){
+    var main = document.querySelector('main'); if (!main) return;
+    var kids = Array.prototype.slice.call(main.children), pages = [], cur = null, lastQuiz = false, fitted = null;
+    function isQuiz(el){ return el.hasAttribute && (el.hasAttribute('data-num') || el.hasAttribute('data-mcq')); }
+    function brk(el, prev){
+      if (el.tagName === 'H2') return true;
+      if (el.hasAttribute('data-text') && prev && prev.tagName === 'P') return false;
+      if (el.tagName === 'SCRIPT' || el.hasAttribute('data-done') || el.hasAttribute('data-rubric') || el.hasAttribute('data-reveal-body')) return false;
+      if (el.matches('.card.steps, .sim, [data-text], .persp, .gl, .law, #cards')) return !(cur && cur._fresh);
+      if (isQuiz(el)) return !lastQuiz && !(cur && cur._fresh);
+      return false;
+    }
+    var groups = [];
+    kids.forEach(function(el, i){
+      if (!cur || (i > 0 && brk(el, kids[i-1]))) { cur = []; cur._fresh = true; groups.push(cur); }
+      cur.push(el);
+      if (el.tagName !== 'H2' && el.tagName !== 'SCRIPT') cur._fresh = false;
+      if (el.tagName === 'H2') cur._fresh = true;
+      lastQuiz = isQuiz(el) ? true : (el.tagName === 'SCRIPT' || el.hasAttribute('data-done') ? lastQuiz : false);
+    });
+    if (!groups.length) return;
+    var sb = document.createElement('button'); sb.className = 'startbtn big'; sb.textContent = '▶ เริ่มเรียนทีละหน้า';
+    groups[0].push(sb);
+    function availH(){
+      var h = document.querySelector('header.top'), n = document.querySelector('.stepnav');
+      return Math.max(260, window.innerHeight - (h ? h.offsetHeight : 0) - (n ? n.offsetHeight : 64) - 36);
+    }
+    /* build pages: semantic groups, then split any group that is taller than one screen (step mode only) */
+    function paginate(fit){
+      pages.forEach(function(p){ if (p.parentNode) p.parentNode.removeChild(p); });
+      pages = [];
+      var H0 = availH(), H = H0 - 14;
+      document.documentElement.style.setProperty('--pgH', H0 + 'px');
+      var cs = getComputedStyle(main); document.documentElement.style.setProperty('--pgW', (main.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) + 'px');
+      main.classList.add('measuring');
+      groups.forEach(function(g, gi){
+        var pg = null;
+        function fresh(){ pg = document.createElement('div'); pg.className = 'pg'; if (gi === 0 && !pages.length) pg.classList.add('cover'); pages.push(pg); main.appendChild(pg); }
+        fresh();
+        function splittable(el){ return el && el.nodeType === 1 && el.matches('.card, .hist, .worked, table, ul, ol') && !el.matches('.sim, .toc') && rowsOf(el).length > 1; }
+        function rowsOf(el){ if (el.tagName === 'TABLE') { var rs = Array.prototype.slice.call(el.querySelectorAll('tr')); return rs.slice(1); } return Array.prototype.slice.call(el.children); }
+        function split(el){
+          /* move trailing children of an over-tall box into a continuation copy on a new page */
+          var rows = rowsOf(el), shell = el.cloneNode(false), body = shell;
+          if (el.tagName === 'TABLE') { var hr = el.querySelector('tr'); var tb = document.createElement('tbody'); tb.appendChild(hr.cloneNode(true)); shell.appendChild(tb); body = tb; }
+          shell.classList.add('cont'); shell.removeAttribute('id');
+          var moved = [];
+          while (pg.scrollHeight > H && rows.length > 1) { var r = rows.pop(); moved.unshift(r); r.parentNode.removeChild(r); }
+          if (!moved.length) return null;
+          moved.forEach(function(r){ body.appendChild(r); });
+          fresh(); pg.appendChild(shell); return shell;
+        }
+        g.forEach(function(el, k){
+          pg.appendChild(el);
+          if (!fit || el.tagName === 'SCRIPT') return;
+          /* a lone "done" checkbox never gets its own page: let the page scroll a little instead */
+          if (el.classList && el.classList.contains('done-row')) return;
+          if (!el.textContent.trim() && !(el.querySelector && el.querySelector('svg,input,textarea,select,canvas,img,button'))) return;
+          if (pg.scrollHeight > H && pg.children.length > 1) {
+            var prev = g[k-1], keep = [el];
+            /* keep a prompt paragraph together with its answer box, and a heading with what follows */
+            if (prev && pg.children.length > 2 && ((el.hasAttribute('data-text') && prev.tagName === 'P') || /^H[23]$/.test(prev.tagName))) keep.unshift(prev);
+            fresh(); keep.forEach(function(x){ pg.appendChild(x); });
+          }
+          var cur = el, guard = 0;
+          while (pg.scrollHeight > H && splittable(cur) && guard++ < 12) { cur = split(cur); if (!cur) break; }
+        });
+      });
+      /* fold pages that hold nothing to read (only a "done" tick or empty leftovers) into the page before */
+      var lastKept = null;
+      pages = pages.filter(function(p, i){
+        if (!i) { lastKept = p; return true; }
+        var real = Array.prototype.some.call(p.children, function(c){
+          return !c.classList.contains('done-row') && (c.textContent.trim() || c.querySelector('svg,input,textarea,select,canvas,img,button'));
+        });
+        if (real) { lastKept = p; return true; }
+        while (p.firstChild) lastKept.appendChild(p.firstChild); p.remove(); return false;
+      });
+      pages.forEach(function(p){ p.classList.toggle('scrolly', !!fit && p.scrollHeight > H0 + 2); });
+      main.classList.remove('measuring');
+    }
+    var st = u(U.id);
+    var nav = document.createElement('div'); nav.className = 'stepnav';
+    nav.innerHTML = '<button class="ghost" id="pg-prev">◀ ก่อนหน้า</button><span class="bar"><i></i></span><span class="small" id="pg-n"></span><button id="pg-next">ถัดไป ▶</button>';
+    document.body.appendChild(nav);
+    var idx = 0;
+    function show(i, scroll){
+      idx = Math.max(0, Math.min(pages.length - 1, i)); st.pg = idx; save();
+      pages.forEach(function(p, k){ p.classList.toggle('on', k === idx); });
+      nav.querySelector('.bar i').style.width = Math.round(100 * idx / Math.max(1, pages.length - 1)) + '%';
+      if (pages[idx]) pages[idx].scrollTop = 0;
+      document.getElementById('pg-n').textContent = (idx + 1) + ' / ' + pages.length;
+      document.getElementById('pg-prev').disabled = idx === 0;
+      var nx = document.getElementById('pg-next');
+      nx.textContent = idx === pages.length - 1 ? '▶ บทที่แนะนำต่อไป' : 'ถัดไป ▶';
+      nx.title = idx === pages.length - 1 ? 'ไปบทถัดไปที่ระบบแนะนำ (ตามเส้นทางที่เลือก) โดยไม่ต้องเลือกเอง' : '';
+      if (scroll !== false) window.scrollTo(0, 0);
+    }
+    sb.onclick = function(){ if (!document.body.classList.contains('stepmode')) setStep(true); show(idx || 1); };
+    document.getElementById('pg-prev').onclick = function(){ show(idx - 1); };
+    document.getElementById('pg-next').onclick = function(){ if (idx === pages.length - 1) location.href = 'index.html?go=next&from=' + U.id; else { show(idx + 1); tone('tick'); } };
+    document.addEventListener('keydown', function(e){
+      if (!document.body.classList.contains('stepmode')) return;
+      var t = e.target.tagName; if (t === 'TEXTAREA' || t === 'INPUT' || t === 'SELECT') return;
+      if (e.key === 'ArrowRight') show(idx + 1); if (e.key === 'ArrowLeft') show(idx - 1);
+    });
+    main.addEventListener('click', function(e){
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a || !document.body.classList.contains('stepmode')) return;
+      var tgt = document.getElementById(a.getAttribute('href').slice(1)); if (!tgt) return;
+      var k = pages.indexOf(tgt.closest('.pg')); if (k >= 0) { e.preventDefault(); show(k); }
+    });
+    var tb = document.createElement('button'); tb.className = 'ghost'; tb.id = 'btn-step';
+    var tools = document.querySelector('header.top .tools'); if (tools) tools.insertBefore(tb, tools.firstChild);
+    function setStep(on){ S.set.step = on; save(); document.body.classList.toggle('stepmode', on);
+      if (on !== fitted) { var anchor = pages[idx] && pages[idx].firstElementChild; paginate(on); fitted = on; if (anchor) { var k = pages.indexOf(anchor.closest('.pg')); if (k >= 0) idx = k; } idx = Math.min(idx, pages.length - 1); }
+      tb.textContent = on ? '📜 เลื่อนอ่าน' : '🎴 ทีละหน้า'; tb.title = on ? 'กลับไปแบบเลื่อนอ่านทั้งหน้า' : 'เรียนทีละหน้าจอ กดถัดไปเรื่อย ๆ'; if (on) show(idx, false); }
+    tb.onclick = function(){ setStep(!S.set.step); };
+    paginate(false); idx = Math.min(st.pg || 0, pages.length - 1);
+    setStep(!!S.set.step);
+    var rt = null;
+    window.addEventListener('resize', function(){ if (!S.set.step) return; clearTimeout(rt); rt = setTimeout(function(){ var a = pages[idx] && pages[idx].firstElementChild; paginate(true); if (a) { var k = pages.indexOf(a.closest('.pg')); if (k >= 0) idx = k; } show(idx, false); }, 250); });
+  }
+
+
+  /* fast-changing tags: add "latest news" search + official source links (open only when online) */
+  // D57: dark-ink figure text (fill #333 etc.) turns light in dark mode, unless it sits on a light-filled box
+  function markDarkText(root){
+    function lum(c){ if (!c) return -1; c = c.trim().toLowerCase(); if (c === 'none' || c === 'transparent') return -1;
+      var m = c.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/); if (!m) return c === 'white' ? 1 : c === 'black' ? 0 : 0.5;
+      var h = m[1].length === 3 ? m[1].replace(/(.)/g, '$1$1') : m[1];
+      var r = parseInt(h.substr(0,2),16), g = parseInt(h.substr(2,2),16), b = parseInt(h.substr(4,2),16);
+      return (0.2126*r + 0.7152*g + 0.0722*b) / 255; }
+    function fillOf(el){ while (el && el.getAttribute){ var f = el.getAttribute('fill'); if (f) return f; el = el.parentNode; if (el && el.tagName && el.tagName.toLowerCase() === 'svg') return el.getAttribute('fill'); } return null; }
+    (root || document).querySelectorAll('svg').forEach(function(svg){
+      if (svg.closest('.sim') || svg.classList.contains('map')) return;
+      var boxes = [].slice.call(svg.querySelectorAll('rect')).map(function(r){
+        return {x:+r.getAttribute('x')||0, y:+r.getAttribute('y')||0, w:+r.getAttribute('width')||0, h:+r.getAttribute('height')||0, l:lum(fillOf(r))}; })
+        .filter(function(b){ return b.l > 0.35 && b.w > 0 && b.h > 0; });
+      svg.querySelectorAll('text').forEach(function(t){
+        var l = lum(fillOf(t)); if (l < 0 || l > 0.35) return;
+        var x = parseFloat(t.getAttribute('x'))||0, y = parseFloat(t.getAttribute('y'))||0;
+        var onLight = boxes.some(function(b){ return x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h + 4; });
+        if (!onLight) t.setAttribute('data-dk', '');
+      });
+    });
+  }
+  function renderLive(){
+    document.querySelectorAll('.live[data-q]').forEach(function(el){
+      var q = el.getAttribute('data-q'), src = el.getAttribute('data-src');
+      var w = document.createElement('span'); w.className = 'live-links';
+      w.innerHTML = '<a target="_blank" rel="noopener" href="https://www.google.com/search?tbs=qdr:m&q='+encodeURIComponent(q)+'" title="เปิด Google ค้นข่าว 1 เดือนล่าสุด (ต้องต่ออินเทอร์เน็ต)">🔎 เช็กข่าวล่าสุด</a>' +
+        (src ? ' <a target="_blank" rel="noopener" href="'+src+'" title="เว็บไซต์หน่วยงานที่เป็นแหล่งข้อมูลทางการ">🏛️ แหล่งทางการ</a>' : '');
+      el.after(w);
+    });
+  }
+
+
+  /* prerequisite gate on unit pages (only when lock mode is on and the unit has not been started) */
+  function gateUnit(U){
+    if (!U.pre || (S.set && S.set.lock === false)) return;
+    var st = S.units[U.id]; if (st && (Object.keys(st.secs).length || Object.keys(st.mcq).length || Object.keys(st.num).length)) return;
+    var lt = (S.set && S.set.light) || [];
+    var miss = Object.keys(U.pre).filter(function(k){ var m = U.pre[k]; return !(m && unitProgress(k, m) >= (lt.indexOf(k) >= 0 ? 0.3 : 0.8)); });
+    if (!miss.length) return;
+    var o = document.createElement('div'); o.className = 'gate';
+    o.innerHTML = '<div class="card"><h2 style="border:0;margin-top:0">🔒 บทนี้ยังล็อกอยู่</h2><p>บทนี้ใช้ความรู้จาก <b>'+miss.join(', ')+'</b> เรียนบทนั้นให้ได้อย่างน้อย 80% แล้วบทนี้จะปลดล็อกเอง</p>' +
+      miss.filter(function(k){ return U.pre[k]; }).map(function(k){ return '<a class="btn big" href="'+U.pre[k].file+'">▶ ไปเรียน '+k+'</a> '; }).join('') +
+      '<p class="small" style="margin-top:1rem">อยากเลือกเรียนเองโดยไม่ต้องรอ? <button class="ghost" id="gate-off">🔓 ปลดล็อกทุกบท</button> (เปลี่ยนกลับได้ที่หน้าหลัก)</p><p><a href="index.html">← กลับหน้าหลัก</a></p></div>';
+    document.body.appendChild(o); document.body.classList.add('gated');
+    document.getElementById('gate-off').onclick = function(){ S.set.lock = false; save(); o.remove(); document.body.classList.remove('gated'); };
+  }
+
+  function initUnit(U){
+    header('index.html');
+    var st = u(U.id); save();
+    META = {secs: document.querySelectorAll('[data-done]').length,
+            nq: Object.keys(U.mcq||{}).length + Object.keys(U.num||{}).length,
+            cando: U.cando||'', nc: (U.cards||[]).length, cardIds: (U.cards||[]).map(function(c){return c.id;})};
+    document.querySelectorAll('[data-mcq]').forEach(function(el){ var id=el.getAttribute('data-mcq'); renderMCQ(el, U.id, U.mcq[id], id); });
+    document.querySelectorAll('[data-num]').forEach(function(el){ var id=el.getAttribute('data-num'); renderNum(el, U.id, U.num[id], id); });
+    document.querySelectorAll('[data-reveal-body]').forEach(renderReveal);
+    document.querySelectorAll('[data-text]').forEach(function(el){ renderText(el, U.id, el.getAttribute('data-text')); });
+    document.querySelectorAll('[data-rubric]').forEach(function(el){ renderRubric(el, U.id, el.getAttribute('data-rubric')); });
+    document.querySelectorAll('[data-done]').forEach(function(el){ renderDone(el, U.id, el.getAttribute('data-done')); });
+    document.querySelectorAll('[data-compile]').forEach(function(el){ renderCompile(el, U); });
+    var cel = document.getElementById('cards'); if (cel) renderCards(cel, U.id, U.cards||[]);
+    updateProgress(U.id);
+    renderLive();
+    markDarkText();
+    var main = document.querySelector('main');
+    if (main){ var nr = document.createElement('div'); nr.className = 'nextrec';
+      nr.innerHTML = '<a class="btn" href="index.html?go=next&from='+U.id+'">▶ ไปบทที่แนะนำต่อไป</a> <span class="small">ไม่ต้องเลือกเอง ระบบเลือกตามเส้นทางที่ตั้งไว้ที่หน้าหลัก</span>';
+      main.parentNode.insertBefore(nr, main.nextSibling); }
+    setupPages(U);
+    gateUnit(U);
+  }
+
+  return {_short:{make:function(b){return makeShort(b);},read:readShort}, S:function(){return S;}, save:save, header:header, initUnit:initUnit, unitProgress:unitProgress,
+          gradeCard:gradeCard, speak:speak, tone:tone, dueCards:dueCards, today:today, exportData:exportData, esc:esc, logStudy:logStudy,
+          setDiag:function(d){ S.diag=d; S.diagHist=(S.diagHist||[]).concat([d]); save(); }, getDiag:function(){ return S.diag; }};
+})();
+</script>
+<main><div class="small"><span class="pill M">M ต้องเชี่ยวชาญ</span> Track M · ประมาณ 5 ชม. (แบ่ง 3 ครั้ง)</div>
+<div class="small" style="margin-top:.6rem">🛒 เศรษฐศาสตร์จุลภาค (Microeconomics)</div><h1>M2 ความยืดหยุ่น <span class="en">(Elasticity)</span></h1>
+<div class="small">ควรเรียนก่อน: M1 (ถ้ายังไม่ได้เรียน ยังเรียนบทนี้ได้ แต่อาจต้องย้อนไปดูบางส่วน)</div><div id="unit-progress"></div>
+<div class="card toc"><b>ในบทนี้</b>
+<ol><li><a href="#s1">กรณีเปิด: ข้าวหอมมะลิไทยในสหรัฐฯ ควรลดราคาสู้ไหม?</a></li>
+<li><a href="#s2">ความยืดหยุ่นของอุปสงค์ต่อราคา</a></li><li><a href="#s3">อะไรทำให้ยืดหยุ่นมาก/น้อย</a></li>
+<li><a href="#s4">ความยืดหยุ่นกับรายรับ + เครื่องจำลอง</a></li><li><a href="#s5">ความยืดหยุ่นแบบอื่น: รายได้ ไขว้ อุปทาน</a></li>
+<li><a href="#s6">ข้อควรระวัง: ทำไมคำนวณจากข้อมูลจริงตรง ๆ ไม่ได้</a></li>
+<li><a href="#s7">กลับไปที่กรณี + งานจริง</a></li><li><a href="#s8">ดึงความจำ + ศัพท์</a></li></ol>
+<p class="small"><b>เป้าหมายการเรียนรู้:</b> (1) คำนวณความยืดหยุ่นด้วยวิธีจุดกึ่งกลาง (2) ใช้ความยืดหยุ่นทำนายผลของการเปลี่ยนราคาต่อปริมาณและรายรับ (3) อธิบายปัจจัยที่ทำให้ความยืดหยุ่นสูง/ต่ำ (4) ใช้ความยืดหยุ่นต่อรายได้และไขว้วิเคราะห์ตลาดส่งออก (5) รู้ข้อจำกัดของการคำนวณจากข้อมูลจริง</p>
+<p class="why">ทำไมสำคัญ: ความยืดหยุ่นอยู่เบื้องหลังเกือบทุกคำถามนโยบาย — ภาษีจะเก็บได้เท่าไร ใครแบกภาระภาษี (M3) ภาษีศุลกากรกระทบการค้ามากแค่ไหน (T3) และผู้ส่งออกควรตั้งราคาอย่างไร</p>
+</div>
+
+<h2 id="s1"><span class="ic" aria-hidden="true">📌</span> 1. กรณีเปิด</h2>
+<div class="card case">
+<p>ตลาดสหรัฐฯ ปี 2569: ข้าวหอมมะลิไทยขายราว <b>1,200 ดอลลาร์/ตัน</b> ขณะที่ข้าวหอมของคู่แข่งต่ำกว่า <b>900 ดอลลาร์/ตัน</b> สมาคมผู้ส่งออกข้าวไทยตั้งเป้าส่งออกปี 2569 ที่ <b>7.03 ล้านตัน</b> ลดลง 11% จากปี 2568 และต่ำสุดในรอบ 5 ปี เพราะการแข่งขันรุนแรง</p>
+<p class="src">แหล่ง: สมาคมผู้ส่งออกข้าวไทย อ้างใน PPTV Online (25 ก.พ. 2569) — pptvhd36.com/wealth/economic/269456</p>
+<p>ผู้ส่งออกรายหนึ่งถาม สคต. ลอสแอนเจลิส ว่า <b>“ถ้าเราลดราคาลง 10% เราจะได้รายรับมากขึ้นหรือน้อยลง?”</b></p>
+</div>
+<p><b>ลองเดาก่อน</b> <span class="small">(1–2 นาที · ยังไม่ต้องรู้คำตอบ เดาผิดก็ช่วยให้เรียนได้ดีขึ้น)</span>: คำตอบขึ้นกับอะไร? คุณต้องรู้ข้อมูลอะไรเพิ่มบ้าง?</p>
+<div data-text="predict" data-rows="5"></div>
+<div data-done="s1"></div>
+
+<h2 id="s2"><span class="ic" aria-hidden="true">📘</span> 2. ความยืดหยุ่นของอุปสงค์ต่อราคา <span class="en">(price elasticity of demand, PED)</span></h2>
+<div class="card intuition">
+<p><b>สัญชาตญาณ:</b> บท M1 บอกว่า ราคาขึ้น → คนซื้อน้อยลง แต่ <b>“น้อยลงมากแค่ไหน”</b>? ความยืดหยุ่นตอบคำถามนี้ คือ “ความไว” ของผู้ซื้อต่อราคา</p>
+<p>ลองนึกถึงสองสินค้า: <b>น้ำมันเชื้อเพลิง</b> — ราคาขึ้น 10% คนส่วนใหญ่ยังต้องขับรถไปทำงาน ซื้อน้อยลงนิดเดียว (ไม่ยืดหยุ่น, inelastic) กับ <b>ข้าวหอมยี่ห้อหนึ่ง</b> บนชั้นวางที่มีอีก 5 ยี่ห้อ — ราคาขึ้น 10% ลูกค้าย้ายยี่ห้อทันที (ยืดหยุ่น, elastic)</p>
+<p>เราวัดเป็น <b>ร้อยละ</b> (ไม่ใช่บาทหรือตัน) เพื่อให้เทียบข้ามสินค้าและข้ามสกุลเงินได้ — ทวนบท Q1</p>
+</div>
+<div class="formula">E<sub>d</sub> = ร้อยละการเปลี่ยนแปลงของปริมาณซื้อ ÷ ร้อยละการเปลี่ยนแปลงของราคา = %ΔQ ÷ %ΔP</div>
+<table class="sym"><tr><th>สัญลักษณ์</th><th>ความหมาย</th></tr>
+<tr><td>E<sub>d</sub></td><td>ความยืดหยุ่นของอุปสงค์ต่อราคา — มักเป็นค่าลบ (ราคาขึ้น ปริมาณลด) นักเศรษฐศาสตร์จึงมักพูดถึง “ขนาด” โดยไม่สนเครื่องหมาย</td></tr>
+<tr><td>Δ (เดลต้า)</td><td>“การเปลี่ยนแปลง” เช่น ΔQ = Q ใหม่ − Q เดิม</td></tr>
+<tr><td>|E<sub>d</sub>| &gt; 1</td><td><b>ยืดหยุ่น</b> (elastic): ปริมาณเปลี่ยน <i>มากกว่า</i> ราคา</td></tr>
+<tr><td>|E<sub>d</sub>| &lt; 1</td><td><b>ไม่ยืดหยุ่น</b> (inelastic): ปริมาณเปลี่ยน <i>น้อยกว่า</i> ราคา</td></tr>
+<tr><td>|E<sub>d</sub>| = 1</td><td>ยืดหยุ่นเท่ากับหนึ่ง (unit elastic)</td></tr></table>
+<h3>วิธีจุดกึ่งกลาง <span class="en">(midpoint method)</span> — ทำไมต้องใช้?</h3>
+<div class="card intuition">ถ้าราคาขึ้นจาก 40 เป็น 50 = +25% แต่ลงจาก 50 เป็น 40 = −20% ได้ค่าไม่เท่ากันแล้วแต่ทิศ (กับดักฐานจาก Q1!) วิธีจุดกึ่งกลางใช้ <b>ค่าเฉลี่ยของค่าเดิมกับค่าใหม่เป็นฐาน</b> ได้คำตอบเดียวกันทั้งสองทิศ</div>
+<div class="formula">%ΔQ = (Q<sub>2</sub> − Q<sub>1</sub>) ÷ [(Q<sub>1</sub> + Q<sub>2</sub>) ÷ 2] × 100 &nbsp;&nbsp; (ทำแบบเดียวกันกับ P)</div>
+<div class="card steps"><b>ตัวอย่างแก้ให้ดู (ตัวเลขสมมติ)</b>
+<div class="step">ราคาขึ้นจาก 40 เป็น 50 บาท ปริมาณซื้อลดจาก 100 เป็น 90 หน่วย</div>
+<div class="step">%ΔQ = (90 − 100) ÷ 95 × 100 = <b>−10.53%</b> (ฐาน = (100 + 90) ÷ 2 = 95)</div>
+<div class="step">%ΔP = (50 − 40) ÷ 45 × 100 = <b>+22.22%</b> (ฐาน = 45)</div>
+<div class="step">E<sub>d</sub> = −10.53 ÷ 22.22 = <b>−0.47</b> → |E<sub>d</sub>| &lt; 1 → <b>ไม่ยืดหยุ่น</b></div>
+<div class="step">ตีความ: ราคาขึ้น 1% ปริมาณซื้อลดราว 0.47%</div>
+</div>
+<div data-num="n1"></div>
+<div data-num="n2"></div>
+<div data-num="n3"></div>
+<div data-done="s2"></div>
+
+<h2 id="s3"><span class="ic" aria-hidden="true">📘</span> 3. อะไรทำให้ยืดหยุ่นมาก/น้อย <span class="en">(determinants)</span></h2>
+<table class="sym"><tr><th>ปัจจัย</th><th>ยืดหยุ่นมากขึ้นเมื่อ…</th><th>ตัวอย่าง</th></tr>
+<tr><td>มีสินค้าทดแทนใกล้เคียง</td><td>ทดแทนได้ง่าย</td><td>ข้าวหอมยี่ห้อ A vs ยี่ห้ออื่น</td></tr>
+<tr><td>จำเป็น vs ฟุ่มเฟือย</td><td>เป็นของฟุ่มเฟือย</td><td>ทัวร์ต่างประเทศ vs ยารักษาโรค</td></tr>
+<tr><td>สัดส่วนในงบประมาณ</td><td>เป็นสัดส่วนใหญ่ของรายจ่าย</td><td>รถยนต์ vs เกลือ</td></tr>
+<tr><td>ระยะเวลา</td><td>ระยะยาว (มีเวลาปรับตัว)</td><td>น้ำมัน: ระยะสั้นแทบไม่ลด ระยะยาวเปลี่ยนรถ/ย้ายบ้าน</td></tr>
+<tr><td>นิยามตลาด</td><td>นิยามแคบ</td><td>“ข้าวหอมมะลิไทย” ยืดหยุ่นกว่า “ข้าว” โดยรวม</td></tr></table>
+<div class="card"><b>หลักฐานจริง: น้ำมันเบนซิน</b> — meta-analysis งานวิจัยทั่วโลกพบว่า หลังแก้ไขอคติการตีพิมพ์ (publication bias) ความยืดหยุ่นของอุปสงค์น้ำมันเบนซินต่อราคาเฉลี่ยประมาณ <b>−0.09 ในระยะสั้น</b> และ <b>−0.31 ในระยะยาว</b> — ไม่ยืดหยุ่นมาก และยืดหยุ่นขึ้นเมื่อมีเวลาปรับตัว
+<p class="src">Havranek, Irsova &amp; Janda (2012), “Demand for gasoline is more price-inelastic than commonly thought,” <i>Energy Economics</i> 34(1): 201–207. ⚠️ เป็นค่าเฉลี่ยจากหลายประเทศ ไม่ใช่ค่าของไทยโดยเฉพาะ</p></div>
+<div data-mcq="m1"></div>
+<div data-mcq="m2"></div>
+<div data-done="s3"></div>
+
+<h2 id="s4"><span class="ic" aria-hidden="true">📘</span> 4. ความยืดหยุ่นกับรายรับ <span class="en">(total revenue test)</span></h2>
+<div class="card intuition">
+<p><b>สัญชาตญาณ:</b> รายรับ = ราคา × ปริมาณ เมื่อลดราคา มีสองแรงสู้กัน: ได้เงินต่อหน่วย <i>น้อยลง</i> แต่ขายได้ <i>มากขึ้น</i> แรงไหนชนะขึ้นกับความยืดหยุ่น</p>
+</div>
+<table class="sym"><tr><th></th><th>ลดราคา</th><th>ขึ้นราคา</th></tr>
+<tr><td><b>ยืดหยุ่น</b> |E|&gt;1</td><td>รายรับ ↑</td><td>รายรับ ↓</td></tr>
+<tr><td><b>ไม่ยืดหยุ่น</b> |E|&lt;1</td><td>รายรับ ↓</td><td>รายรับ ↑</td></tr>
+<tr><td>|E| = 1</td><td>รายรับไม่เปลี่ยน</td><td>รายรับไม่เปลี่ยน</td></tr></table>
+<div class="formula">%Δรายรับ ≈ %ΔP + %ΔQ &nbsp;&nbsp; (ค่าที่แม่นยำ: (1 + %ΔP) × (1 + %ΔQ) − 1)</div>
+<div class="sim" id="sim-el">
+<b>เครื่องจำลอง: ความยืดหยุ่นเปลี่ยนไปตามจุดบนเส้นอุปสงค์</b> <span class="small">อุปสงค์ Q = 100 − 2P · ลากแถบราคา ดูพื้นที่รายรับ (สี่เหลี่ยม) และค่า E</span>
+<svg viewBox="0 0 600 320" id="el-svg" role="img" aria-label="กราฟความยืดหยุ่นและรายรับ"></svg>
+<div class="ctrl"><label>ราคา P <input type="range" id="el-p" min="2" max="48" value="10"> <b id="el-pv"></b></label></div>
+<div id="el-out"></div>
+</div>
+<script>
+(function(){
+  var S=document.getElementById('el-svg'), R=document.getElementById('el-p'), W=600,H=320,L=55,Rr=20,T=15,B=40;
+  function X(q){return L+(W-L-Rr)*q/100;} function Y(p){return H-B-(H-B-T)*p/50;}
+  function draw(){
+    var P=+R.value, Q=100-2*P, E=-2*P/Q, TR=P*Q;
+    var s='<line x1="'+L+'" y1="'+(H-B)+'" x2="'+(W-Rr)+'" y2="'+(H-B)+'" stroke="#888"/><line x1="'+L+'" y1="'+T+'" x2="'+L+'" y2="'+(H-B)+'" stroke="#888"/>';
+    s+='<text x="'+(W-Rr)+'" y="'+(H-10)+'" text-anchor="end" font-size="12" fill="#555">ปริมาณ (Q)</text><text x="12" y="'+(T+10)+'" font-size="12" fill="#555">ราคา (P)</text>';
+    s+='<rect x="'+L+'" y="'+Y(P)+'" width="'+(X(Q)-L)+'" height="'+(H-B-Y(P))+'" fill="#2e7d32" opacity=".18"/>';
+    s+='<line x1="'+X(0)+'" y1="'+Y(50)+'" x2="'+X(100)+'" y2="'+Y(0)+'" stroke="#1f5f8b" stroke-width="3"/>';
+    s+='<text x="'+X(8)+'" y="'+Y(44)+'" font-size="12" fill="#1f5f8b">ช่วงยืดหยุ่น |E|&gt;1</text><text x="'+X(62)+'" y="'+Y(14)+'" font-size="12" fill="#1f5f8b">ช่วงไม่ยืดหยุ่น |E|&lt;1</text>';
+    s+='<circle cx="'+X(50)+'" cy="'+Y(25)+'" r="4" fill="#b5651d"/><text x="'+(X(50)+8)+'" y="'+(Y(25)-6)+'" font-size="11" fill="#b5651d">|E|=1 (รายรับสูงสุด)</text>';
+    s+='<circle cx="'+X(Q)+'" cy="'+Y(P)+'" r="6" fill="#2e7d32"/>';
+    s+='<text x="'+(L+6)+'" y="'+(H-B-8)+'" font-size="12" fill="#2e7d32">รายรับ = '+P+' × '+Q+' = '+TR+'</text>';
+    S.innerHTML=s; document.getElementById('el-pv').textContent=P;
+    var kind=Math.abs(E)>1.0001?'ยืดหยุ่น → ลดราคาเล็กน้อยจะเพิ่มรายรับ':Math.abs(E)<0.9999?'ไม่ยืดหยุ่น → ขึ้นราคาเล็กน้อยจะเพิ่มรายรับ':'ยืดหยุ่นเท่ากับหนึ่ง → รายรับสูงสุดแล้ว';
+    document.getElementById('el-out').innerHTML='ที่ P = '+P+': Q = '+Q+' · E = −2P/Q = <b>'+E.toFixed(2)+'</b> · '+kind;
+  }
+  R.oninput=draw; draw();
+})();
+</script>
+<p class="small"><b>สังเกต:</b> บนเส้นอุปสงค์เส้นตรงเส้นเดียว ความยืดหยุ่น <i>ไม่คงที่</i> — ราคาสูง (บนซ้าย) ยืดหยุ่น ราคาต่ำ (ล่างขวา) ไม่ยืดหยุ่น ความชันเท่ากันตลอด แต่ความยืดหยุ่นไม่เท่า เพราะความยืดหยุ่นวัดเป็น <i>ร้อยละ</i> (สูตรจุด: E = (ΔQ/ΔP) × (P/Q) = −2 × P/Q)</p>
+<div data-num="n4"></div>
+<div data-mcq="m3"></div>
+<div data-done="s4"></div>
+
+<h2 id="s5"><span class="ic" aria-hidden="true">📘</span> 5. ความยืดหยุ่นแบบอื่น <span class="en">(income, cross-price, supply)</span></h2>
+<table class="sym"><tr><th>ชนิด</th><th>สูตร</th><th>ตีความ</th><th>ใช้ในงานการค้า</th></tr>
+<tr><td>ต่อรายได้ (income elasticity)</td><td>%ΔQ ÷ %Δรายได้</td><td>&gt;1 สินค้าฟุ่มเฟือย · 0–1 สินค้าจำเป็น · &lt;0 สินค้าด้อย (inferior)</td><td>ถ้ารายได้ชนชั้นกลางในตลาดเป้าหมายโต สินค้าใดของไทยจะได้ประโยชน์มากสุด</td></tr>
+<tr><td>ไขว้ (cross-price)</td><td>%ΔQ<sub>A</sub> ÷ %ΔP<sub>B</sub></td><td>&gt;0 ทดแทนกัน · &lt;0 ใช้ประกอบกัน</td><td>ข้าวเวียดนามขึ้นราคา ข้าวไทยได้อานิสงส์แค่ไหน</td></tr>
+<tr><td>อุปทานต่อราคา (price elasticity of supply)</td><td>%ΔQ<sub>s</sub> ÷ %ΔP</td><td>สูงเมื่อขยายการผลิตได้เร็ว</td><td>ทุเรียนต้องรอต้นโตหลายปี → อุปทานระยะสั้นไม่ยืดหยุ่น</td></tr></table>
+<div data-num="n5"></div>
+<div data-mcq="m4"></div>
+<div data-done="s5"></div>
+
+<h2 id="s6"><span class="ic" aria-hidden="true">📘</span> 6. ข้อควรระวัง: ทำไมคำนวณจากข้อมูลจริงตรง ๆ ไม่ได้ <span class="en">(identification)</span></h2>
+<div class="card intuition">
+<p>ลองคิด: ปี 2568 ราคาข้าวไทยลดลงมาก (บท M1) และปริมาณส่งออกก็ลดลง (สมาคมผู้ส่งออกข้าวไทยรายงานราว 7.9 ล้านตัน) ถ้าเอามาหารกันตรง ๆ จะได้ “ความยืดหยุ่น” เป็นบวก — ราวกับว่าราคาลดแล้วคนซื้อน้อยลง! ผิดตรงไหน?</p>
+<p><b>คำตอบ:</b> ในปีนั้น <b>เส้นอุปสงค์เลื่อน</b> (อินโดนีเซียหยุดซื้อ) และ <b>เส้นอุปทานโลกเลื่อน</b> (อินเดียกลับมา) จุดที่เราเห็นเป็นจุดดุลยภาพบนเส้นคนละเส้น ไม่ใช่การเคลื่อนที่บนเส้นอุปสงค์เดียว ความยืดหยุ่นที่ถูกต้องต้องวัดการเคลื่อนที่บน <i>เส้นเดียวกัน</i> โดยถือปัจจัยอื่นคงที่</p>
+<p>นักเศรษฐศาสตร์จึงใช้วิธีทางสถิติ (regression + ตัวแปรที่เลื่อนเฉพาะเส้นใดเส้นหนึ่ง) ซึ่งจะเรียนระดับสัญชาตญาณในบท Q4 ในงานจริง <b>ให้ใช้ค่าความยืดหยุ่นจากงานวิจัยที่ตีพิมพ์</b> พร้อมอ้างอิง ไม่คำนวณเองจากข้อมูลสองปี</p>
+</div>
+<div data-mcq="m5"></div>
+<div data-done="s6"></div>
+
+<div class="gl">
+<p><b>⚖️ ใครได้ ใครเสีย: ขึ้นภาษีน้ำมันซึ่งอุปสงค์ยืดหยุ่นน้อย</b></p>
+<table><tr><th>กลุ่ม</th><th>ได้</th><th>เสีย / เสี่ยง</th></tr><tr><td>รัฐบาล</td><td>รายได้ภาษีเพิ่มเพราะปริมาณลดลงน้อย</td><td>แรงต้านทางการเมือง</td></tr><tr><td>ผู้ใช้รถที่ไม่มีทางเลือก (เช่น ต่างจังหวัด)</td><td>-</td><td>แบกภาระเกือบเต็ม</td></tr><tr><td>ผู้ใช้ขนส่งสาธารณะ</td><td>อาจได้ประโยชน์ถ้านำรายได้ไปพัฒนาระบบ</td><td>ค่าโดยสารอาจขึ้นตามต้นทุน</td></tr><tr><td>สิ่งแวดล้อม</td><td>การใช้ลดลงบ้าง</td><td>ผลน้อยในระยะสั้นเพราะยืดหยุ่นต่ำ</td></tr></table></div>
+<div class="persp">
+<dl>
+<dt>🏛️ รัฐ</dt><dd>สศค. และกรมสรรพสามิตใช้ความยืดหยุ่นประมาณการรายได้ภาษี กระทรวงพาณิชย์ใช้ประเมินผลของการเปลี่ยนราคาสินค้าควบคุม</dd>
+<dt>🏭 ผู้ประกอบการ / ประชาชน</dt><dd>ผู้ผลิตใช้ความยืดหยุ่นตั้งราคาและวางแผนโปรโมชั่น ผู้ส่งออกต้องรู้ว่าผู้ซื้อต่างประเทศอ่อนไหวต่อราคาแค่ไหน</dd>
+<dt>🌐 องค์การระหว่างประเทศ / ภาคประชาสังคม</dt><dd>ธนาคารโลกและ IMF ใช้ความยืดหยุ่นประเมินผลของภาษีและการอุดหนุนพลังงาน นักวิจัยรวบรวมค่าความยืดหยุ่นจากหลายประเทศด้วยการวิเคราะห์อภิมาน</dd>
+</dl></div>
+<h2 id="s7"><span class="ic" aria-hidden="true">💼</span> 7. กลับไปที่กรณี + งานจริง</h2>
+<div class="card case">
+<p><b>งาน:</b> เขียนคำตอบถึงผู้ส่งออก (ไม่เกิน 8 บรรทัด) ว่า “ลดราคา 10% ดีไหม?” โดย (1) อธิบายว่าคำตอบขึ้นกับความยืดหยุ่นอย่างไร พร้อมตัวเลขตัวอย่าง 2 กรณี (|E| = 0.5 และ |E| = 2) (2) บอกว่าลักษณะของข้าวหอมมะลิไทยในตลาดสหรัฐฯ น่าจะทำให้ความยืดหยุ่นสูงหรือต่ำ เพราะอะไร (3) เสนอทางเลือกอื่นนอกจากลดราคา</p>
+</div>
+<div data-text="task1" data-min="200" data-reveal="model1" data-rows="12"></div>
+<ul data-rubric="r1" class="rubric">
+<li>คำนวณรายรับทั้งสองกรณีถูก (|E|=0.5 → รายรับ ≈ −5.5%; |E|=2 → ≈ +8%)</li>
+<li>เชื่อมกับปัจจัยกำหนดความยืดหยุ่น (สินค้าทดแทน แบรนด์ กลุ่มลูกค้า)</li>
+<li>ยอมรับความไม่แน่นอน: ไม่มีค่าความยืดหยุ่นที่วัดได้จริงสำหรับตลาดนี้ เสนอวิธีหาข้อมูล</li>
+<li>เสนอทางเลือกที่ไม่ใช่ราคา (สร้างความแตกต่าง, ตลาดกลุ่มเฉพาะ, คุณภาพ/มาตรฐาน)</li>
+<li>ภาษาเข้าใจง่ายสำหรับผู้ประกอบการ</li></ul>
+<div id="model1" data-reveal-body>
+<div class="card"><b>คำตอบตัวอย่าง</b>
+<p><b>สรุป:</b> การลดราคา 10% จะเพิ่มรายรับก็ต่อเมื่อลูกค้า “ไวต่อราคา” มาก (ยืดหยุ่น) เท่านั้น</p>
+<ul><li>ถ้า |E| = 0.5: ปริมาณขายเพิ่ม ~5% → รายรับ = 0.90 × 1.05 − 1 ≈ <b>−5.5%</b> (ขาดทุนรายรับ)</li>
+<li>ถ้า |E| = 2: ปริมาณขายเพิ่ม ~20% → รายรับ = 0.90 × 1.20 − 1 = <b>+8%</b></li></ul>
+<p><b>ข้าวหอมมะลิไทยในสหรัฐฯ:</b> ลูกค้าหลักที่ซื้อเพราะกลิ่นและคุณภาพ (เช่น ชุมชนเอเชีย ร้านอาหารไทย) มักภักดีต่อแบรนด์ → ไม่ค่อยยืดหยุ่น การลดราคาอาจเสียรายรับและลดภาพลักษณ์พรีเมียม แต่ลูกค้าทั่วไปที่เทียบกับข้าวหอมคู่แข่งราคา &lt; 900 ดอลลาร์ อาจยืดหยุ่นกว่า เราไม่มีค่าความยืดหยุ่นที่วัดจริงสำหรับกลุ่มนี้ จึงควรทดลองโปรโมชันเฉพาะบางช่องทางและวัดผลก่อน</p>
+<p><b>ทางเลือก:</b> ตอกย้ำความแตกต่าง (มาตรฐานหอมมะลิ, ตรารับรอง), เจาะกลุ่มที่ยอมจ่ายสูง, ออกสินค้าขนาด/เกรดใหม่สำหรับกลุ่มที่ไวต่อราคา แทนการลดราคาทั้งหมด — สคต. ช่วยหาข้อมูลผู้ซื้อและจัดงานโปรโมตได้</p>
+</div></div>
+<div data-done="s7"></div>
+
+<h2 id="s8"><span class="ic" aria-hidden="true">🧠</span> 8. ดึงความจำ + ศัพท์</h2>
+<div id="cards"></div>
+<h3>ศัพท์ไทย–อังกฤษ</h3>
+<table class="terms vocab"><tr><th>ไทย</th><th>English</th><th>ใช้ในประโยค / หมายเหตุ</th></tr><tr><td>ความยืดหยุ่นของอุปสงค์ต่อราคา</td><td>price elasticity of demand</td><td class="small">Demand for fuel is price-inelastic in the short run.</td></tr><tr><td>ยืดหยุ่น / ไม่ยืดหยุ่น</td><td>elastic / inelastic</td><td class="small"></td></tr><tr><td>วิธีจุดกึ่งกลาง</td><td>midpoint method</td><td class="small"></td></tr><tr><td>รายรับรวม</td><td>total revenue</td><td class="small">A price cut raises total revenue only if demand is elastic.</td></tr><tr><td>ความยืดหยุ่นต่อรายได้</td><td>income elasticity of demand</td><td class="small">Premium fruit has an income elasticity above one.</td></tr><tr><td>ความยืดหยุ่นไขว้</td><td>cross-price elasticity</td><td class="small"></td></tr><tr><td>ความยืดหยุ่นของอุปทาน</td><td>price elasticity of supply</td><td class="small"></td></tr><tr><td>สินค้าฟุ่มเฟือย / จำเป็น / ด้อย</td><td>luxury / necessity / inferior good</td><td class="small"></td></tr><tr><td>อคติการตีพิมพ์</td><td>publication bias</td><td class="small">Estimates were exaggerated by publication bias.</td></tr><tr><td>การสร้างความแตกต่างของสินค้า</td><td>product differentiation</td><td class="small">Differentiation makes demand less price-sensitive.</td></tr><tr><td>ความไวต่อราคา</td><td>price sensitivity</td><td class="small">How price-sensitive are your buyers?</td></tr></table>
+<div class="more"><p><b>📺 สื่อเสริม (ไม่บังคับ)</b></p><ul>
+<li><b>CORE Econ</b> (core-econ.org) หนังสือ <i>The Economy</i> ฟรี บทความยืดหยุ่นและราคา</li><li><b>IMF Online Learning</b> (imf.org/en/Capacity-Development/Training) คอร์สฟรีด้านเศรษฐศาสตร์มหภาคและสถิติ</li><li><b>Khan Academy</b> หมวด Elasticity (ภาษาอังกฤษ ฟรี)</li></ul></div>
+<h3>แหล่งข้อมูลของบทนี้</h3>
+<ul class="src">
+<li>สมาคมผู้ส่งออกข้าวไทย ผ่าน PPTV Online (25 ก.พ. 2569): เป้าส่งออกปี 2569, ราคาข้าวหอมมะลิในสหรัฐฯ</li>
+<li>Havranek, T., Irsova, Z. &amp; Janda, K. (2012). <i>Energy Economics</i> 34(1): 201–207.</li>
+<li>อ่านเพิ่ม: OpenStax, <i>Principles of Economics</i> 3e, บทที่ 5 (Elasticity) — ฟรี</li>
+</ul>
+<div data-done="s8"></div>
+<p><a href="index.html">← กลับหน้าหลัก</a> · บทถัดไปที่แนะนำ: <b>Q2 สถิติเชิงพรรณนา</b> หรือบทอื่นที่ขึ้นป้าย "พร้อมเรียน"</p>
+</main>
+<script>var U={"id": "M2", "title": "M2 ความยืดหยุ่น", "mcq": {"m1": {"q": "สินค้าใดน่าจะมีความยืดหยุ่นของอุปสงค์ต่อราคาสูงที่สุด?", "opts": ["ข้าวโดยรวมในประเทศหนึ่ง", "ข้าวหอมยี่ห้อหนึ่งในซูเปอร์มาร์เก็ตที่มีหลายยี่ห้อ", "ยารักษาโรคเรื้อรัง", "เกลือ"], "ans": 1, "ex": "นิยามตลาดแคบ + มีสินค้าทดแทนใกล้เคียงมาก → ยืดหยุ่นสูง"}, "m2": {"q": "ทำไมความยืดหยุ่นของอุปสงค์น้ำมันระยะยาว (−0.31) สูงกว่าระยะสั้น (−0.09)?", "opts": ["ระยะยาวคนรวยขึ้น", "ระยะยาวมีเวลาปรับตัว เช่น เปลี่ยนรถประหยัดน้ำมัน ใช้ขนส่งสาธารณะ", "ระยะยาวน้ำมันถูกลง", "ข้อมูลระยะยาวผิดพลาด"], "ans": 1, "ex": "ยิ่งมีเวลา ยิ่งหาทางเลือกได้มาก → ยืดหยุ่นขึ้น (Havranek et al., 2012)"}, "m3": {"q": "รัฐบาลต้องการหารายได้ภาษีโดยให้กระทบปริมาณการบริโภคน้อยที่สุด ควรเก็บภาษีสินค้าแบบใด?", "opts": ["อุปสงค์ยืดหยุ่นสูง", "อุปสงค์ไม่ยืดหยุ่น", "สินค้าที่มีสินค้าทดแทนมาก", "สินค้าฟุ่มเฟือยที่ยืดหยุ่นสูง"], "ans": 1, "ex": "อุปสงค์ไม่ยืดหยุ่น → ราคาขึ้นจากภาษีแต่ปริมาณลดน้อย ฐานภาษีจึงไม่หดมาก (จะเรียนต่อเรื่องผู้รับภาระภาษีใน M3) — แต่ต้องคิดเรื่องความเป็นธรรมด้วย เพราะของจำเป็นกระทบคนรายได้น้อย"}, "m4": {"q": "ราคากาแฟสูงขึ้น และความต้องการซื้อนมข้นหวานลดลง ความยืดหยุ่นไขว้ (นมข้น ต่อราคากาแฟ) เป็น…", "opts": ["บวก — ทดแทนกัน", "ลบ — ใช้ประกอบกัน", "ศูนย์", "มากกว่า 1 เสมอ"], "ans": 1, "ex": "ราคา B ขึ้น → ปริมาณ A ลด → ค่าลบ = สินค้าประกอบกัน (complements)"}, "m5": {"q": "นักศึกษาฝึกงานนำราคาและปริมาณส่งออกข้าวปี 2567 กับ 2568 มาหารกันเพื่อหา 'ความยืดหยุ่น' ปัญหาหลักคืออะไร?", "opts": ["ควรใช้ข้อมูลรายเดือนแทน", "ทั้งเส้นอุปสงค์และอุปทานเลื่อนในช่วงนั้น จุดที่เห็นจึงไม่ใช่การเคลื่อนที่บนเส้นอุปสงค์เดียว", "ควรใช้ค่าเงินบาทแทนดอลลาร์", "ไม่มีปัญหา คำนวณได้เลย"], "ans": 1, "ex": "ความยืดหยุ่นต้องวัดบนเส้นเดียวกันโดยปัจจัยอื่นคงที่ เมื่อหลายปัจจัยเปลี่ยนพร้อมกัน ต้องใช้วิธีทางสถิติ หรือใช้ค่าจากงานวิจัย", "why": {"0": "ข้อมูลถี่ขึ้นไม่แก้ปัญหาที่เส้นเลื่อน"}}}, "num": {"n1": {"q": "A (สูตรง่าย) ราคาขึ้น 10% ปริมาณซื้อลดลง 5% ความยืดหยุ่น E<sub>d</sub> = %ΔQ ÷ %ΔP = (−5) ÷ 10 = ?", "ans": -0.5, "tol": 0.01, "unit": "", "hints": ["−5 ÷ 10"], "sol": "E<sub>d</sub> = −5 ÷ 10 = <b>−0.5</b> → ไม่ยืดหยุ่น", "traps": [{"v": 0.5, "msg": "ขนาดถูกแล้ว แต่ปริมาณลดลง จึงเป็นค่าลบ (−0.5)"}, {"v": -2, "msg": "กลับเศษส่วน: ต้องเป็น %ΔQ ÷ %ΔP (ปริมาณอยู่ข้างบน)"}]}, "n2": {"q": "B (จุดกึ่งกลาง) ราคาขึ้นจาก 20 เป็น 25 ปริมาณลดจาก 200 เป็น 150 ความยืดหยุ่น = ? (ทศนิยม 2 ตำแหน่ง)", "ans": -1.29, "tol": 0.02, "unit": "", "hints": ["%ΔQ = (150 − 200) ÷ 175 × 100 = −28.57%", "%ΔP = (25 − 20) ÷ 22.5 × 100 = 22.22%"], "sol": "%ΔQ = −50 ÷ 175 = −28.57% · %ΔP = 5 ÷ 22.5 = 22.22% · E = −28.57 ÷ 22.22 ≈ <b>−1.29</b> → ยืดหยุ่น", "traps": [{"v": -1, "msg": "คุณใช้ฐานเดิม (200 และ 20) — โจทย์ให้ใช้วิธีจุดกึ่งกลาง ฐาน = ค่าเฉลี่ย"}]}, "n3": {"q": "C (ใช้ทำนาย) ความยืดหยุ่นของอุปสงค์น้ำมันระยะยาว ≈ −0.3 ถ้าราคาสูงขึ้น 20% ปริมาณใช้น้ำมันระยะยาวจะเปลี่ยนไปประมาณกี่ %?", "ans": -6, "tol": 0.05, "unit": "%", "hints": ["%ΔQ = E × %ΔP"], "sol": "%ΔQ = −0.3 × 20 = <b>−6%</b> — ราคาขึ้นมาก แต่ปริมาณลดไม่มาก เพราะไม่ยืดหยุ่น"}, "n4": {"q": "ผู้ส่งออกลดราคาจาก 100 เป็น 90 (−10%) และความยืดหยุ่น = −2 (ปริมาณจึงเพิ่ม 20%) รายรับเปลี่ยนกี่ %? (ใช้ค่าแม่นยำ)", "ans": 8, "tol": 0.05, "unit": "%", "hints": ["รายรับใหม่ ÷ เดิม = 0.90 × 1.20", "1.08 − 1"], "sol": "0.90 × 1.20 − 1 = 0.08 → <b>+8%</b> (ยืดหยุ่น → ลดราคาแล้วรายรับเพิ่ม)", "traps": [{"v": 10, "msg": "นั่นคือการประมาณ −10 + 20 = 10 ค่าแม่นยำต้องคูณ 0.90 × 1.20"}]}, "n5": {"q": "รายได้ครัวเรือนในตลาดเป้าหมายเพิ่ม 4% และการนำเข้าผลไม้พรีเมียมจากไทยเพิ่ม 6% (ปัจจัยอื่นคงที่) ความยืดหยุ่นต่อรายได้ = ?", "ans": 1.5, "tol": 0.01, "unit": "", "hints": ["%ΔQ ÷ %Δรายได้"], "sol": "6 ÷ 4 = <b>1.5</b> &gt; 1 → สินค้าฟุ่มเฟือย (luxury) — ได้ประโยชน์มากเมื่อเศรษฐกิจตลาดนั้นโต"}}, "cards": [{"id": "M2-c1", "q": "นิยามและสูตรความยืดหยุ่นของอุปสงค์ต่อราคา", "a": "ความไวของปริมาณซื้อต่อราคา: E<sub>d</sub> = %ΔQ ÷ %ΔP (มักติดลบ)", "unit": "M2"}, {"id": "M2-c2", "q": "ยืดหยุ่น vs ไม่ยืดหยุ่น ดูจากอะไร?", "a": "|E| > 1 ยืดหยุ่น (ปริมาณเปลี่ยนมากกว่าราคา) · |E| < 1 ไม่ยืดหยุ่น", "unit": "M2"}, {"id": "M2-c3", "q": "ทำไมใช้วิธีจุดกึ่งกลาง (midpoint)?", "a": "ใช้ค่าเฉลี่ยเป็นฐาน ได้ค่าเดียวกันไม่ว่าราคาขึ้นหรือลง (แก้กับดักฐาน)", "unit": "M2"}, {"id": "M2-c4", "q": "ปัจจัยกำหนดความยืดหยุ่น 5 ข้อ", "a": "สินค้าทดแทน, จำเป็น/ฟุ่มเฟือย, สัดส่วนในงบ, ระยะเวลา, นิยามตลาด (แคบ = ยืดหยุ่นกว่า)", "unit": "M2"}, {"id": "M2-c5", "q": "Total revenue test: ลดราคาแล้วรายรับเพิ่มเมื่อไร?", "a": "เมื่ออุปสงค์ยืดหยุ่น (|E| > 1) · ถ้าไม่ยืดหยุ่น ลดราคาแล้วรายรับลด", "unit": "M2"}, {"id": "M2-c6", "q": "ความยืดหยุ่นของอุปสงค์น้ำมันเบนซิน ระยะสั้น/ยาว (meta-analysis)?", "a": "≈ −0.09 ระยะสั้น, −0.31 ระยะยาว (Havranek et al. 2012)", "unit": "M2"}, {"id": "M2-c7", "q": "ความยืดหยุ่นต่อรายได้: ค่าเท่าไรคือสินค้าฟุ่มเฟือย/จำเป็น/ด้อย?", "a": ">1 ฟุ่มเฟือย · 0–1 จำเป็น · <0 สินค้าด้อย (inferior)", "unit": "M2"}, {"id": "M2-c8", "q": "ความยืดหยุ่นไขว้เป็นบวก/ลบ หมายถึงอะไร?", "a": "บวก = สินค้าทดแทน · ลบ = สินค้าประกอบกัน", "unit": "M2"}, {"id": "M2-c9", "q": "ทำไมเส้นอุปสงค์เส้นตรงมีความยืดหยุ่นไม่เท่ากันทุกจุด?", "a": "ความยืดหยุ่นวัดเป็น % (E = ความชัน × P/Q) ราคาสูง-ปริมาณน้อยจึงยืดหยุ่นกว่า", "unit": "M2"}, {"id": "M2-c10", "q": "ทำไมหารราคากับปริมาณจากข้อมูลสองปีไม่ได้ความยืดหยุ่นที่ถูก?", "a": "เส้นอุปสงค์/อุปทานเลื่อนในช่วงนั้น จุดที่เห็นไม่ได้อยู่บนเส้นเดียวกัน (ปัญหา identification)", "unit": "M2"}], "cando": "ใช้ความยืดหยุ่นตอบคำถาม \"ลดราคาแล้วรายรับเพิ่มไหม\" และรู้ว่าทำไมคำนวณจากข้อมูลสองปีตรง ๆ ไม่ได้"};U.pre={"M1": {"file": "M1-supply-demand.html", "secs": 7, "nq": 9, "nc": 10, "cardIds": ["M1-c1", "M1-c2", "M1-c3", "M1-c4", "M1-c5", "M1-c6", "M1-c7", "M1-c8", "M1-c9", "M1-c10"]}};ETC.initUnit(U);</script>
+</body></html>
