@@ -205,7 +205,7 @@ table.recap tr.grp td{background:var(--line);font-weight:700;font-size:.85rem}
   header.top{padding:.35rem .6rem;gap:.4rem}
   header.top button,header.top label.btn{padding:.3rem .55rem;min-height:36px}
   #btn-more{display:inline-block}
-  header.top:not(.open) > button:not(#btn-more),header.top:not(.open) > label.btn,
+  header.top:not(.open) > button:not(#btn-more):not(#btn-calc),header.top:not(.open) > label.btn,
   header.top:not(.open) .tools > :not(#btn-step){display:none}
   header.top.open .tools,header.top.open > button,header.top.open > label.btn{display:inline-flex;flex-wrap:wrap;gap:.4rem}
   body.stepmode .stepnav{gap:.45rem;padding:.5rem .6rem}
@@ -330,6 +330,20 @@ body.dark svg text[data-dk],body.dark svg text[data-dk] tspan{fill:var(--ink)}
 .zhord .zo-w:disabled{opacity:.25}
 .zhdlg.zread .zd-lines{list-style:none;padding-left:0}.zhdlg.zread .zd-l{display:block}
 .zhdlg .zd-st{position:sticky;top:64px;z-index:1;background:var(--card);padding:.1rem 0}
+
+.qrbox{text-align:center;background:#fff;color:#333;padding:.6rem;border-radius:10px;margin:.5rem 0}.qrbox svg{width:min(220px,70vw);height:auto}
+.cprog{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:-.1rem 0 .2rem}.cpbar{flex:1 1 120px;max-width:260px;height:8px;border-radius:4px;background:var(--line,#ddd);overflow:hidden}.cpbar i{display:block;height:100%;background:#2E7D5B;border-radius:4px}
+/* D69 calculator */
+.calc{position:fixed;right:12px;bottom:12px;z-index:150;width:min(340px,calc(100vw - 24px));background:var(--card,#fff);color:var(--ink);border:1px solid var(--line,#ccd);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.25);padding:.6rem .7rem}
+.calc[hidden]{display:none}
+.calc-h{display:flex;align-items:baseline;gap:.4rem;flex-wrap:wrap}.calc-h .small{flex:1 1 auto;color:var(--muted)}.calc-x{padding:.1rem .5rem}
+.calc-in{width:100%;box-sizing:border-box;font:1.15rem/1.4 ui-monospace,Menlo,Consolas,monospace;padding:.4rem .5rem;margin:.4rem 0 .2rem;border-radius:8px;border:1px solid var(--line,#ccd);background:var(--bg,#fff);color:var(--ink)}
+.calc-out{min-height:1.6rem;font:600 1.25rem ui-monospace,Menlo,Consolas,monospace;text-align:right}.calc-out.no{font-size:.85rem;font-weight:400;color:var(--muted)}.calc-out.ok{color:#2E7D5B}
+.calc-k{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:.3rem 0}.calc-k button{padding:.35rem 0;margin:0;min-width:0;font-size:.95rem}
+.calc-hist{list-style:none;padding:0;margin:.2rem 0;max-height:9.5rem;overflow:auto;font:.85rem ui-monospace,Menlo,Consolas,monospace}.calc-hist li{padding:.15rem .2rem;border-bottom:1px dashed var(--line,#dde);cursor:pointer;display:flex;gap:.3rem;justify-content:flex-end;flex-wrap:wrap}.calc-hist li span{flex:1 1 auto;color:var(--muted);word-break:break-all}
+.calc-tip{margin:.2rem 0 0;color:var(--muted);font-size:.75rem}
+#btn-calc.on{outline:2px solid #2E7D5B}
+@media (max-width:600px){.calc{left:0;right:0;bottom:0;width:auto;border-radius:14px 14px 0 0;max-height:70vh;overflow:auto}.calc-hist{max-height:5.5rem}}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#005A8C"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js")</script></head>
 <body>
 <script>/* Econ-Trade Course common runtime. Offline, no dependencies. */
@@ -544,7 +558,9 @@ var ETC = (function(){
   var SC_UNITS = {A: 'R1,Q1,M0,M1,M2,Q2,MA1,M3,MA2,T1,D1,D11,D14,M4,M5,M6,D15,F4,F5,PF1,PF2,B1,B6,B7,PF3,PF4,PF5,PF6,PF7,PF8,MA3,D12,MA4,F6,MA5,MA6,Q3,Q4,Q5,T2,T3,T4,G2,G4,G5,T5,F1,F2,F3,T6,T7,T11,T12,T8,K1,K2,K3,K4,D13,T9,T10,D2,D10,D3,D4,B2,G1,G3,D5,D6,D7,B3,B4,D8,D9,B5,C1,P1,P2,P3,P4,MA7,Q6,X1,X2,X3,X4'.split(',')};
   SC_UNITS.B = SC_UNITS.A.concat('MK1,MK2,MK3,MK4,MK5,MK6,B8,F7,PF9'.split(','));   // D58: marketing track + B8 + F7 + PF9 appended
   SC_UNITS.C = SC_UNITS.B.concat('ZH1,ZH2,ZH3,ZH4,ZH5,ZH6,ZH7'.split(','));   // D63: Chinese track appended
-  var SC_CUR = 'C', B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  SC_UNITS.D = SC_UNITS.C.concat(['Q7','Q8']);   // D70: mental maths + logs/vectors/matrices
+  var WEB = 'https://junerlnw-hub.github.io/Econ-trade-course/';   // D69: online copy, target of import links/QR
+  var SC_CUR = 'D', B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
   function lvl(p){ return p >= 0.9 ? 4 : p >= 0.8 ? 3 : p >= 0.5 ? 2 : p > 0 ? 1 : 0; }
   function scCheck(body){ var c = 0; for (var i = 0; i < body.length; i++) c = (c * 7 + B32.indexOf(body[i]) + i) % 32; return B32[c]; }
   function makeShort(built){
@@ -575,10 +591,22 @@ var ETC = (function(){
         ['ไปหน้าหลัก', function(){ location.href = 'index.html'; }], ['ปิด', null]]);
       return;
     }
-    var code = groupCode(makeShort(built));
-    var ta = codeBox(true); ta.rows = 2; ta.style.fontSize = '1.1rem'; ta.value = code;
+    var raw = makeShort(built), code = groupCode(raw), link = WEB + 'index.html#sc=' + raw;
+    // D69: one link / QR carries the short code; opening it on another device asks, then imports
+    var wrap = document.createElement('div');
+    var ta = codeBox(true); ta.rows = 2; ta.style.fontSize = '1.1rem'; ta.value = code; wrap.appendChild(ta);
+    if (window.qrcode) { try {
+      var q = qrcode(0, 'M'); q.addData(link); q.make();
+      var qd = document.createElement('div'); qd.className = 'qrbox'; qd.innerHTML = q.createSvgTag({cellSize: 4, margin: 3, scalable: true, alt: 'QR'}) +
+        '<p class="muted" style="margin:.3rem 0 0;font-size:.85rem">📱 สแกนด้วยกล้องมือถือ → เปิดลิงก์ → กดนำเข้า (ใช้กับฉบับออนไลน์)</p>';
+      wrap.appendChild(qd); } catch(e){} }
+    var lt = codeBox(true); lt.rows = 2; lt.value = link; lt.style.display = 'none'; wrap.appendChild(lt);
     choose('🔢 รหัสสั้น (short code)', 'เก็บระดับความก้าวหน้าของทุกบท (ปลดล็อก แถบความคืบหน้า) แต่ไม่รวมคำตอบที่เขียนและบัตรทบทวน — ถ้าต้องการครบ ใช้ไฟล์หรือรหัสเต็ม', [
-      ['📋 คัดลอก', function(){ copyText(ta); }, true], ['ปิด', null]], ta);
+      ['📋 คัดลอกรหัส', function(){ copyText(ta); }, true],
+      [navigator.share ? '📤 แชร์ลิงก์นำเข้า (LINE/อีเมล)' : '🔗 คัดลอกลิงก์นำเข้า', function(){
+        if (navigator.share) navigator.share({title: 'ความก้าวหน้า Econ-Trade Course', url: link}).catch(function(){});
+        else copyText(lt); }, true],
+      ['ปิด', null]], wrap);
   }
   function applyShort(lv){
     var n = Object.keys(lv).length;
@@ -620,11 +648,92 @@ var ETC = (function(){
       ['ยกเลิก', null]], ta);
     setTimeout(function(){ ta.focus(); }, 50);
   }
+
+  /* ---------- D69 🧮 calculator: a floating panel on every page ----------
+     Safe expression parser (no eval): numbers (1,234.5), + − × ÷ * / ^, ( ), unary −, postfix %,
+     sqrt/√ ln log (base 10) log2 exp abs round, pi, e, ans. Offloading arithmetic frees working memory
+     for the economics (Ellington 2003 meta-analysis: no harm to operational skills, better problem solving). */
+  function calcEval(src, ans){
+    var t = String(src).replace(/[×xX]/g, '*').replace(/÷/g, '/').replace(/[−–]/g, '-').replace(/√/g, 'sqrt')
+      .replace(/(\d),(?=\d{3}\b)/g, '$1').replace(/\s+/g, '');
+    var i = 0;
+    function err(m){ throw new Error(m); }
+    function peek(){ return t[i]; }
+    function num(){
+      var m = /^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/i.exec(t.slice(i)); if (!m) return null; i += m[0].length; return parseFloat(m[0]); }
+    function prim(){
+      var c = peek();
+      if (c === '(') { i++; var v = add(); if (peek() !== ')') err('วงเล็บไม่ครบ'); i++; return v; }
+      if (c === '-') { i++; return -pow(); }
+      if (c === '+') { i++; return pow(); }
+      var n = num(); if (n !== null) return n;
+      var m = /^[a-z]+\d?/i.exec(t.slice(i)); if (!m) err(c ? 'ไม่รู้จักเครื่องหมาย "' + c + '"' : 'พิมพ์ยังไม่จบ');
+      var w = m[0].toLowerCase(); i += m[0].length;
+      if (w === 'pi') return Math.PI; if (w === 'e') return Math.E;
+      if (w === 'ans') { if (ans === undefined) err('ยังไม่มีผลก่อนหน้า (ans)'); return ans; }
+      var F = {sqrt: Math.sqrt, ln: Math.log, log: Math.log10, log2: Math.log2, exp: Math.exp, abs: Math.abs, round: Math.round};
+      if (!F[w]) err('ไม่รู้จัก "' + w + '"');
+      if (peek() !== '(') err(w + ' ต้องตามด้วยวงเล็บ เช่น ' + w + '(2)');
+      i++; var a = add(); if (peek() !== ')') err('วงเล็บไม่ครบ'); i++; return F[w](a);
+    }
+    function post(){ var v = prim(); while (peek() === '%') { i++; v = v / 100; } return v; }
+    function pow(){ var b = post(); if (peek() === '^') { i++; var e = (peek() === '-') ? (i++, -pow()) : pow(); return Math.pow(b, e); } return b; }
+    function mul(){ var v = pow(); while (peek() === '*' || peek() === '/') { var o = t[i++], r = pow(); v = o === '*' ? v * r : v / r; } return v; }
+    function add(){ var v = mul(); while (peek() === '+' || peek() === '-') { var o = t[i++], r = mul(); v = o === '+' ? v + r : v - r; } return v; }
+    if (!t) err('');
+    var v = add(); if (i < t.length) err(t[i] === ')' ? 'วงเล็บปิดเกิน' : 'ไม่รู้จักเครื่องหมาย "' + t[i] + '"');
+    if (!isFinite(v)) err('หารด้วยศูนย์หรือค่าไม่นิยาม');
+    return v;
+  }
+  function calcFmt(v){
+    if (Math.abs(v) >= 1e15 || (Math.abs(v) < 1e-6 && v !== 0)) return v.toExponential(6);
+    var r = parseFloat(v.toPrecision(12));
+    var parts = String(r).split('.'); parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.join('.');
+  }
+  function calcInit(){
+    if (document.getElementById('calc')) return;
+    var p = document.createElement('div'); p.id = 'calc'; p.className = 'calc'; p.hidden = true;
+    p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'เครื่องคิดเลข');
+    p.innerHTML = '<div class="calc-h"><b>🧮 เครื่องคิดเลข</b><span class="small"> พิมพ์ทั้งสูตรได้ เช่น (110-100)/100*100</span><button type="button" class="ghost calc-x" aria-label="ปิด">✕</button></div>' +
+      '<input type="text" class="calc-in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="(110-100)/100*100" aria-label="สูตร">' +
+      '<div class="calc-out" aria-live="polite"></div>' +
+      '<div class="calc-k">' + ['(', ')', '^', '√(', '%', '÷', '×', '−', '+', 'ans', 'ln(', 'log('].map(function(k){ return '<button type="button" class="ghost" data-k="' + k + '">' + k + '</button>'; }).join('') +
+      '<button type="button" class="ghost" data-k="⌫">⌫</button><button type="button" data-k="=">=</button></div>' +
+      '<ol class="calc-hist"></ol><p class="small calc-tip">Enter = คำนวณ · ↑ ดึงสูตรก่อนหน้า · แตะประวัติเพื่อใช้ซ้ำ · x% = x÷100 · log = ฐาน 10, ln = ฐาน e</p>';
+    document.body.appendChild(p);
+    var inp = p.querySelector('.calc-in'), out = p.querySelector('.calc-out'), hl = p.querySelector('.calc-hist');
+    S.calc = S.calc || []; var ans, hi = -1;
+    if (S.calc.length) ans = S.calc[0][1];
+    function hist(){ hl.innerHTML = S.calc.slice(0, 8).map(function(x, k){ return '<li data-i="' + k + '"><span>' + esc(x[0]) + '</span> = <b>' + calcFmt(x[1]) + '</b></li>'; }).join(''); }
+    function live(){ if (!inp.value.trim()) { out.textContent = ''; out.className = 'calc-out'; return; }
+      try { out.textContent = '= ' + calcFmt(calcEval(inp.value, ans)); out.className = 'calc-out ok'; }
+      catch(e){ out.textContent = e.message ? '… ' + e.message : ''; out.className = 'calc-out no'; } }
+    function enter(){ try { var v = calcEval(inp.value, ans); ans = v; S.calc.unshift([inp.value.trim(), v]); S.calc = S.calc.slice(0, 20); save(); hist(); out.textContent = '= ' + calcFmt(v); out.className = 'calc-out ok'; inp.select(); hi = -1; } catch(e){ live(); } }
+    inp.addEventListener('input', live);
+    inp.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { e.preventDefault(); enter(); }
+      else if (e.key === 'Escape') toggle(false);
+      else if (e.key === 'ArrowUp' && S.calc.length) { e.preventDefault(); hi = Math.min(S.calc.length - 1, hi + 1); inp.value = S.calc[hi][0]; live(); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); hi = Math.max(-1, hi - 1); inp.value = hi < 0 ? '' : S.calc[hi][0]; live(); } });
+    p.querySelector('.calc-k').addEventListener('click', function(e){
+      var b = e.target.closest('button'); if (!b) return; var k = b.getAttribute('data-k');
+      if (k === '=') return enter();
+      var a = inp.selectionStart == null ? inp.value.length : inp.selectionStart, z = inp.selectionEnd == null ? a : inp.selectionEnd;
+      if (k === '⌫') { if (a === z && a > 0) a--; inp.value = inp.value.slice(0, a) + inp.value.slice(z); inp.setSelectionRange(a, a); }
+      else { inp.value = inp.value.slice(0, a) + k + inp.value.slice(z); inp.setSelectionRange(a + k.length, a + k.length); }
+      live(); if (window.innerWidth > 700) inp.focus(); });
+    hl.addEventListener('click', function(e){ var li = e.target.closest('li'); if (!li) return; var x = S.calc[+li.getAttribute('data-i')]; inp.value = e.target.closest('b') ? String(parseFloat(x[1].toPrecision(12))) : x[0]; live(); inp.focus(); });
+    p.querySelector('.calc-x').onclick = function(){ toggle(false); };
+    function toggle(on){ if (on === undefined) on = p.hidden; p.hidden = !on; var b = document.getElementById('btn-calc'); if (b) b.classList.toggle('on', on); if (on) { hist(); setTimeout(function(){ inp.focus(); }, 30); } }
+    calcInit.toggle = toggle;
+    document.addEventListener('keydown', function(e){ if ((e.altKey || e.ctrlKey) && (e.key === 'c' || e.key === 'C') && e.shiftKey) { e.preventDefault(); toggle(); } });
+  }
   function choose(title, msg, opts, extra){
     var bg = document.createElement('div');
     bg.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;display:flex;align-items:center;justify-content:center;padding:1rem';
     var box = document.createElement('div'); box.className = 'card';
-    box.style.cssText = 'background:var(--card,#fff);color:var(--ink);max-width:26rem;width:100%;padding:1rem 1.2rem;border-radius:10px';
+    box.style.cssText = 'background:var(--card,#fff);color:var(--ink);max-width:26rem;width:100%;max-height:92vh;overflow:auto;padding:1rem 1.2rem;border-radius:10px';
     var h = document.createElement('h3'); h.textContent = title; h.style.marginTop = '0'; box.appendChild(h);
     var pm = document.createElement('p'); pm.textContent = msg; box.appendChild(pm);
     if (extra) box.appendChild(extra);
@@ -654,7 +763,7 @@ var ETC = (function(){
   function header(homeHref){
     var h = document.createElement('header'); h.className='top';
     h.innerHTML = (homeHref ? '<a href="'+homeHref+'">← หน้าหลัก (Hub)</a>' : '<b>Econ-Trade Course</b>') +
-      '<span class="sp"></span><span class="tools"><button class="ghost" id="btn-fs-" title="ตัวอักษรเล็กลง">ก−</button><button class="ghost" id="btn-fs" title="ตัวอักษรใหญ่ขึ้น">ก+</button><button class="ghost" id="btn-dark" title="โหมดกลางคืน">🌙</button><button class="ghost" id="btn-snd" title="เสียงตอบสนอง (ปิดเป็นค่าเริ่มต้น)">🔕</button></span>' +
+      '<span class="sp"></span><button class="ghost" id="btn-calc" title="เครื่องคิดเลข (Ctrl+Shift+C)" aria-label="เครื่องคิดเลข">🧮</button><span class="tools"><button class="ghost" id="btn-fs-" title="ตัวอักษรเล็กลง">ก−</button><button class="ghost" id="btn-fs" title="ตัวอักษรใหญ่ขึ้น">ก+</button><button class="ghost" id="btn-dark" title="โหมดกลางคืน">🌙</button><button class="ghost" id="btn-snd" title="เสียงตอบสนอง (ปิดเป็นค่าเริ่มต้น)">🔕</button></span>' +
       (fsSupported ? '<button class="ghost" id="btn-file"></button>' : '') +
       (homeHref ? '' : '<button class="ghost" id="btn-reset" title="เริ่มใหม่ทั้งหมด (ดาวน์โหลดสำรองให้ก่อน)">🔄</button>') +
       '<button class="ghost" id="btn-exp" title="บันทึกความก้าวหน้าเป็นไฟล์">⬇ Export</button>' +
@@ -668,7 +777,7 @@ var ETC = (function(){
     document.getElementById('btn-exp').onclick = function(){
       choose('⬇ Export ความก้าวหน้า', 'เลือกรูปแบบที่สะดวก — ทั้งสองแบบนำเข้าได้ที่ปุ่ม ⬆ Import ทุกเครื่อง', [
         ['📄 ไฟล์ .json (เก็บเป็นไฟล์สำรอง)', exportData],
-        ['🔢 รหัสสั้น ~45 ตัว (ระดับของแต่ละบท)', exportShort],
+        ['🔢 รหัสสั้น + QR/ลิงก์ไปมือถือ (ระดับของแต่ละบท)', exportShort],
         ['📋 รหัสเต็ม (ครบทุกอย่าง แต่ยาว)', exportCode],
         ['ยกเลิก', null]]);
     };
@@ -691,6 +800,13 @@ var ETC = (function(){
     sndLabel(); sb.onclick = function(){ S.set.snd = !S.set.snd; sndLabel(); save(); if (S.set.snd) tone('ok'); };
     addSpeech();
     zhInit();
+    calcInit(); document.getElementById('btn-calc').onclick = function(){ calcInit.toggle(); };
+    // D69: index.html#sc=CODE (from the QR / shared link) → confirm, then import
+    if (/^#sc=/.test(location.hash)) {
+      var hc = decodeURIComponent(location.hash.slice(4)); try { history.replaceState(null, '', location.pathname + location.search); } catch(e){}
+      var hl = readShort(hc);
+      setTimeout(function(){ if (hl) applyShort(hl); else alertBox('ลิงก์นำเข้าไม่ถูกต้องหรือไม่ครบ ลองใส่รหัสด้วยมือที่ ⬆ Import'); }, 400);
+    }
     ambButton();
     document.getElementById('btn-imp').onchange = function(e){ if (e.target.files[0]) importData(e.target.files[0]); };
     var w = document.createElement('div'); w.id='storage-warn'; w.className='flag';
@@ -789,9 +905,11 @@ var ETC = (function(){
     S.cards[id] = c; logStudy('card'); save();
     return c;
   }
+  var NOREVIEW = {R1: 1};
   function dueCards(all){
     var t = today();
-    return all.filter(function(c){ var st=S.cards[c.id]; return st && st.due <= t; });
+    // D69: planning units (🧭 R1) stay out of the spaced-review queue
+    return all.filter(function(c){ var st=S.cards[c.id]; return st && st.due <= t && !NOREVIEW[String(c.id).split('-')[0]]; });
   }
 
   /* ---------- unit page widgets ---------- */
@@ -1317,7 +1435,7 @@ var ETC = (function(){
     pb.onclick = function(){ if (mine){ mine.currentTime = 0; mine.play().catch(function(){}); } };
     bb.onclick = function(){ var ks = model.split(' '); ks.forEach(function(k,i){ setTimeout(function(){ zhPlay(k); }, i*900); }); setTimeout(function(){ if (mine){ mine.currentTime = 0; mine.play(); } }, ks.length*900 + 400); };
   }
-  return {zhPlay:zhPlay, zhMark:zhMark, zhContour:zhContour, sayZh:sayZh, _short:{make:function(b){return makeShort(b);},read:readShort}, S:function(){return S;}, save:save, header:header, initUnit:initUnit, unitProgress:unitProgress,
+  return {calcEval:calcEval, calcFmt:calcFmt, zhPlay:zhPlay, zhMark:zhMark, zhContour:zhContour, sayZh:sayZh, _short:{make:function(b){return makeShort(b);},read:readShort}, S:function(){return S;}, save:save, header:header, initUnit:initUnit, unitProgress:unitProgress,
           gradeCard:gradeCard, speak:speak, tone:tone, dueCards:dueCards, today:today, exportData:exportData, esc:esc, logStudy:logStudy,
           setDiag:function(d){ S.diag=d; S.diagHist=(S.diagHist||[]).concat([d]); save(); }, getDiag:function(){ return S.diag; }};
 })();
