@@ -237,7 +237,7 @@ body.dark svg text[data-dk],body.dark svg text[data-dk] tspan{fill:var(--ink)}
 /* D57 constellation map */
 .jmain{padding-top:.6rem;padding-bottom:1rem}
 .jmain .rank{padding:.5rem .9rem;margin-bottom:.5rem}.jmain .rank .rkname{font-size:1.15rem}
-.treewrap{position:relative;overflow:auto;border-radius:16px;margin:.4rem 0;max-height:none;background:#080a17;box-shadow:0 4px 24px rgba(10,8,40,.45)}
+.treewrap{position:relative;overflow:auto;border-radius:16px;margin:.4rem 0;max-height:none;background-color:#0b0e20;background-image:radial-gradient(1.2px 1.2px at 23px 31px,rgba(255,255,255,.55),transparent 60%),radial-gradient(1px 1px at 97px 71px,rgba(255,255,255,.4),transparent 60%),radial-gradient(1.4px 1.4px at 151px 13px,rgba(220,235,255,.5),transparent 60%),radial-gradient(ellipse 60% 55% at 50% 42%,#1b2140 0%,#11142a 60%,#0b0e20 100%);background-size:173px 113px,131px 97px,211px 149px,100% 100%;background-attachment:local,local,local,local;box-shadow:0 4px 24px rgba(10,8,40,.45)}
 .treewrap.zoomed{cursor:grab}.treewrap.grab{cursor:grabbing;user-select:none}
 .treewrap svg{display:block;margin:0 auto}
 .treewrap .node{cursor:pointer;outline:none}
@@ -265,7 +265,8 @@ body.dark svg text[data-dk],body.dark svg text[data-dk] tspan{fill:var(--ink)}
 .hlleg{position:absolute;left:8px;bottom:8px;z-index:2;background:rgba(20,24,50,.8);color:#eef0fa;padding:.2rem .5rem;border-radius:8px}
 .treebox:fullscreen{background:#0b1026;padding:4px}
 .treebox:fullscreen .treewrap,.treebox.fsx .treewrap{margin:0;max-height:none}
-.treebox.fsx{position:fixed;inset:0;z-index:60;background:#0b1026;padding:4px}
+.treebox.fsx{position:fixed;inset:0;z-index:60;background:#0b0e20;padding:4px}
+.tctl button.on{outline:2px solid #7fd3ff}
 .tctl{position:absolute;top:8px;right:8px;display:flex;gap:4px;z-index:2}
 .tctl button{background:rgba(20,24,50,.75);color:#f1e7c8;border:1px solid rgba(233,214,161,.35);min-width:2rem;padding:.15rem .4rem}
 .tleg{margin:.2rem 0 0;color:var(--muted)}
@@ -307,6 +308,28 @@ body.dark svg text[data-dk],body.dark svg text[data-dk] tspan{fill:var(--ink)}
 .zhcan{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.5rem;margin-top:.3rem}
 .zhcan label{display:block;margin:.15rem 0;line-height:1.35}
 .zht{border-collapse:collapse;margin:.4rem 0;width:100%}.zht td,.zht th{border-bottom:1px solid var(--line);padding:.15rem .3rem;text-align:left}
+.hzgrid{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.4rem}
+.hzcell{border:1px solid var(--line);border-radius:10px;padding:.3rem;text-align:center;width:124px;background:var(--card)}
+.hzcell.ok{border-color:var(--ok)}
+.hzpad{width:110px;height:110px;margin:auto;background-image:linear-gradient(var(--line),var(--line)),linear-gradient(var(--line),var(--line)),linear-gradient(45deg,transparent 49.6%,var(--line) 50%,transparent 50.4%),linear-gradient(-45deg,transparent 49.6%,var(--line) 50%,transparent 50.4%);background-size:100% 1px,1px 100%,100% 100%,100% 100%;background-position:center,center,center,center;background-repeat:no-repeat;border:1px solid var(--line)}
+.hzb{display:flex;gap:3px;justify-content:center;margin-top:.25rem}.hzb button{min-width:2.2rem;padding:.1rem .3rem}
+.zlabel table td:first-child{white-space:nowrap;color:var(--muted)}
+@media (max-width:480px){.hzgrid{gap:.35rem;justify-content:center}.hzb button{min-width:1.8rem;padding:.1rem .2rem}}
+.zhdlg .zd-ctl{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.4rem 0}
+.zhdlg .zd-lines{padding-left:1.4rem;margin:.3rem 0}
+.zhdlg .zd-l{margin:.35rem 0;padding:.2rem .4rem;border-radius:8px}
+.zhdlg .zd-l.on{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.zhdlg .zd-l.turn{outline:2px dashed var(--accent2)}
+.zhdlg .zd-l.hide .zh,.zhdlg .zd-l.hide .zd-p{filter:blur(6px)}
+.zhdlg .zd-r{font-weight:700;color:var(--muted);font-size:.85rem}
+.zhdlg .zh{cursor:pointer;font-size:1.15rem}
+.zhdlg .zd-say{min-width:0;padding:0 .3rem}
+.zhord .zo-b{min-height:2.8rem;border:2px dashed var(--line);border-radius:10px;padding:.3rem;margin:.4rem 0;display:flex;flex-wrap:wrap;gap:.3rem}
+.zhord .zo-t{display:flex;flex-wrap:wrap;gap:.3rem;margin:.3rem 0}
+.zhord .zo-w{font-size:1.15rem;min-width:2.6rem}
+.zhord .zo-w:disabled{opacity:.25}
+.zhdlg.zread .zd-lines{list-style:none;padding-left:0}.zhdlg.zread .zd-l{display:block}
+.zhdlg .zd-st{position:sticky;top:64px;z-index:1;background:var(--card);padding:.1rem 0}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#005A8C"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js")</script></head>
 <body>
 <script>/* Econ-Trade Course common runtime. Offline, no dependencies. */
@@ -1150,22 +1173,94 @@ var ETC = (function(){
     try { if (zhAudio) zhAudio.pause(); zhAudio = new Audio(src); zhAudio.playbackRate = rate || 1; var pr = zhAudio.play(); if (pr && pr.catch) pr.catch(function(){}); } catch(e){}
     return true; }
   var TM = {a:'āáǎà', e:'ēéěè', i:'īíǐì', o:'ōóǒò', u:'ūúǔù', 'ü':'ǖǘǚǜ'};
-  function zhMark(s){ // 'ma3' -> 'mǎ', 'lv4' -> 'lǜ', tone 5/0 = neutral
+  function zhMark(s){ // 'ma3' -> 'mǎ', 'lv4' -> 'lǜ', tone 5/0 = neutral; several syllables separated by spaces join into one word
+    if (/\s/.test(s)) return s.split(/\s+/).map(zhMark).join('');
     var m = /^([a-zü:v]+)([0-5])$/i.exec(s); if (!m) return s; var b = m[1].replace(/v|u:/g,'ü'), t = +m[2]; if (!t || t === 5) return b;
     var i = b.search(/[ae]/); if (i < 0) i = b.indexOf('ou'); if (i < 0) { for (var k = b.length-1; k >= 0; k--) if ('iouü'.indexOf(b[k]) >= 0) { i = k; break; } }
     if (i < 0) return b; return b.slice(0,i) + TM[b[i]][t-1] + b.slice(i+1); }
   function zhInit(){
     document.querySelectorAll('[data-zh]').forEach(function(el){ // inline play button
       if (el.querySelector('.zhp')) return; var b = document.createElement('button'); b.className = 'zhp speak'; b.type = 'button'; b.textContent = '🔊'; b.title = 'ฟังเสียงคนจริง';
-      b.onclick = function(e){ e.preventDefault(); var ks = el.getAttribute('data-zh').split(' '), i = 0; (function nx(){ if (i < ks.length){ zhPlay(ks[i++]); if (ks.length > 1) setTimeout(nx, 1100); } })(); };
+      b.onclick = function(e){ e.preventDefault(); var ks = el.getAttribute('data-zh').split(' '), i = 0; (function nx(){ if (i < ks.length){ var k = ks[i++]; zhPlay(k); if (ks.length > 1) setTimeout(nx, k.indexOf('w:') === 0 ? 1100 : 620); } })(); };
       el.appendChild(b); });
     document.querySelectorAll('[data-zhdrill]').forEach(zhDrill);
     document.querySelectorAll('[data-zhrec]').forEach(zhRec);
+    document.querySelectorAll('[data-zhdlg]').forEach(zhDlg);
+    document.querySelectorAll('[data-zhorder]').forEach(zhOrder);
+  }
+  // ---- D66 dialogue player: TTS whole sentences, toggles for pinyin/Thai, role-play with pauses (speaking optional, no recording) ----
+  function zhVoice(){ return ('speechSynthesis' in window) && speechSynthesis.getVoices().some(function(v){ return /^zh[-_](CN|Hans)/i.test(v.lang); }); }
+  function sayZh(t, rate, done){
+    if (!('speechSynthesis' in window)){ if (done) setTimeout(done, 1500); return; }
+    var u = new SpeechSynthesisUtterance(t); u.lang = 'zh-CN'; u.rate = rate || 0.8;
+    var vs = speechSynthesis.getVoices().filter(function(v){ return /^zh[-_](CN|Hans)/i.test(v.lang); }); if (vs.length) u.voice = vs[0];
+    var fired = false, fin = function(){ if (!fired){ fired = true; if (done) done(); } };
+    u.onend = fin; u.onerror = fin; setTimeout(fin, 1200 + t.length * 450 / (rate || 0.8));   // fallback if onend never fires
+    speechSynthesis.speak(u); }
+  function zhDlg(box){
+    var lines = [].slice.call(box.querySelectorAll('[data-l]')).map(function(p){ return {r: p.getAttribute('data-l'), zh: p.textContent.trim(), py: p.getAttribute('data-py') || '', th: p.getAttribute('data-th') || ''}; });
+    var roles = {}; (box.getAttribute('data-roles') || '').split(',').forEach(function(x){ var q = x.split('='); if (q[0]) roles[q[0].trim()] = q[1]; });
+    var me = box.getAttribute('data-me') || 'A', rd = box.hasAttribute('data-read');
+    box.classList.add('card', 'zhdlg'); if (rd) box.classList.add('zread');
+    box.innerHTML = '<div class="small"><b>' + (rd ? '📖 ' : '💬 ') + (box.getAttribute('data-title') || 'บทสนทนา') + '</b>' + (rd ? '' : ' · แตะตัวจีนเพื่อดูคำแปลทีละประโยค') + '</div>' +
+      '<div class="zd-ctl"><button type="button" class="zd-all">▶ ฟังทั้งบท</button> <button type="button" class="ghost zd-slow">🐢 ช้า</button> ' + (rd ? '' : '<button type="button" class="ghost zd-role">🎭 เล่นเป็น ' + (roles[me] || me) + '</button> ') +
+      '<label class="small"><input type="checkbox" class="zd-py" checked> พินอิน</label> <label class="small"><input type="checkbox" class="zd-th"> คำแปล</label></div>' +
+      '<div class="small muted zd-nv" style="display:none">เครื่องนี้ยังไม่มีเสียงอ่านภาษาจีน (เสียงเครื่อง) อ่านตามได้ หรือเพิ่มเสียงภาษาจีนในการตั้งค่าเสียงอ่านของเครื่อง (Android: แปลงข้อความเป็นคำพูด → ติดตั้งข้อมูลเสียงภาษาจีน · Mac: การช่วยการเข้าถึง → เนื้อหาที่พูด → จัดการเสียง)</div>' +
+      '<div class="small zd-st" aria-live="polite"></div><ol class="zd-lines">' + lines.map(function(l, i){ return '<li class="zd-l" data-i="' + i + '">' + (rd ? '' : '<span class="zd-r">' + (roles[l.r] || l.r) + ':</span> ') + '<span class="zh">' + l.zh + '</span> <button type="button" class="ghost zd-say" aria-label="ฟังประโยคนี้">🔊</button><div class="py zd-p">' + l.py + '</div><div class="small zd-t" style="display:none">' + l.th + '</div></li>'; }).join('') + '</ol>';
+    var L = box.querySelectorAll('.zd-l'), st = box.querySelector('.zd-st'), run = 0;
+    setTimeout(function(){ if (!zhVoice()) box.querySelector('.zd-nv').style.display = 'block'; }, 900);
+    box.querySelector('.zd-py').onchange = function(){ var on = this.checked; box.querySelectorAll('.zd-p').forEach(function(e){ e.style.display = on ? '' : 'none'; }); };
+    box.querySelector('.zd-th').onchange = function(){ var on = this.checked; box.querySelectorAll('.zd-t').forEach(function(e){ e.style.display = on ? '' : 'none'; }); };
+    L.forEach(function(li, i){ li.querySelector('.zd-say').onclick = function(){ run++; if (window.speechSynthesis) speechSynthesis.cancel(); mark(i); sayZh(lines[i].zh, 0.8); }; li.querySelector('.zh').onclick = function(){ var t = li.querySelector('.zd-t'); t.style.display = t.style.display === 'none' ? '' : 'none'; }; });
+    function mark(i){ L.forEach(function(x, j){ x.classList.toggle('on', j === i); x.classList.remove('hide'); }); }
+    function play(rate, role){
+      var id = ++run; if ('speechSynthesis' in window) speechSynthesis.cancel();
+      if (role) L.forEach(function(x, j){ if (lines[j].r === me) x.classList.add('hide'); });
+      (function step(i){
+        if (id !== run) return; if (i >= lines.length){ mark(-1); st.textContent = role ? '🎭 จบบท ลองอีกรอบโดยปิดพินอินดูก็ได้' : ''; return; }
+        L[i].scrollIntoView({block: 'nearest'}); L.forEach(function(x, j){ x.classList.toggle('on', j === i); });
+        if (role && lines[i].r === me){ st.textContent = '🗣️ ถึงตาคุณ: พูดประโยคนี้ (ดูคำใบ้ภาษาไทย) แล้วประโยคจะเฉลย'; L[i].classList.add('turn');
+          var wait = 2500 + lines[i].zh.length * 550 / (rate || 0.8);
+          setTimeout(function(){ if (id !== run) return; L[i].classList.remove('hide', 'turn'); sayZh(lines[i].zh, rate, function(){ setTimeout(function(){ step(i + 1); }, 400); }); }, wait);
+        } else { st.textContent = ''; sayZh(lines[i].zh, rate, function(){ setTimeout(function(){ step(i + 1); }, 350); }); }
+      })(0);
+    }
+    box.querySelector('.zd-all').onclick = function(){ play(0.85); };
+    box.querySelector('.zd-slow').onclick = function(){ play(0.6); };
+    if (!rd) box.querySelector('.zd-role').onclick = function(){ box.querySelectorAll('.zd-t').forEach(function(e, j){ if (lines[j].r === me) e.style.display = ''; }); play(0.8, true); };
+  }
+  // ---- D66 sentence builder: tap words into order (grammar practice); first-try accuracy saved as S.zh[id] ----
+  function zhOrder(box){
+    var id = box.getAttribute('data-zhorder'), items = [].slice.call(box.querySelectorAll('i[data-ans]')).map(function(x){ return {ans: x.getAttribute('data-ans').split('|'), th: x.getAttribute('data-th'), py: x.getAttribute('data-py') || '', extra: (x.getAttribute('data-extra') || '').split('|').filter(Boolean)}; });
+    box.classList.add('card', 'sim', 'zhord'); S.zh = S.zh || {};
+    var k = 0, first = 0, tried = false;
+    box.innerHTML = '<div class="small"><b>🧩 ' + (box.getAttribute('data-title') || 'เรียงคำเป็นประโยค') + '</b> <span class="zo-n"></span></div><div class="zo-q"></div><div class="zo-b zh"></div><div class="zo-t zh"></div>' +
+      '<div><button type="button" class="zo-ck">✓ ตรวจ</button> <button type="button" class="ghost zo-clr">↺ ล้าง</button></div><div class="small zo-f" aria-live="polite"></div>';
+    var q = box.querySelector('.zo-q'), bd = box.querySelector('.zo-b'), tl = box.querySelector('.zo-t'), f = box.querySelector('.zo-f');
+    function load(){
+      var it = items[k]; tried = false; f.innerHTML = ''; bd.innerHTML = ''; box.querySelector('.zo-n').textContent = '· ข้อ ' + (k + 1) + '/' + items.length;
+      q.innerHTML = 'ภาษาไทย: <b>' + it.th + '</b>';
+      var w = it.ans.concat(it.extra).map(function(x, i){ return {x: x, i: i}; }); for (var a = w.length - 1; a > 0; a--){ var b = Math.floor(Math.random() * (a + 1)), t = w[a]; w[a] = w[b]; w[b] = t; }
+      tl.innerHTML = w.map(function(o){ return '<button type="button" class="ghost zo-w">' + o.x + '</button>'; }).join('');
+      tl.querySelectorAll('.zo-w').forEach(function(b){ b.onclick = function(){ if (b.disabled) return; b.disabled = true; var c = document.createElement('button'); c.type = 'button'; c.className = 'zo-w'; c.textContent = b.textContent; c.onclick = function(){ c.remove(); b.disabled = false; }; bd.appendChild(c); }; });
+    }
+    box.querySelector('.zo-clr').onclick = load;
+    box.querySelector('.zo-ck').onclick = function(){
+      var it = items[k], got = [].map.call(bd.querySelectorAll('.zo-w'), function(b){ return b.textContent; }).join(''), want = it.ans.join('');
+      if (got === want){ if (!tried) first++; f.innerHTML = '✓ ถูก: <span class="zh">' + want + '</span> <span class="py">' + it.py + '</span> <button type="button" class="ghost zo-s">🔊</button> ' + (k + 1 < items.length ? '<button type="button" class="zo-nx">ข้อต่อไป ▶</button>' : '<b>ครบแล้ว</b> · ถูกตั้งแต่ครั้งแรก ' + first + '/' + items.length + ' <button type="button" class="ghost zo-re">เล่นใหม่</button>');
+        f.querySelector('.zo-s').onclick = function(){ sayZh(want, 0.8); }; sayZh(want, 0.85);
+        var nx = f.querySelector('.zo-nx'); if (nx) nx.onclick = function(){ k++; load(); };
+        var re = f.querySelector('.zo-re'); if (re) re.onclick = function(){ k = 0; first = 0; load(); };
+        if (k + 1 >= items.length){ var pct = Math.round(100 * first / items.length); if (pct > (S.zh[id] || 0)){ S.zh[id] = pct; save(); } }
+      } else { tried = true; f.innerHTML = '✗ ยังไม่ถูก ลองใหม่ ' + (bd.children.length ? '· ใบ้: คำแรกคือ <span class="zh">' + it.ans[0] + '</span>' : ''); }
+    };
+    load();
   }
   function zhDrill(box){
     var id = box.getAttribute('data-zhdrill'), mode = box.getAttribute('data-mode') || 'tone';
     var items = box.getAttribute('data-items').split(',').map(function(s){ return s.trim(); }).filter(Boolean);
-    var goal = +(box.getAttribute('data-goal') || 20), cur = null, n = 0, ok = 0, conf = {}, answered = false;
+    var goal = +(box.getAttribute('data-goal') || 20), cur = null, n = 0, ok = 0, conf = {}, answered = false, LBL = {}, PY = {};
+    if (mode === 'tone2') items = items.map(function(it){ var q = it.split('@'); if (q[1]) PY[q[0].split('=')[0].replace(/\+/g,' ')] = q[1]; return q[0]; });   // 'w:可以=2-3@kéyǐ'
     S.zh = S.zh || {}; var best = S.zh[id] || 0;
     box.classList.add('card','sim','zhdrill');
     box.innerHTML = '<div class="small">'+(box.getAttribute('data-title')||'')+'</div><div class="zhq"><button type="button" class="zh-play">▶ ฟัง</button> <button type="button" class="ghost zh-slow">🐢 ช้า</button> <span class="small zh-st"></span></div><div class="zh-opts"></div><div class="zh-fb small" aria-live="polite"></div><div class="small zh-sc"></div>';
@@ -1173,19 +1268,20 @@ var ETC = (function(){
     function key(it){ return mode === 'pair' ? it.split('|')[0] : it; }
     function next(){
       answered = false; fb.textContent = ''; var it = items[Math.floor(Math.random()*items.length)];
-      if (mode === 'pair'){ var pr = it.split('|'), pick = pr[Math.random() < 0.5 ? 0 : 1]; cur = {k: pick, ans: pick, opts: pr.slice().sort()}; }
-      else if (mode === 'tone2'){ cur = {k: it.split('=')[0].replace(/\+/g,' '), ans: (it.split('=')[1]||''), opts: ['1-1','1-2','1-3','1-4','2-1','2-2','2-3','2-4','3-1','3-2','3-4','4-1','4-2','4-3','4-4','3-3→2-3'].filter(function(o){ return box.getAttribute('data-opts') ? box.getAttribute('data-opts').split(' ').indexOf(o) >= 0 : true; })}; }
+      if (mode === 'pair'){ var pr = it.split('|'), pick = pr[Math.floor(Math.random() * pr.length)]; LBL = {}; pr.forEach(function(o){ var q = o.split('='); LBL[q[0]] = q[1] || ''; });   // 'shi2 si4=14|si4 shi2=40'
+        pick = pick.split('=')[0]; cur = {k: pick, ans: pick, opts: pr.map(function(o){ return o.split('=')[0]; }).sort()}; }
+      else if (mode === 'tone2'){ cur = {k: it.split('=')[0].replace(/\+/g,' '), ans: (it.split('=')[1]||''), opts: box.getAttribute('data-opts') ? box.getAttribute('data-opts').split(' ') : ['1-1','1-2','1-3','1-4','2-1','2-2','2-3','2-4','3-1','3-2','3-4','4-1','4-2','4-3','4-4']}; }
       else { var pp = it.split('='); cur = {k: pp[0], py: pp[1] || pp[0], ans: (pp[1] || pp[0]).slice(-1), opts: (box.getAttribute('data-tones')||'1234').split('')}; if ((box.getAttribute('data-tones')||'1234').indexOf(cur.ans) < 0) return next(); }
-      opts.innerHTML = cur.opts.map(function(o){ var lab = mode === 'tone' ? zhContour(+o)+' '+o : (mode === 'pair' ? zhMark(o) : o); return '<button type="button" class="ghost zh-o" data-v="'+o+'">'+lab+'</button>'; }).join(' ');
+      opts.innerHTML = cur.opts.map(function(o){ var lab = mode === 'tone' ? zhContour(+o)+' '+o : (mode === 'pair' ? (LBL[o] ? '<b>'+LBL[o]+'</b> ' : '') + (o.indexOf('w:') === 0 ? '' : zhMark(o)) : o.replace(/·/g, '· เบา')); return '<button type="button" class="ghost zh-o" data-v="'+o+'">'+lab+'</button>'; }).join(' ');
       opts.querySelectorAll('.zh-o').forEach(function(b){ b.onclick = function(){ answer(b.getAttribute('data-v'), b); }; });
       play(1);
     }
     function play(r){ if (!cur) return; var ks = cur.k.split(' '), i = 0; (function nx(){ if (i < ks.length){ zhPlay(ks[i++], r); setTimeout(nx, r < 1 ? 1100 : 750); } })(); }
     function answer(v, b){
-      if (answered) return; answered = true; n++; var good = v === cur.ans; if (good) ok++; else conf[cur.ans+'→'+v] = (conf[cur.ans+'→'+v]||0)+1;
+      if (answered) return; answered = true; n++; var good = v === cur.ans; if (good) ok++; else { var nm = function(x){ return mode === 'pair' ? (LBL[x] || zhMark(x.replace(/^w:/, ''))) : x; }, ck = nm(cur.ans)+'→'+nm(v); conf[ck] = (conf[ck]||0)+1; }
       tone(good ? 'ok' : 'no'); b.classList.add(good ? 'ok' : 'bad');
       if (!good) opts.querySelectorAll('.zh-o').forEach(function(x){ if (x.getAttribute('data-v') === cur.ans) x.classList.add('ok'); });
-      var shown = mode === 'pair' ? zhMark(cur.ans) : (mode === 'tone' ? zhMark(cur.py) + (cur.k.indexOf('w:') === 0 ? ' ' + cur.k.slice(2) : '') + ' (เสียง '+cur.ans+')' : cur.ans);
+      var shown = mode === 'pair' ? (LBL[cur.ans] ? LBL[cur.ans] + ' ' : '') + (cur.ans.indexOf('w:') === 0 ? cur.ans.slice(2) : zhMark(cur.ans)) : mode === 'tone2' ? cur.ans.replace(/·/g, 'เบา') + (cur.k.indexOf('w:') === 0 ? ' ' + cur.k.slice(2) : '') + (PY[cur.k] ? ' ' + PY[cur.k] : '') : (mode === 'tone' ? zhMark(cur.py) + (cur.k.indexOf('w:') === 0 ? ' ' + cur.k.slice(2) : '') + ' (เสียง '+cur.ans+')' : cur.ans);
       fb.innerHTML = (good ? '✓ ถูก: ' : '✗ ที่ถูกคือ ') + '<b>' + shown + '</b> · <button type="button" class="ghost zh-again">🔁 ฟังอีกครั้ง</button> <button type="button" class="zh-next">ข้อต่อไป ▶</button>';
       fb.querySelector('.zh-again').onclick = function(){ play(1); }; fb.querySelector('.zh-next').onclick = next;
       var pct = Math.round(ok/n*100); sc.innerHTML = 'ทำแล้ว '+n+' ข้อ · ถูก '+pct+'%' + (n >= goal ? ' · ✅ ครบเป้า '+goal+' ข้อ' : ' · เป้า '+goal+' ข้อ') + (Object.keys(conf).length ? ' · พลาดบ่อย: ' + Object.keys(conf).sort(function(a,b){ return conf[b]-conf[a]; }).slice(0,3).map(function(k){ return k+' ×'+conf[k]; }).join(', ') : '') + (best ? ' · ดีที่สุดเดิม '+best+'%' : '');
@@ -1221,7 +1317,7 @@ var ETC = (function(){
     pb.onclick = function(){ if (mine){ mine.currentTime = 0; mine.play().catch(function(){}); } };
     bb.onclick = function(){ var ks = model.split(' '); ks.forEach(function(k,i){ setTimeout(function(){ zhPlay(k); }, i*900); }); setTimeout(function(){ if (mine){ mine.currentTime = 0; mine.play(); } }, ks.length*900 + 400); };
   }
-  return {zhPlay:zhPlay, zhMark:zhMark, zhContour:zhContour, _short:{make:function(b){return makeShort(b);},read:readShort}, S:function(){return S;}, save:save, header:header, initUnit:initUnit, unitProgress:unitProgress,
+  return {zhPlay:zhPlay, zhMark:zhMark, zhContour:zhContour, sayZh:sayZh, _short:{make:function(b){return makeShort(b);},read:readShort}, S:function(){return S;}, save:save, header:header, initUnit:initUnit, unitProgress:unitProgress,
           gradeCard:gradeCard, speak:speak, tone:tone, dueCards:dueCards, today:today, exportData:exportData, esc:esc, logStudy:logStudy,
           setDiag:function(d){ S.diag=d; S.diagHist=(S.diagHist||[]).concat([d]); save(); }, getDiag:function(){ return S.diag; }};
 })();
