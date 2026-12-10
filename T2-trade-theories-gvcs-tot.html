@@ -508,6 +508,7 @@ var ETC = (function(){
         a[f] = a[f] || {};
         Object.keys(b[f]||{}).forEach(function(x){ if (a[f][x]===undefined || a[f][x]==='' ) a[f][x] = b[f][x]; });
       });
+      if (b.view){ a.view = a.view || {}; Object.keys(b.view).forEach(function(f){ a.view[f] = a.view[f] || {}; Object.keys(b.view[f]||{}).forEach(function(x){ if (a.view[f][x]===undefined) a.view[f][x] = b.view[f][x]; }); }); }
       a.started = Math.min(a.started||Infinity, b.started||Infinity);
       into.units[k] = a;
     });
@@ -939,10 +940,16 @@ var ETC = (function(){
       if (i!==q.ans) labels[i].classList.add('wrong');
       var why = typeof q.why === 'string' ? '<div><b>'+q.why+'</b></div>' : (q.why && q.why[i]) ? '<div>'+q.why[i]+'</div>' : '';
       fb.className = 'fb show ' + (i===q.ans?'ok':'no'); if (record) tone(i===q.ans?'ok':'no');
-      fb.innerHTML = (i===q.ans ? '✓ ถูกต้อง. ' : '✗ ยังไม่ใช่. ') + why + '<div>'+ (q.ex||'') +'</div>';
-      if (record){ if (st.mcq[qid]===undefined) st.mcq[qid] = (i===q.ans?1:0); logStudy('mcq'); save(); updateProgress(unitId); }
+      var body = why + '<div>'+ (q.ex||'') +'</div>';
+      // a restored answer keeps the explanation folded, so pages laid out for step mode stay the same height
+      fb.innerHTML = (i===q.ans ? '✓ ถูกต้อง. ' : '✗ ยังไม่ใช่. ') + (record ? body : '<details><summary>ดูคำอธิบายอีกครั้ง</summary>' + body + '</details>');
+      if (record){ if (st.mcq[qid]===undefined) st.mcq[qid] = (i===q.ans?1:0); pk(st).mcq[qid] = i; logStudy('mcq'); save(); updateProgress(unitId); }
     }
     el.querySelectorAll('input').forEach(function(inp){ inp.onchange = function(){ show(+inp.value, true); }; });
+    /* D73: show the last answer again after a reload (before: only the first-try score was kept, so the page looked blank) */
+    var last = pk(st).mcq[qid];
+    if (last === undefined && st.mcq[qid] === 1) last = q.ans; // answered before D73 and right first time: show the right answer
+    if (last !== undefined && last < q.opts.length){ var r = el.querySelectorAll('.opts input')[last]; if (r) r.checked = true; show(last, false); }
     if (st.mcq[qid]!==undefined){ el.insertAdjacentHTML('beforeend','<div class="src">ตอบไปแล้ว: '+(st.mcq[qid]?'ครั้งแรกถูก':'ครั้งแรกผิด')+' (ลองใหม่ได้)</div>'); }
   }
 
@@ -954,21 +961,27 @@ var ETC = (function(){
     el.innerHTML = html; el.classList.add('card');
     var inp = el.querySelector('input'), fb = el.querySelector('.fb'), hb = el.querySelector('.hints');
     var hintN = 0, tries = 0;
-    el.querySelector('button').onclick = function(){
+    function check(record){
       var v = parseFloat(inp.value); if (isNaN(v)) return;
-      tries++;
+      if (record) tries++;
       var ok = Math.abs(v - q.ans) <= (q.tol!==undefined ? q.tol : Math.abs(q.ans)*0.01 + 1e-9);
-      fb.className = 'fb show ' + (ok?'ok':'no'); tone(ok?'ok':'no');
+      fb.className = 'fb show ' + (ok?'ok':'no'); if (record) tone(ok?'ok':'no');
       if (ok){ fb.innerHTML = '✓ ถูกต้อง (' + q.ans + ' ' + (q.unit||'') + ')' + (q.sol? '<details><summary>ดูวิธีทำเต็ม</summary>'+q.sol+'</details>' : ''); }
       else {
         var extra = '';
         (q.traps||[]).forEach(function(t){ if (Math.abs(v-t.v) <= Math.abs(t.v)*0.01+1e-9) extra = '<div>'+t.msg+'</div>'; });
         fb.innerHTML = '✗ ยังไม่ใช่' + extra + (tries>=2 && q.sol ? '<details><summary>ดูวิธีทำเต็ม</summary>'+q.sol+'</details>' : '<div class="small">ลองใหม่ หรือกด "ขอคำใบ้"</div>');
       }
+      if (!record) return;
       if (st.num[qid]===undefined){ st.num[qid] = ok?1:0; }
       else if (ok && st.num[qid]===0) st.num[qid]=0.5;
+      pk(st).num[qid] = [inp.value, tries];
       logStudy('num'); save(); updateProgress(unitId);
-    };
+    }
+    el.querySelector('button').onclick = function(){ check(true); };
+    inp.onkeydown = function(e){ if (e.key === 'Enter') check(true); };
+    var lastN = pk(st).num[qid];
+    if (lastN){ inp.value = lastN[0]; tries = lastN[1] || 1; check(false); }
     el.querySelector('.hint').onclick = function(){
       if (!q.hints || hintN>=q.hints.length){ this.disabled = true; return; }
       hb.insertAdjacentHTML('beforeend','<div class="fb show info">คำใบ้ '+(hintN+1)+': '+q.hints[hintN]+'</div>');
@@ -991,7 +1004,8 @@ var ETC = (function(){
       var t = document.getElementById(target); if (!t) return;
       var ok = (ta.value.trim().length >= minc);
       t.querySelectorAll('button.reveal').forEach(function(b){ b.disabled = !ok; });
-      var note = t.querySelector('.gate-note'); if (note) note.style.display = ok?'none':'block';
+      var hb = t.querySelector('.hidden-body'), opened = hb && hb.style.display === 'block';
+      var note = t.querySelector('.gate-note'); if (note) note.style.display = (ok || opened)?'none':'block';
     }
     setTimeout(gate, 0);
   }
@@ -1017,11 +1031,31 @@ var ETC = (function(){
     el.querySelector('.cmp-dl').onclick = function(){ var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ta.value], {type:'text/plain;charset=utf-8'})); a.download = U.id + '-my-work.txt'; document.body.appendChild(a); a.click(); a.remove(); };
   }
 
-  function renderReveal(el){
+  function renderReveal(el, unitId, key){
     var inner = el.innerHTML;
     el.innerHTML = '<div class="gate-note small">ลองเขียนคำตอบของตัวเองก่อน แล้วปุ่มนี้จะกดได้ (การลองก่อนช่วยให้จำและเข้าใจดีขึ้น)</div><button class="reveal">เปิดดูคำตอบตัวอย่าง</button><div class="hidden-body" style="display:none"></div>';
     el.querySelector('.hidden-body').innerHTML = inner;
-    el.querySelector('button.reveal').onclick = function(){ el.querySelector('.hidden-body').style.display='block'; this.style.display='none'; };
+    var btn = el.querySelector('button.reveal');
+    function open(){ el.querySelector('.hidden-body').style.display='block'; btn.style.display='none'; var g = el.querySelector('.gate-note'); if (g) g.style.display='none'; }
+    btn.onclick = function(){ open(); if (unitId){ pk(u(unitId)).rev[key] = 1; save(); } };
+    if (unitId && pk(u(unitId)).rev[key]) { open(); el.setAttribute('data-opened', '1'); }
+  }
+  /* D73: per-unit "what is on screen" store (last MCQ pick, last number typed, opened model answers, simulator settings) */
+  function pk(st){ var v = st.view || (st.view = {}); ['mcq','num','rev','sim'].forEach(function(k){ if (!v[k]) v[k] = {}; }); return v; }
+  /* simulators are hand-written per unit; remember their controls generically and replay them through the normal input/change events */
+  function simKeys(){ var out = []; document.querySelectorAll('.sim').forEach(function(sim, n){ var sid = sim.id || ('sim' + n);
+      sim.querySelectorAll('input, select').forEach(function(x, k){ if (x.type === 'button' || x.type === 'file' || x.disabled) return; out.push([sid + ':' + (x.id || ('i' + k)), x, sim]); }); }); return out; }
+  function simVal(x){ return x.type === 'checkbox' || x.type === 'radio' ? (x.checked ? 1 : 0) : x.value; }
+  function simPersist(unitId){
+    var st = pk(u(unitId)).sim, keys = Object.keys(st);
+    if (keys.length){ var guard = 0; // replay in page order; a control may build others, so look them up again after each one
+      keys.forEach(function(){ if (guard++ > 400) return; simKeys().forEach(function(e){ var v = st[e[0]]; if (v === undefined || String(simVal(e[1])) === String(v)) return;
+        if (e[1].type === 'checkbox' || e[1].type === 'radio') e[1].checked = !!v; else e[1].value = v;
+        try { e[1].dispatchEvent(new Event('input', {bubbles:true})); e[1].dispatchEvent(new Event('change', {bubbles:true})); } catch(err){} }); }); }
+    var t = null;
+    function snap(){ t = null; var s2 = pk(u(unitId)).sim; simKeys().forEach(function(e){ s2[e[0]] = simVal(e[1]); }); save(); }
+    function later(){ if (!t) t = setTimeout(snap, 250); }
+    document.querySelectorAll('.sim').forEach(function(sim){ sim.addEventListener('input', later); sim.addEventListener('change', later); sim.addEventListener('click', function(){ setTimeout(later, 0); }); });
   }
 
   function renderRubric(el, unitId, rid){
@@ -1274,12 +1308,13 @@ var ETC = (function(){
             cando: U.cando||'', nc: (U.cards||[]).length, cardIds: (U.cards||[]).map(function(c){return c.id;})};
     document.querySelectorAll('[data-mcq]').forEach(function(el){ var id=el.getAttribute('data-mcq'); renderMCQ(el, U.id, U.mcq[id], id); });
     document.querySelectorAll('[data-num]').forEach(function(el){ var id=el.getAttribute('data-num'); renderNum(el, U.id, U.num[id], id); });
-    document.querySelectorAll('[data-reveal-body]').forEach(renderReveal);
+    document.querySelectorAll('[data-reveal-body]').forEach(function(el, n){ renderReveal(el, U.id, 'rv' + n); });
     document.querySelectorAll('[data-text]').forEach(function(el){ renderText(el, U.id, el.getAttribute('data-text')); });
     document.querySelectorAll('[data-rubric]').forEach(function(el){ renderRubric(el, U.id, el.getAttribute('data-rubric')); });
     document.querySelectorAll('[data-done]').forEach(function(el){ renderDone(el, U.id, el.getAttribute('data-done')); });
     document.querySelectorAll('[data-compile]').forEach(function(el){ renderCompile(el, U); });
     var cel = document.getElementById('cards'); if (cel) renderCards(cel, U.id, U.cards||[]);
+    try { simPersist(U.id); } catch(e){}
     updateProgress(U.id);
     renderLive();
     markDarkText();
