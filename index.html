@@ -1400,7 +1400,7 @@ var ETC = (function(){
     svg+='</svg>';
     h += '<div class="card sim"><b>วันที่ได้เรียนในแต่ละสัปดาห์</b> <span class="small">(เป้าหมายที่ยั่งยืน: 3–5 วัน/สัปดาห์ — ไม่ต้องทุกวัน สัปดาห์ที่พลาดไม่ได้ลบสิ่งที่เรียนมา)</span>'+svg+'</div>';
     // ---------- skill profile (D54): strength per skill area, compared with yourself 4 weeks ago ----------
-    var AREAS = MAP.areas || [], unitArea = {};
+    var AREAS = (MAP.areas || []).concat([['zh','🀄','ภาษาจีน',[],[]]]), unitArea = {};  // D62: Chinese = self-reported HSK level (S.set.hsk), not unit progress
     AREAS.forEach(function(a){ MAP.tracks.forEach(function(t){ if (a[3].indexOf(t.id) >= 0) t.units.forEach(function(u){ unitArea[u[0]] = a[0]; }); }); a[4].forEach(function(id){ unitArea[id] = a[0]; }); });
     var cardsByArea = {}; ALLCARDS.forEach(function(c){ var a = unitArea[c.unit]; if (a) (cardsByArea[a] = cardsByArea[a] || []).push(c.id); });
     function strength(){
@@ -1415,6 +1415,8 @@ var ETC = (function(){
       return out;
     }
     var NOW = strength();
+    var HSK = +(S.set.hsk||0), P4p = BUILT.P4 ? ETC.unitProgress('P4', BUILT.P4) : 0;
+    NOW.zh = {cov: Math.min(1,HSK/6), mem: P4p, v: Math.round(100*(0.9*Math.min(1,HSK/6) + 0.1*P4p)), zh: true};
     // one snapshot per day, kept ~6 months, so growth can be shown against your own past
     S.snap = S.snap || {}; var tk = String(ETC.today()), snapNow = {};
     AREAS.forEach(function(a){ snapNow[a[0]] = NOW[a[0]].v; });
@@ -1445,8 +1447,9 @@ var ETC = (function(){
       h += '<div class="skrow" title="เรียนแล้ว '+Math.round(n.cov*100)+'% · จำได้มั่นคง '+Math.round(n.mem*100)+'%"><div class="small skname">'+a[1]+' '+a[2]+'</div>' +
         '<div class="bar skbar"><i style="width:'+n.v+'%"></i>'+(pv !== null ? '<b class="past" style="left:'+pv+'%"></b>' : '')+'</div>' +
         '<div class="small sknum">'+n.v+'%'+(up > 0 ? ' <span style="color:var(--ok)">▲'+up+'</span>' : '')+'</div></div>' +
-        '<div class="small skdet">เรียนแล้ว '+Math.round(n.cov*100)+'% · จำได้มั่นคง '+Math.round(n.mem*100)+'%</div>';
+        '<div class="small skdet">'+(n.zh ? 'มาจากระดับ HSK ที่คุณเลือกด้านล่าง (90%, เต็มที่ HSK 6) + บท P4 (10%)' : 'เรียนแล้ว '+Math.round(n.cov*100)+'% · จำได้มั่นคง '+Math.round(n.mem*100)+'%')+'</div>';
     });
+    h += '<div class="small" style="margin-top:.6rem">🀄 <label>ระดับภาษาจีนตอนนี้ (ผลสอบ HSK หรือประเมินเอง) <select id="sk-hsk">' + [0,1,2,3,4,5,6,7,8,9].map(function(l){ return '<option value="'+l+'"'+(l===HSK?' selected':'')+'>'+(l?'HSK '+l:'ยังไม่ถึง HSK 1')+'</option>'; }).join('') + '</select></label> · เป้าใน R1: HSK 2–3 ปีแรก, 3–4 ปีที่สอง, 4–5 + จีนธุรกิจ ปีที่ 3–4 · ภาษาเรียนกับครูและฝึกพูดจริง คอร์สนี้ช่วยวางแผนและติดตามเท่านั้น</div>';
     h += '</div>';
     // can-do statements
     if (unitsDone.length){
@@ -1464,6 +1467,7 @@ var ETC = (function(){
       h += '</ul></div>';
     }
     D.innerHTML = h;
+    var hs = document.getElementById('sk-hsk'); if (hs) hs.onchange = function(){ S.set.hsk = +hs.value; ETC.save(); location.reload(); };
     var sv = document.getElementById('sk-view'); if (sv) sv.onclick = function(){ S.set.radar = !S.set.radar; ETC.save(); location.reload(); };
   })();
 })();</script>
