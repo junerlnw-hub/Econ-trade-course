@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>D16 รูปแบบการเจรจาและการระงับข้อพิพาท</title><style>:root{--fs:17px;--bg:#fbfaf7;--card:#fff;--ink:#1f2328;--muted:#5b6470;--line:#e3e0d8;--accent:#005A8C;--accent2:#9A4A00;--ok:#007A55;--bad:#C62828;--soft:#eef4f8;--warn:#fff6e5;--btntext:#fff}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+a{color:var(--accent)}a:visited{color:var(--accent)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Sarabun","Thonburi","Leelawadee UI","Tahoma",system-ui,sans-serif;line-height:1.75}
+header.top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);padding:.5rem 1rem;display:flex;gap:.75rem;align-items:center;flex-wrap:wrap}
+header.top a{color:var(--accent);text-decoration:none;font-weight:600}
+header.top .sp{flex:1}
+main{max-width:860px;margin:0 auto;padding:1.25rem 1rem 5rem}
+h1{font-size:1.7rem;line-height:1.3;margin:.5rem 0}
+h2{font-size:1.3rem;margin-top:2.2rem;padding-top:.6rem;border-top:2px solid var(--line)}
+h3{font-size:1.08rem;margin-top:1.5rem}
+.en{color:var(--muted);font-style:italic}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem 1.1rem;margin:1rem 0}
+.case{background:var(--warn);border-left:5px solid var(--accent2)}
+.intuition{background:var(--soft);border-left:5px solid var(--accent)}
+.formula{background:#fff;border:2px dashed var(--accent);text-align:center;font-size:1.15rem;padding:.8rem;border-radius:10px;margin:1rem 0;font-family:"Cambria Math","STIX Two Math",serif}
+.sym{width:100%;border-collapse:collapse;margin:.5rem 0}
+.sym td,.sym th{border:1px solid var(--line);padding:.35rem .55rem;vertical-align:top}
+.sym th{background:#f4f2ec;text-align:left}
+.step{counter-increment:st;margin:.45rem 0;padding-left:2.1rem;position:relative}
+.step::before{content:counter(st);position:absolute;left:0;top:.1rem;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--accent);color:#fff;text-align:center;font-size:.85rem;line-height:1.5rem}
+.steps{counter-reset:st}
+.src{font-size:.85rem;color:var(--muted)}
+.flag{background:#fdecea;border-left:4px solid var(--bad);padding:.5rem .8rem;border-radius:6px;font-size:.92rem}
+.why{font-size:.9rem;color:var(--muted);border-left:3px solid var(--line);padding-left:.7rem}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--btntext);border-radius:8px;padding:.35rem .9rem;margin:.2rem .2rem .2rem 0}
+button.ghost{background:#fff;color:var(--accent)}
+button:disabled{opacity:.5;cursor:default}
+input[type=number],input[type=text],textarea,select{font:inherit;border:1px solid #bbb;border-radius:6px;padding:.3rem .5rem}
+textarea{width:100%;min-height:8rem}
+.q{margin:.6rem 0}
+.opts label{display:block;padding:.35rem .6rem;border:1px solid var(--line);border-radius:8px;margin:.3rem 0;cursor:pointer;background:#fff}
+.opts label:hover{background:#f6f8fa}
+.opts label.correct{border-color:var(--ok);background:#e8f5e9}
+.opts label.wrong{border-color:var(--bad);background:#ffebee}
+.fb{margin-top:.4rem;padding:.5rem .75rem;border-radius:8px;display:none}
+.fb.show{display:block}
+.fb.ok{background:#e8f5e9;border-left:4px solid var(--ok)}
+.fb.no{background:#ffebee;border-left:4px solid var(--bad)}
+.fb.info{background:var(--soft);border-left:4px solid var(--accent)}
+details{margin:.5rem 0}
+summary{cursor:pointer;color:var(--accent);font-weight:600}
+.done-row{display:flex;justify-content:flex-end;margin-top:.6rem}
+.done-row label{font-size:.9rem;color:var(--muted)}
+.terms{width:100%;border-collapse:collapse}
+.terms td,.terms th{border-bottom:1px solid var(--line);padding:.35rem .4rem;text-align:left;vertical-align:top}
+.pill{display:inline-block;font-size:.78rem;padding:.05rem .55rem;border-radius:999px;background:#eee;color:#333;margin-right:.3rem}
+.pill.M{background:#1f5f8b;color:#fff}.pill.W{background:#6c8ebf;color:#fff}.pill.A{background:#ccc}
+.bar{height:10px;background:#eee;border-radius:6px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--ok)}
+.sim{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.8rem;margin:1rem 0}
+.sim svg{width:100%;height:auto;display:block}
+.sim .ctrl{display:flex;flex-wrap:wrap;gap:.8rem 1.5rem;margin-top:.5rem;font-size:.92rem}
+.sim .ctrl label{display:flex;align-items:center;gap:.4rem}
+.toc{font-size:.95rem}
+.toc a{color:var(--accent)}
+.rubric td{font-size:.92rem}
+.small{font-size:.88rem}
+@media print{header.top,button{display:none}}
+.sim svg text{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+
+/* signaling: label each block type so the eye knows what kind of content it is */
+.case::before,.intuition::before,.formula::before{display:block;font-size:.75rem;font-weight:700;letter-spacing:.04em;margin-bottom:.3rem;font-family:"Sarabun","Thonburi",system-ui,sans-serif}
+.case::before{content:"📌 กรณีจริง (CASE)";color:var(--accent2)}
+.intuition::before{content:"💡 สัญชาตญาณ (INTUITION)";color:var(--accent)}
+.formula::before{content:"∑ สูตร (FORMULA)";color:var(--accent);text-align:left}
+.steps>b:first-child,.steps>p:first-child{display:block}
+h2{color:#173f5f}
+.card{box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.speak{border:none;background:none;color:var(--accent);padding:0 .2rem;margin:0;cursor:pointer;font-size:1rem}
+.tools{display:flex;gap:.3rem;align-items:center}
+.tools button{padding:.2rem .55rem}
+/* dark mode for night study: dark grey (not pure black) + desaturated light accents, all text >= 4.5:1 contrast (WCAG AA) */
+body.dark{--bg:#121417;--card:#1c2026;--ink:#e6e6e6;--muted:#b0b8c2;--line:#323843;--soft:#1a2733;--warn:#2b2416;--accent:#7CC4F0;--accent2:#F0B44C;--ok:#6FD3A0;--bad:#FF8A80;--btntext:#0d1b26}
+body.dark header.top{background:#1c2026}
+body.dark .formula,body.dark .opts label{background:#1c2026}
+body.dark .sym th{background:#232831}
+body.dark .opts label.correct{background:#173327}body.dark .opts label.wrong{background:#3a1f1f}
+body.dark .fb.ok{background:#173327}body.dark .fb.no{background:#3a1f1f}body.dark .fb.info{background:#1a2733}
+body.dark input,body.dark textarea,body.dark select{background:#121417;color:#e6e6e6;border-color:#4a515c}
+body.dark button.ghost,body.dark label.btn{background:#1c2026!important;color:var(--accent)!important}
+body.dark h2{color:#a9d6f5}
+body.dark .flag{background:#3a1f1f}
+body.dark .bar{background:#323843}
+body.dark .pill{background:#323843;color:#e6e6e6}body.dark .pill.M{background:#7CC4F0;color:#0d1b26}body.dark .pill.W{background:#4b7fa6;color:#fff}
+/* charts keep a light "paper" panel in dark mode so their colours stay readable */
+body.dark .sim{background:#eceae4;color:#1f2328;border-color:#4a515c}
+body.dark .sim .small,body.dark .sim b{color:#1f2328}
+body.dark .sim input{background:#fff;color:#1f2328}
+body.dark .sim button.ghost{background:#fff!important;color:#005A8C!important}
+@media (max-width:600px){html{font-size:calc(var(--fs) - 1px)}main{padding:.8rem .6rem 4rem}.formula{font-size:1rem}}
+.win{background:#eef7ee;border-left:5px solid var(--ok)}
+.win::before{content:"🎉 ความสำเร็จ (ACHIEVEMENTS)";display:block;font-size:.75rem;font-weight:700;color:var(--ok);margin-bottom:.3rem}
+body.dark .win{background:#1d3321}
+.persp{background:var(--card);border:1px solid var(--line,#ccc);border-left:5px solid var(--accent2);border-radius:8px;padding:.8rem 1rem;margin:1rem 0}
+.persp::before{content:"👥 หลายมุมมอง (PERSPECTIVES): รัฐ · ผู้ประกอบการ · NGO/องค์การระหว่างประเทศ";display:block;font-size:.75rem;font-weight:700;color:var(--accent2);margin-bottom:.3rem}
+.persp dl{display:grid;grid-template-columns:fit-content(40%) minmax(0,1fr);gap:.3rem .8rem;margin:0}.persp dt{font-weight:700}.persp dd{margin:0}
+
+/* hub hero + simple mode */
+.hero{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:.6rem}
+a.btn.big,.btn.big{display:inline-block;font-size:1.1rem;padding:.8rem 1.2rem;border-radius:12px;text-decoration:none;background:var(--accent);color:var(--btntext);font-weight:700}
+a.btn.big.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+body.simple main > :not(#today){display:none}
+body.simple main{display:flex;flex-direction:column;justify-content:center;min-height:70vh}
+body.simple #today{font-size:1.1rem;padding:2rem}
+/* fast-changing info tag */
+.live{display:inline-block;font-size:.78rem;font-weight:700;color:var(--accent2);border:1px solid var(--accent2);border-radius:999px;padding:.05rem .55rem;margin:.1rem .2rem;white-space:nowrap}
+.live::before{content:"⏳ ข้อมูลเปลี่ยนเร็ว · "}
+/* step-by-step mode */
+body.stepmode main{max-width:760px}
+body.stepmode .pg{display:none}
+body.stepmode .pg.on{display:block;animation:pgin .18s ease-out;max-height:var(--pgH,70vh);overflow-y:auto;overflow-x:hidden}
+html:has(body.stepmode),body.stepmode{overflow:hidden;height:100%}
+body.stepmode main.measuring .pg{display:block!important;visibility:hidden;position:absolute;left:-9999px;width:var(--pgW,min(760px,100vw - 32px))}
+body.stepmode .pg.scrolly{box-shadow:inset 0 -14px 10px -10px rgba(0,0,0,.18)}
+@keyframes pgin{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){body.stepmode .pg.on{animation:none}}
+.stepnav{display:none}
+body.stepmode .stepnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;gap:.6rem;align-items:center;justify-content:center;padding:.6rem;background:var(--card);border-top:1px solid var(--line)}
+body.stepmode{padding-bottom:70px}
+.stepnav button{font-size:1.05rem;padding:.6rem 1.2rem}
+.stepnav .bar{flex:0 1 260px;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.stepnav .bar i{display:block;height:100%;background:var(--accent)}
+.pg.cover .startbtn{margin-top:1rem}
+.live-links{font-size:.8rem;white-space:nowrap}.live-links a{margin-left:.35rem;text-decoration:none;border-bottom:1px dotted var(--accent)}
+.hist{background:var(--card);border:1px solid var(--line);border-left:5px solid #7A5C99;border-radius:8px;padding:.8rem 1rem;margin:1rem 0}
+.hist::before{content:"📜 บริบทประวัติศาสตร์ (HISTORY)";display:block;font-size:.75rem;font-weight:700;color:#7A5C99;margin-bottom:.3rem}
+body.dark .hist{border-left-color:#C3A6E0}body.dark .hist::before{color:#C3A6E0}
+.worked{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:8px;padding:.8rem 1rem;margin:1rem 0}
+.worked::before{content:"✅ มาตรการที่ได้ผล และเงื่อนไขที่ทำให้ได้ผล (WHAT WORKED)";display:block;font-size:.75rem;font-weight:700;color:var(--ok);margin-bottom:.3rem}
+/* recap page */
+.tabs{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.6rem}
+.tab{background:transparent;color:var(--accent)}.tab.on{background:var(--accent);color:var(--btntext)}
+table.recap{width:100%;border-collapse:collapse}table.recap td,table.recap th{border-bottom:1px solid var(--line);padding:.35rem .4rem;vertical-align:top;text-align:left}
+table.recap.hide tr:not(:first-child) td.ans{color:transparent;text-shadow:none;cursor:pointer;background:repeating-linear-gradient(45deg,var(--line),var(--line) 4px,transparent 4px,transparent 8px)}
+table.recap.hide tr:not(:first-child) td.ans *{visibility:hidden}
+table.recap.hide tr.show td.ans{color:inherit;background:none}table.recap.hide tr.show td.ans *{visibility:visible}
+.pill.ok{background:var(--ok);color:var(--btntext)}.pill.mid{background:var(--accent2);color:var(--btntext)}.pill.no{background:transparent;color:var(--muted);border:1px solid var(--muted)}
+ul.stat li.muted{color:var(--muted)}ul.keys li{margin:.4rem 0}
+.gate{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:1rem}
+.gate .card{max-width:560px;background:var(--card)}
+body.gated{overflow:hidden}
+.locked{color:var(--muted)}.lockbar{margin:.3rem 0 .8rem}
+.pill.ready{background:#e8f5e9;color:#1b5e20}body.dark .pill.ready{background:#1d3321;color:#6FD3A0}
+/* journey / skill tree */
+main.wide{max-width:1200px}
+.treewrap{overflow:auto;border-radius:14px;margin:1rem 0;max-height:75vh;box-shadow:0 2px 14px rgba(0,0,0,.25)}
+.treewrap svg{display:block}
+.node:focus circle{stroke:#F0B44C;stroke-width:3}
+.rank{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center;background:linear-gradient(120deg,#1d2a3a,#2b2140);color:#eef2f7;border:0}
+.rank .small,.rank .muted{color:#cfd8e3}.rank .rkname{font-size:1.4rem;font-weight:700;color:#F0B44C}.rank .bar{flex:1 1 200px}
+.dot{display:inline-block;width:.8rem;height:.8rem;border-radius:50%;vertical-align:middle;border:1px solid #888}
+.dot.d0{background:#3a3f4b}.dot.d1{background:#565d6b}.dot.d2{background:#7CC4F0}.dot.d3{background:#F0B44C}.dot.d4{background:#6FD3A0}
+.rank .bar{background:rgba(255,255,255,.15)}.rank .bar i{background:#F0B44C}
+.node{outline:none}
+img.cflag{height:.95em;width:1.27em;object-fit:cover;vertical-align:-.1em;border:1px solid var(--line);border-radius:2px;margin-right:.2em}
+.more{background:var(--card);border:1px dashed var(--accent);border-radius:8px;padding:.8rem 1rem;margin:1rem 0}
+.more::before{content:"📺 สื่อเสริม (ออนไลน์ · ไม่บังคับ)";display:block;font-size:.75rem;font-weight:700;color:var(--accent);margin-bottom:.3rem}
+figure.viz{margin:1rem 0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.6rem}
+figure.viz svg{width:100%;height:auto;display:block}
+figure.viz figcaption{font-size:.85rem;color:var(--muted);margin-top:.3rem}
+svg.map .sea{fill:#d7e8f3}svg.map .land{fill:#e8e1cf;stroke:#a89a7a;stroke-width:.6}svg.map .land.hl{fill:#f2c46d;stroke:#9A4A00;stroke-width:1}svg.map .land.hl2{fill:#005A8C}
+svg.map .route{fill:none;stroke:#C62828;stroke-width:3;stroke-linejoin:round}svg.map .route.alt{stroke:#9A4A00;stroke-width:2;stroke-dasharray:6 5}svg.map .route.kra{stroke:#7A5C99;stroke-width:4;stroke-dasharray:3 3}
+svg.map .mk{fill:#C62828;stroke:#fff;stroke-width:1.5}svg.map .mk.alt{fill:#9A4A00}svg.map .mk.sg{fill:#005A8C}svg.map .mknum{fill:#fff;font-size:10px;font-weight:700;text-anchor:middle}
+svg.map .lb{font-size:13px;font-weight:700;fill:#1f2328;paint-order:stroke;stroke:#fff;stroke-width:3px}svg.map .lb.s{font-size:11px;font-weight:600}svg.map .lb.b{font-size:15px}svg.map .lb.sea{font-size:12px;font-style:italic;fill:#4a6a85;font-weight:400}
+body.dark svg.map .sea{fill:#1b2a38}body.dark svg.map .land{fill:#3a3a33;stroke:#6b6450}body.dark svg.map .lb{fill:#e6e6e6;stroke:#121417}body.dark svg.map .lb.sea{fill:#8fb3cf}
+.sim svg text:not([fill]),.vt text:not([fill]){fill:var(--ink)}
+body.dark .sim svg text:not([fill]),body.dark .sim .vt text:not([fill]){fill:#1f2328}
+body.dark svg.map .land.hl{fill:#9a7a2e;stroke:#F0B44C}body.dark svg.map .land.hl2{fill:#7CC4F0}
+svg.tl .axis{stroke:var(--muted);stroke-width:3}svg.tl .stem{stroke:var(--line);stroke-width:1.5}svg.tl .yr{font-size:14px;font-weight:700;text-anchor:middle}svg.tl .ev{font-size:11px;fill:var(--ink);text-anchor:middle}svg.tl .lg{font-size:12px;fill:var(--ink)}
+
+body.stepmode .cont::before{opacity:.6}
+.live{white-space:normal}
+body.stepmode .sim svg,body.stepmode figure.viz svg{max-height:38vh}body.stepmode .toc{margin-top:0}
+/* D36 who gains / who loses lens */
+.gl{background:var(--card);border:1px solid var(--line);border-left:5px solid #B8860B;border-radius:8px;padding:.8rem 1rem;margin:1rem 0}
+.gl::before{content:"⚖️ ใครได้ ใครเสีย (WHO GAINS, WHO LOSES)";display:block;font-size:.75rem;font-weight:700;color:#8A6400;margin-bottom:.3rem}
+body.dark .gl{border-left-color:#E0B84A}body.dark .gl::before{color:#E0B84A}
+.gl table{width:100%}
+
+body.dark figure text[fill="#222"],body.dark figure text[fill="#333"],body.dark figure text[fill="#555"],body.dark figure text[fill="#666"],body.dark figure text[fill="#777"],body.dark figure text[fill="#173f5f"],body.dark figure text[fill="#1f5f8b"]{fill:var(--ink)}
+@media(max-width:560px){.persp dl{grid-template-columns:minmax(0,1fr);gap:.1rem}.persp dd{margin-bottom:.45rem}}
+@media(max-width:900px){main table{display:block;overflow-x:auto;max-width:100%}}
+select{max-width:100%}
+main{overflow-wrap:break-word}.sim .ctrl label{max-width:100%;flex-wrap:wrap}.sim .ctrl select{min-width:0;max-width:100%}
+body.dark .sim .sym th{background:#f4f2ec;color:#1f2328}body.dark .sim select{background:#fff;color:#1f2328}
+.law{background:var(--card);border:1px solid var(--line);border-left:5px solid #37474F;border-radius:8px;padding:.8rem 1rem;margin:1rem 0}
+.law::before{content:"⚖️ ฐานอำนาจตามกฎหมาย (LEGAL BASIS)";display:block;font-size:.75rem;font-weight:700;color:#37474F;margin-bottom:.3rem}
+body.dark .law{border-left-color:#90A4AE}body.dark .law::before{color:#B0BEC5}
+.law dl{display:grid;grid-template-columns:fit-content(34%) minmax(0,1fr);gap:.2rem .7rem;margin:.2rem 0}.law dt{font-weight:700}.law dd{margin:0}
+@media(max-width:560px){.law dl{grid-template-columns:minmax(0,1fr);gap:.1rem}.law dd{margin-bottom:.45rem}}
+a.srcchip{display:inline-block;font-size:.78rem;padding:.05rem .45rem;border:1px solid var(--line);border-radius:999px;text-decoration:none;white-space:nowrap}
+table.recap tr.grp td{background:var(--line);font-weight:700;font-size:.85rem}
+.agmap.hide li .ans{color:transparent;background:repeating-linear-gradient(45deg,var(--line),var(--line) 4px,transparent 4px,transparent 8px);cursor:pointer}
+.agmap.hide li.show .ans{color:inherit;background:none}
+
+.ckgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.6rem}.ckgrid .law{margin:.3rem 0;font-size:.9rem}.ckgrid .law dl{grid-template-columns:minmax(0,1fr)}.ckset summary{cursor:pointer}
+
+/* D49 phones/tablets/landscape: compact header (tools fold behind ⚙️) */
+#btn-more{display:none}
+@media (max-width:900px), (max-height:500px){
+  header.top{padding:.35rem .6rem;gap:.4rem}
+  header.top button,header.top label.btn{padding:.3rem .55rem;min-height:36px}
+  #btn-more{display:inline-block}
+  header.top:not(.open) > button:not(#btn-more):not(#btn-calc),header.top:not(.open) > label.btn,
+  header.top:not(.open) .tools > :not(#btn-step){display:none}
+  header.top.open .tools,header.top.open > button,header.top.open > label.btn{display:inline-flex;flex-wrap:wrap;gap:.4rem}
+  body.stepmode .stepnav{gap:.45rem;padding:.5rem .6rem}
+  .stepnav button{white-space:nowrap;padding:.55rem .8rem;font-size:1rem}
+  .stepnav .bar{flex:1 1 auto;min-width:40px}
+  #pg-n{white-space:nowrap}
+}
+@media (pointer:coarse){main input[type=checkbox],main input[type=radio]{width:1.25rem;height:1.25rem;vertical-align:-.2rem}}
+
+/* D52–D54 focus tiers + skill profile */
+.tier{display:inline-block;min-width:1.3em;padding:0 .3em;border-radius:6px;font-size:.85em;font-weight:700;text-align:center;line-height:1.4;border:1px solid var(--line)}
+.tier.t1{background:var(--accent);color:var(--btntext,#fff);border-color:var(--accent)}
+.tier.t2{color:var(--accent);border-color:var(--accent)}
+.tier.t3{color:var(--muted)}
+.tier.t4{color:var(--muted);border-style:dashed}
+.skrow{display:flex;align-items:center;gap:.6rem;margin:.45rem 0 0}
+.skname{width:38%}
+.skbar{flex:1;position:relative;overflow:visible}
+.skbar .past{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--muted);transform:translateX(-1px)}
+.sknum{width:4.2rem;text-align:right}
+.skdet{margin:0 0 .2rem 38%;padding-left:.6rem;opacity:.8;font-size:.78rem}
+@media (max-width:600px){.skname{width:44%}.skdet{margin-left:44%}}
+.tier.lt{background:none;color:var(--accent);border:1px dashed var(--accent)}
+
+.nextrec{max-width:860px;margin:-3.5rem auto 2rem;padding:0 1rem}
+body.stepmode .nextrec{display:none}
+body.dark svg text[data-dk],body.dark svg text[data-dk] tspan{fill:var(--ink)}
+
+/* D57 constellation map */
+.jmain{padding-top:.6rem;padding-bottom:1rem}
+.jmain .rank{padding:.5rem .9rem;margin-bottom:.5rem}.jmain .rank .rkname{font-size:1.15rem}
+.treewrap{position:relative;overflow:auto;border-radius:16px;margin:.4rem 0;max-height:none;background-color:#0b0e20;background-image:radial-gradient(1.2px 1.2px at 23px 31px,rgba(255,255,255,.55),transparent 60%),radial-gradient(1px 1px at 97px 71px,rgba(255,255,255,.4),transparent 60%),radial-gradient(1.4px 1.4px at 151px 13px,rgba(220,235,255,.5),transparent 60%),radial-gradient(ellipse 60% 55% at 50% 42%,#1b2140 0%,#11142a 60%,#0b0e20 100%);background-size:173px 113px,131px 97px,211px 149px,100% 100%;background-attachment:local,local,local,local;box-shadow:0 4px 24px rgba(10,8,40,.45)}
+.treewrap.zoomed{cursor:grab}.treewrap.grab{cursor:grabbing;user-select:none}
+.treewrap svg{display:block;margin:0 auto}
+.treewrap .node{cursor:pointer;outline:none}
+.treewrap .node:focus-visible circle:nth-child(2),.treewrap .node.sel circle:nth-child(2){stroke:#fff;stroke-width:2}
+.treewrap .node:hover{filter:brightness(1.25)}
+.treewrap .ln{transition:opacity .15s}
+#tree.focus .ln{opacity:.05}
+#tree.focus .node,#tree.tfocus .node{opacity:.3;transition:opacity .15s}
+#tree.focus .node.near,#tree.tfocus .node.near{opacity:1}
+#tree.tfocus .ln{opacity:.04}
+#tree.tfocus .ln.tr{opacity:.85;stroke-dasharray:none;stroke-width:1.4}
+#tree.em1 .ln:not(.lit){display:none}
+#tree.em2 .ln{display:none}
+#tree.em2.tfocus .ln.tr,#tree.em1.tfocus .ln.tr{display:inline}
+#hlg,#hll{pointer-events:none}
+.treewrap .lane{cursor:pointer;outline:none}
+.treewrap .lane:hover text,.treewrap .lane:focus-visible text,.treewrap .lane.on text{fill:#fff;text-decoration:underline}
+.jmini{position:absolute;right:8px;bottom:8px;width:150px;height:84px;z-index:2;border:1px solid rgba(233,214,161,.5);border-radius:6px;overflow:hidden;cursor:pointer;opacity:.92}
+.jmini svg{width:100%;height:100%;display:block}
+.jtoast{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:4;background:rgba(20,24,50,.92);color:#f1e7c8;padding:.3rem .7rem;border-radius:10px;font-size:.85rem;max-width:90%}
+.tctl{flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 16px)}
+.tctl button.on{background:#f1e7c8;color:#1a1530}
+.tctl input{background:rgba(20,24,50,.75);color:#f1e7c8;border:1px solid rgba(233,214,161,.35);border-radius:8px;padding:.15rem .4rem;width:11rem;font:inherit;font-size:.85rem}
+.tctl input::placeholder{color:#c9c2a8}
+.hlleg{position:absolute;left:8px;bottom:8px;z-index:2;background:rgba(20,24,50,.8);color:#eef0fa;padding:.2rem .5rem;border-radius:8px}
+.treebox:fullscreen{background:#0b1026;padding:4px}
+.treebox:fullscreen .treewrap,.treebox.fsx .treewrap{margin:0;max-height:none}
+.treebox.fsx{position:fixed;inset:0;z-index:60;background:#0b0e20;padding:4px}
+.tctl button.on{outline:2px solid #7fd3ff}
+.tctl{position:absolute;top:8px;right:8px;display:flex;gap:4px;z-index:2}
+.tctl button{background:rgba(20,24,50,.75);color:#f1e7c8;border:1px solid rgba(233,214,161,.35);min-width:2rem;padding:.15rem .4rem}
+.tleg{margin:.2rem 0 0;color:var(--muted)}
+#info.pop{position:absolute;z-index:3;width:min(320px,80%);margin:0;background:rgba(24,22,48,.96);color:#eef0fa;border:1px solid rgba(233,214,161,.45);box-shadow:0 6px 30px rgba(0,0,0,.5)}
+#info.pop .small{color:#cfd3e6}
+#info.sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;margin:0;border-radius:16px 16px 0 0;max-height:55vh;overflow:auto;background:rgba(24,22,48,.98);color:#eef0fa;border:1px solid rgba(233,214,161,.45)}
+#info.sheet .small{color:#cfd3e6}
+#info .hlk{margin-top:.4rem;border-top:1px solid rgba(233,214,161,.25);padding-top:.3rem}
+#info .x{float:right;background:transparent;color:inherit;border:0;font-size:1rem;padding:0 .2rem;min-width:0}
+.jabout{margin-top:.3rem}
+@keyframes twk{0%,100%{opacity:.25}50%{opacity:.95}}
+@keyframes pls{0%,100%{opacity:.35}50%{opacity:.95}}
+.treewrap .tw{animation:twk 4s ease-in-out infinite}.treewrap .tw1{animation-duration:5.5s;animation-delay:1s}.treewrap .tw2{animation-duration:7s;animation-delay:2.2s}
+.treewrap .pulse{animation:pls 3s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.treewrap .tw,.treewrap .pulse{animation:none}}
+
+.treebox{position:relative}
+
+/* Chinese track (D63) */
+.zhdrill .zh-opts{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+.zhdrill .zh-o{min-width:4.2rem;min-height:2.8rem;font-size:1.05rem;display:inline-flex;align-items:center;gap:.3rem;justify-content:center}
+.zhdrill .zh-o.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}
+.zhdrill .zh-o.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,transparent)}
+.zhc{vertical-align:middle;color:var(--accent)}
+.zh{font-size:1.25em;letter-spacing:.02em}
+.py{color:var(--accent);font-weight:600}
+.zhrec{margin:.6rem 0}.zhrec button{margin:.2rem .2rem 0 0}
+.tip{border-left:4px solid var(--accent2);padding:.4rem .8rem;margin:.5rem 0;background:color-mix(in srgb,var(--accent2) 8%,transparent);border-radius:0 8px 8px 0}
+
+@media (max-width:600px){
+ .treebox:not(:fullscreen):not(.fsx){display:flex;flex-direction:column}
+ .treebox:not(:fullscreen):not(.fsx) .tctl{position:static;order:-1;max-width:none;justify-content:flex-start;margin:0 0 4px}
+ .treebox:not(:fullscreen):not(.fsx) .tctl input{flex:1 1 100%;width:auto}
+ .tctl button{padding:.15rem .35rem;font-size:.85rem}
+ .jmini{width:96px;height:56px}
+}
+
+.zhp{margin:.4rem 0 .8rem;background:color-mix(in srgb,var(--accent) 5%,var(--card))}
+.zhcan{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.5rem;margin-top:.3rem}
+.zhcan label{display:block;margin:.15rem 0;line-height:1.35}
+.zht{border-collapse:collapse;margin:.4rem 0;width:100%}.zht td,.zht th{border-bottom:1px solid var(--line);padding:.15rem .3rem;text-align:left}
+.hzgrid{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.4rem}
+.hzcell{border:1px solid var(--line);border-radius:10px;padding:.3rem;text-align:center;width:124px;background:var(--card)}
+.hzcell.ok{border-color:var(--ok)}
+.hzpad{width:110px;height:110px;margin:auto;background-image:linear-gradient(var(--line),var(--line)),linear-gradient(var(--line),var(--line)),linear-gradient(45deg,transparent 49.6%,var(--line) 50%,transparent 50.4%),linear-gradient(-45deg,transparent 49.6%,var(--line) 50%,transparent 50.4%);background-size:100% 1px,1px 100%,100% 100%,100% 100%;background-position:center,center,center,center;background-repeat:no-repeat;border:1px solid var(--line)}
+.hzb{display:flex;gap:3px;justify-content:center;margin-top:.25rem}.hzb button{min-width:2.2rem;padding:.1rem .3rem}
+.zlabel table td:first-child{white-space:nowrap;color:var(--muted)}
+@media (max-width:480px){.hzgrid{gap:.35rem;justify-content:center}.hzb button{min-width:1.8rem;padding:.1rem .2rem}}
+.zhdlg .zd-ctl{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.4rem 0}
+.zhdlg .zd-lines{padding-left:1.4rem;margin:.3rem 0}
+.zhdlg .zd-l{margin:.35rem 0;padding:.2rem .4rem;border-radius:8px}
+.zhdlg .zd-l.on{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.zhdlg .zd-l.turn{outline:2px dashed var(--accent2)}
+.zhdlg .zd-l.hide .zh,.zhdlg .zd-l.hide .zd-p{filter:blur(6px)}
+.zhdlg .zd-r{font-weight:700;color:var(--muted);font-size:.85rem}
+.zhdlg .zh{cursor:pointer;font-size:1.15rem}
+.zhdlg .zd-say{min-width:0;padding:0 .3rem}
+.zhord .zo-b{min-height:2.8rem;border:2px dashed var(--line);border-radius:10px;padding:.3rem;margin:.4rem 0;display:flex;flex-wrap:wrap;gap:.3rem}
+.zhord .zo-t{display:flex;flex-wrap:wrap;gap:.3rem;margin:.3rem 0}
+.zhord .zo-w{font-size:1.15rem;min-width:2.6rem}
+.zhord .zo-w:disabled{opacity:.25}
+.zhdlg.zread .zd-lines{list-style:none;padding-left:0}.zhdlg.zread .zd-l{display:block}
+.zhdlg .zd-st{position:sticky;top:64px;z-index:1;background:var(--card);padding:.1rem 0}
+
+.qrbox{text-align:center;background:#fff;color:#333;padding:.6rem;border-radius:10px;margin:.5rem 0}.qrbox svg{width:min(220px,70vw);height:auto}
+.cprog{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:-.1rem 0 .2rem}.cpbar{flex:1 1 120px;max-width:260px;height:8px;border-radius:4px;background:var(--line,#ddd);overflow:hidden}.cpbar i{display:block;height:100%;background:#2E7D5B;border-radius:4px}
+/* D69 calculator */
+.calc{position:fixed;right:12px;bottom:12px;z-index:150;width:min(340px,calc(100vw - 24px));background:var(--card,#fff);color:var(--ink);border:1px solid var(--line,#ccd);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.25);padding:.6rem .7rem}
+.calc[hidden]{display:none}
+.calc-h{display:flex;align-items:baseline;gap:.4rem;flex-wrap:wrap}.calc-h .small{flex:1 1 auto;color:var(--muted)}.calc-x{padding:.1rem .5rem}
+.calc-in{width:100%;box-sizing:border-box;font:1.15rem/1.4 ui-monospace,Menlo,Consolas,monospace;padding:.4rem .5rem;margin:.4rem 0 .2rem;border-radius:8px;border:1px solid var(--line,#ccd);background:var(--bg,#fff);color:var(--ink)}
+.calc-out{min-height:1.6rem;font:600 1.25rem ui-monospace,Menlo,Consolas,monospace;text-align:right}.calc-out.no{font-size:.85rem;font-weight:400;color:var(--muted)}.calc-out.ok{color:#2E7D5B}
+.calc-k{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:.3rem 0}.calc-k button{padding:.35rem 0;margin:0;min-width:0;font-size:.95rem}
+.calc-hist{list-style:none;padding:0;margin:.2rem 0;max-height:9.5rem;overflow:auto;font:.85rem ui-monospace,Menlo,Consolas,monospace}.calc-hist li{padding:.15rem .2rem;border-bottom:1px dashed var(--line,#dde);cursor:pointer;display:flex;gap:.3rem;justify-content:flex-end;flex-wrap:wrap}.calc-hist li span{flex:1 1 auto;color:var(--muted);word-break:break-all}
+.calc-tip{margin:.2rem 0 0;color:var(--muted);font-size:.75rem}
+#btn-calc.on{outline:2px solid #2E7D5B}
+@media (max-width:600px){.calc{left:0;right:0;bottom:0;width:auto;border-radius:14px 14px 0 0;max-height:70vh;overflow:auto}.calc-hist{max-height:5.5rem}}
+
+/* D72: resume button with in-unit progress fill */
+a.btn.big.resume{position:relative;overflow:hidden;display:inline-flex;flex-direction:column;gap:.15rem}
+a.btn.big.resume.on{background:linear-gradient(90deg, rgba(255,255,255,.22) 0 var(--rp), transparent var(--rp)), var(--accent)}
+a.btn.big.resume.on::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:var(--rp);background:#F2C94C;border-radius:0 3px 3px 0}
+a.btn.big.resume .rsub{font-size:.85rem;font-weight:500;opacity:.95}
+.resume-note{margin:.4rem 0 .8rem;padding:.6rem .8rem;border-left:4px solid #F2C94C;background:var(--soft);border-radius:8px}
+body.dark a.btn.big.resume.on{background:linear-gradient(90deg, rgba(0,0,0,.22) 0 var(--rp), transparent var(--rp)), var(--accent)}
+.resume-note button{margin-left:.4rem}
+</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#005A8C"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js")</script></head>
+<body>
+<script>/* Econ-Trade Course common runtime. Offline, no dependencies. */
+var ETC = (function(){
+  var KEY = 'etc.v1';
+  var INTERVALS = [0, 1, 3, 7, 21, 60]; // days for Leitner boxes 1..5 (index = box)
+  function blank(){ return {v:1, units:{}, cards:{}, diag:null, log:[], set:{}}; }
+  function load(){
+    try { var s = JSON.parse(localStorage.getItem(KEY)); return (s && s.v===1) ? s : blank(); }
+    catch(e){ return blank(); }
+  }
+  var S = load();
+  var storageOK = true;
+  function save(){
+    S.t = Date.now();
+    try { localStorage.setItem(KEY, JSON.stringify(S)); }
+    catch(e){ storageOK = false; warnStorage(); }
+    fileQueue();
+  }
+  /* ---------- linked save file (D48): File System Access API, desktop Chrome/Edge only ---------- */
+  var FH = null, fhOK = false, fhTimer = null;
+  var fsSupported = typeof window.showSaveFilePicker === 'function';
+  function idb(fn){
+    try {
+      var rq = indexedDB.open('etc-file', 1);
+      rq.onupgradeneeded = function(){ rq.result.createObjectStore('h'); };
+      rq.onsuccess = function(){ fn(rq.result); };
+      rq.onerror = function(){};
+    } catch(e){}
+  }
+  function idbPut(h){ idb(function(db){ var tx=db.transaction('h','readwrite'); if (h) tx.objectStore('h').put(h,'save'); else tx.objectStore('h').delete('save'); }); }
+  function idbGet(cb){ idb(function(db){ var r=db.transaction('h').objectStore('h').get('save'); r.onsuccess=function(){ cb(r.result||null); }; r.onerror=function(){ cb(null); }; }); }
+  function fileQueue(){
+    if (!FH || !fhOK) return;
+    clearTimeout(fhTimer); fhTimer = setTimeout(fileWrite, 1500);
+  }
+  function fileWrite(){
+    if (!FH || !fhOK) return Promise.resolve();
+    return FH.createWritable().then(function(w){
+      return w.write(JSON.stringify(S, null, 1)).then(function(){ return w.close(); });
+    }).then(function(){ fileLabel('ok'); })
+      .catch(function(){ fhOK = false; fileLabel('need'); });
+  }
+  function fileRead(){
+    return FH.getFile().then(function(f){ return f.text(); }).then(function(txt){
+      if (!txt.trim()) return null;
+      var d = JSON.parse(txt); return (d && d.v===1) ? d : null;
+    }).catch(function(){ return null; });
+  }
+  function fileSync(){
+    // pull: merge the file into this browser, then push the merged state back
+    return fileRead().then(function(d){
+      var changed = false;
+      if (d && (d.t||0) !== (S.t||0)) {
+        var before = JSON.stringify(S);
+        S = merge(S, d);
+        if (d.set) S.set = Object.assign({}, d.set, S.set);
+        if (d.recap && !S.recap) S.recap = d.recap;
+        changed = JSON.stringify(S) !== before;
+        try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){}
+      }
+      return fileWrite().then(function(){ return changed; });
+    });
+  }
+  function fileLabel(st){
+    var b = document.getElementById('btn-file'); if (!b) return;
+    if (st==='ok'){ b.textContent='📁 ✓'; b.title='บันทึกลงไฟล์อัตโนมัติอยู่ ('+(FH&&FH.name)+') — คลิกเพื่อเปลี่ยนไฟล์/เลิกเชื่อม'; }
+    else if (st==='need'){ b.textContent='📁 กดเพื่อเชื่อมไฟล์ต่อ'; b.title='เบราว์เซอร์ต้องขออนุญาตเขียนไฟล์ใหม่ทุกครั้งที่เปิด — คลิกครั้งเดียว'; }
+    else { b.textContent='📁 ไฟล์เซฟ'; b.title='เชื่อมไฟล์เซฟ (save file) — ความก้าวหน้าจะถูกเขียนลงไฟล์ .json อัตโนมัติ ย้ายไปเครื่องอื่นได้'; }
+  }
+  function fileLink(){
+    var opts = {suggestedName:'econ-course-save.json', types:[{description:'Econ course save', accept:{'application/json':['.json']}}]};
+    var pick = (window.confirm('มีไฟล์เซฟอยู่แล้วหรือไม่?\n\nOK = เปิดไฟล์เซฟเดิม (เช่น ที่ย้ายมาจากเครื่องอื่น)\nCancel = สร้างไฟล์เซฟใหม่')
+      ? window.showOpenFilePicker({types:opts.types}).then(function(a){ return a[0]; })
+      : window.showSaveFilePicker(opts));
+    return pick.then(function(h){
+      return h.requestPermission({mode:'readwrite'}).then(function(p){
+        if (p!=='granted') throw new Error('denied');
+        FH = h; fhOK = true; idbPut(h);
+        return fileSync();
+      });
+    }).then(function(changed){
+      alertBox('เชื่อมไฟล์เซฟแล้ว: '+FH.name+(changed?' — รวมความก้าวหน้าจากไฟล์แล้ว หน้าจะโหลดใหม่':''));
+      if (changed) setTimeout(function(){ location.reload(); }, 1200);
+    }).catch(function(e){ if (e && e.name!=='AbortError') alertBox('เชื่อมไฟล์ไม่สำเร็จ'); });
+  }
+  function fileClick(){
+    if (FH && !fhOK){
+      return FH.requestPermission({mode:'readwrite'}).then(function(p){
+        if (p!=='granted') return;
+        fhOK = true; return fileSync().then(function(changed){
+          fileLabel('ok');
+          if (changed){ alertBox('รวมความก้าวหน้าจากไฟล์แล้ว — หน้าจะโหลดใหม่'); setTimeout(function(){ location.reload(); }, 1200); }
+        });
+      }).catch(function(){ fileLabel('need'); });
+    }
+    if (FH && fhOK){
+      if (window.confirm('ตอนนี้บันทึกลงไฟล์ '+FH.name+' อยู่\n\nOK = เลือกไฟล์อื่น\nCancel = ปิด (ไม่เปลี่ยนอะไร)')) return fileLink();
+      return;
+    }
+    return fileLink();
+  }
+  function fileInit(){
+    if (!fsSupported) return;
+    idbGet(function(h){
+      if (!h) return;
+      if (typeof h.queryPermission !== 'function') return;
+      FH = h;
+      h.queryPermission({mode:'readwrite'}).then(function(p){
+        if (p==='granted'){ fhOK = true; fileSync().then(function(ch){ if (ch) location.reload(); }); }
+        else fileLabel('need');
+      }).catch(function(){ fileLabel('need'); });
+    });
+  }
+  function warnStorage(){
+    var el = document.getElementById('storage-warn');
+    if (el) el.style.display = 'block';
+  }
+  function u(id){ if(!S.units[id]) S.units[id] = {secs:{}, mcq:{}, num:{}, text:{}, rub:{}, started:Date.now()}; return S.units[id]; }
+  function today(){ var d=new Date(); d.setHours(0,0,0,0); return d.getTime(); }
+  function addDays(t,n){ return t + n*86400000; }
+  function logStudy(kind){ S.log.push([Date.now(), kind]); if (S.log.length>2000) S.log = S.log.slice(-2000); }
+
+  /* ---------- backup ---------- */
+  function exportData(){
+    var txt = JSON.stringify(S, null, 1);
+    var d = new Date(), p2 = function(n){ return (n<10?'0':'')+n; };
+    var name = 'econ-course-backup-' + d.getFullYear() + '-' + p2(d.getMonth()+1) + '-' + p2(d.getDate()) + '-' + p2(d.getHours()) + p2(d.getMinutes()) + '.json';
+    var blob = new Blob([txt], {type:'application/json'});
+    // phones: offer the share sheet (Drive, LINE, email...) when the browser supports sharing files
+    var mobile = /Android|iPhone|iPad/i.test(navigator.userAgent);
+    if (mobile && navigator.canShare) {
+      try {
+        var f = new File([txt], name, {type:'application/json'});
+        if (navigator.canShare({files:[f]})) {
+          navigator.share({files:[f], title:name}).catch(function(e){ if (e && e.name!=='AbortError') download(); });
+          return;
+        }
+      } catch(e){}
+    }
+    download();
+    function download(){
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = name;
+      document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); }, 100);
+    }
+  }
+  function merge(into, from){
+    // keep the "more progressed" value: union of keys, newer card schedules win
+    Object.keys(from.units||{}).forEach(function(k){
+      var a = into.units[k] || {secs:{},mcq:{},num:{},text:{},rub:{}}, b = from.units[k];
+      ['secs','mcq','num','text','rub'].forEach(function(f){
+        a[f] = a[f] || {};
+        Object.keys(b[f]||{}).forEach(function(x){ if (a[f][x]===undefined || a[f][x]==='' ) a[f][x] = b[f][x]; });
+      });
+      if (b.view){ a.view = a.view || {}; Object.keys(b.view).forEach(function(f){ a.view[f] = a.view[f] || {}; Object.keys(b.view[f]||{}).forEach(function(x){ if (a.view[f][x]===undefined) a.view[f][x] = b.view[f][x]; }); }); }
+      a.started = Math.min(a.started||Infinity, b.started||Infinity);
+      into.units[k] = a;
+    });
+    Object.keys(from.cards||{}).forEach(function(k){
+      var a = into.cards[k], b = from.cards[k];
+      if (!a || (b.last||0) > (a.last||0)) into.cards[k] = b;
+    });
+    if (from.floor) { into.floor = into.floor || {}; Object.keys(from.floor).forEach(function(k){ into.floor[k] = Math.max(into.floor[k]||0, from.floor[k]); }); }
+    if (from.diag && (!into.diag || (from.diag.t||0) > (into.diag.t||0))) into.diag = from.diag;
+    into.log = (into.log||[]).concat(from.log||[]).sort(function(x,y){return x[0]-y[0];});
+    return into;
+  }
+  function applyImport(data, label){
+    choose('นำเข้า '+label, 'จะใช้ข้อมูลนี้อย่างไร?', [
+      ['🔀 รวมกับของเดิม (merge)', function(){ S = merge(load(), data); done(); }],
+      ['↩️ แทนที่ของเดิมด้วยข้อมูลนี้ (replace)', function(){ var keep = S.set; S = data; if (!S.set) S.set = keep; done(); }],
+      ['ยกเลิก', null]]);
+    function done(){ save(); alertBox('นำเข้าข้อมูลสำเร็จ (Import OK) — หน้าจะโหลดใหม่'); setTimeout(function(){ location.reload(); }, 900); }
+  }
+  function importData(file){
+    var r = new FileReader();
+    r.onload = function(){
+      try {
+        var data = JSON.parse(r.result);
+        if (!data || data.v!==1) throw new Error('bad');
+        applyImport(data, 'ไฟล์ '+file.name);
+      } catch(e){ alertBox('ไฟล์ไม่ถูกต้อง (invalid backup file)'); }
+    };
+    r.readAsText(file);
+  }
+  /* ---------- progress code (D50): copy/paste text instead of a file ---------- */
+  function b64(bytes){ var s=''; for (var i=0;i<bytes.length;i+=0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i,i+0x8000)); return btoa(s); }
+  function unb64(t){ var s=atob(t), a=new Uint8Array(s.length); for (var i=0;i<s.length;i++) a[i]=s.charCodeAt(i); return a; }
+  function makeCode(){
+    var d = JSON.parse(JSON.stringify(S)); if (d.log && d.log.length > 400) d.log = d.log.slice(-400);
+    var bytes = new TextEncoder().encode(JSON.stringify(d));
+    if (typeof CompressionStream === 'function') {
+      var cs = new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'));
+      return new Response(cs).arrayBuffer().then(function(buf){ return 'ETCZ1.' + b64(new Uint8Array(buf)); });
+    }
+    return Promise.resolve('ETC1.' + b64(bytes));
+  }
+  function readCode(code){
+    code = (code||'').replace(/\s+/g,'');
+    var m = /^(ETCZ1|ETC1)\.(.+)$/.exec(code); if (!m) return Promise.reject(new Error('format'));
+    var bytes = unb64(m[2]), p;
+    if (m[1]==='ETCZ1') {
+      if (typeof DecompressionStream !== 'function') return Promise.reject(new Error('old'));
+      p = new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    } else p = Promise.resolve(new TextDecoder().decode(bytes));
+    return p.then(function(t){ var d = JSON.parse(t); if (!d || d.v!==1) throw new Error('bad'); return d; });
+  }
+  /* ---------- short code (D51): ~43 characters = level of each unit only ----------
+     level 0 none · 1 started · 2 ≥50% · 3 ≥80% (unlocks next) · 4 ≥90% done.
+     Units are packed base-5 into a big number, written in Crockford base32 (no I L O U),
+     plus a version letter and a check character. Append new units to a new list and bump the version. */
+  var SC_UNITS = {A: 'R1,Q1,M0,M1,M2,Q2,MA1,M3,MA2,T1,D1,D11,D14,M4,M5,M6,D15,F4,F5,PF1,PF2,B1,B6,B7,PF3,PF4,PF5,PF6,PF7,PF8,MA3,D12,MA4,F6,MA5,MA6,Q3,Q4,Q5,T2,T3,T4,G2,G4,G5,T5,F1,F2,F3,T6,T7,T11,T12,T8,K1,K2,K3,K4,D13,T9,T10,D2,D10,D3,D4,B2,G1,G3,D5,D6,D7,B3,B4,D8,D9,B5,C1,P1,P2,P3,P4,MA7,Q6,X1,X2,X3,X4'.split(',')};
+  SC_UNITS.B = SC_UNITS.A.concat('MK1,MK2,MK3,MK4,MK5,MK6,B8,F7,PF9'.split(','));   // D58: marketing track + B8 + F7 + PF9 appended
+  SC_UNITS.C = SC_UNITS.B.concat('ZH1,ZH2,ZH3,ZH4,ZH5,ZH6,ZH7'.split(','));   // D63: Chinese track appended
+  SC_UNITS.D = SC_UNITS.C.concat(['Q7','Q8']);   // D70: mental maths + logs/vectors/matrices
+  SC_UNITS.E = SC_UNITS.D.concat(['D16']);   // D74: negotiation modes + dispute settlement
+  var WEB = 'https://junerlnw-hub.github.io/Econ-trade-course/';   // D69: online copy, target of import links/QR
+  var SC_CUR = 'E', B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  function lvl(p){ return p >= 0.9 ? 4 : p >= 0.8 ? 3 : p >= 0.5 ? 2 : p > 0 ? 1 : 0; }
+  function scCheck(body){ var c = 0; for (var i = 0; i < body.length; i++) c = (c * 7 + B32.indexOf(body[i]) + i) % 32; return B32[c]; }
+  function makeShort(built){
+    var ids = SC_UNITS[SC_CUR], n = 0n;
+    for (var i = ids.length - 1; i >= 0; i--) {
+      var id = ids[i], p = built && built[id] ? unitProgress(id, built[id]) : (S.floor && S.floor[id] ? FLOOR[S.floor[id]] : 0);
+      n = n * 5n + BigInt(lvl(p));
+    }
+    var out = ''; var len = Math.ceil(ids.length * Math.log2(5) / 5);
+    for (var k = 0; k < len; k++) { out += B32[Number(n % 32n)]; n = n / 32n; }
+    var body = SC_CUR + out; return body + scCheck(body);
+  }
+  function readShort(code){
+    code = (code||'').toUpperCase().replace(/[\s\-_.]/g,'').replace(/[IL]/g,'1').replace(/O/g,'0');
+    var ver = code[0], ids = SC_UNITS[ver]; if (!ids) return null;
+    var len = Math.ceil(ids.length * Math.log2(5) / 5);
+    if (code.length !== len + 2) return null;
+    var body = code.slice(0, -1); if (scCheck(body) !== code.slice(-1)) return null;
+    var n = 0n; for (var k = len; k >= 1; k--) { var v = B32.indexOf(body[k]); if (v < 0) return null; n = n * 32n + BigInt(v); }
+    var lv = {}; ids.forEach(function(id){ var v = Number(n % 5n); n = n / 5n; if (v) lv[id] = v; });
+    return lv;
+  }
+  function groupCode(c){ return c.replace(/(.{8})(?=.)/g, '$1-'); }
+  function exportShort(){
+    var built = (typeof BUILT !== 'undefined') ? BUILT : null;
+    if (!built) {
+      choose('🔢 รหัสสั้น', 'รหัสสั้นสร้างได้ที่หน้าหลัก (Hub) เพราะต้องดูความก้าวหน้าของทุกบทพร้อมกัน', [
+        ['ไปหน้าหลัก', function(){ location.href = 'index.html'; }], ['ปิด', null]]);
+      return;
+    }
+    var raw = makeShort(built), code = groupCode(raw), link = WEB + 'index.html#sc=' + raw;
+    // D69: one link / QR carries the short code; opening it on another device asks, then imports
+    var wrap = document.createElement('div');
+    var ta = codeBox(true); ta.rows = 2; ta.style.fontSize = '1.1rem'; ta.value = code; wrap.appendChild(ta);
+    if (window.qrcode) { try {
+      var q = qrcode(0, 'M'); q.addData(link); q.make();
+      var qd = document.createElement('div'); qd.className = 'qrbox'; qd.innerHTML = q.createSvgTag({cellSize: 4, margin: 3, scalable: true, alt: 'QR'}) +
+        '<p class="muted" style="margin:.3rem 0 0;font-size:.85rem">📱 สแกนด้วยกล้องมือถือ → เปิดลิงก์ → กดนำเข้า (ใช้กับฉบับออนไลน์)</p>';
+      wrap.appendChild(qd); } catch(e){} }
+    var lt = codeBox(true); lt.rows = 2; lt.value = link; lt.style.display = 'none'; wrap.appendChild(lt);
+    choose('🔢 รหัสสั้น (short code)', 'เก็บระดับความก้าวหน้าของทุกบท (ปลดล็อก แถบความคืบหน้า) แต่ไม่รวมคำตอบที่เขียนและบัตรทบทวน — ถ้าต้องการครบ ใช้ไฟล์หรือรหัสเต็ม', [
+      ['📋 คัดลอกรหัส', function(){ copyText(ta); }, true],
+      [navigator.share ? '📤 แชร์ลิงก์นำเข้า (LINE/อีเมล)' : '🔗 คัดลอกลิงก์นำเข้า', function(){
+        if (navigator.share) navigator.share({title: 'ความก้าวหน้า Econ-Trade Course', url: link}).catch(function(){});
+        else copyText(lt); }, true],
+      ['ปิด', null]], wrap);
+  }
+  function applyShort(lv){
+    var n = Object.keys(lv).length;
+    choose('🔢 นำเข้ารหัสสั้น', 'พบความก้าวหน้า '+n+' บท ระบบจะยกระดับบทเหล่านี้ขึ้นอย่างน้อยเท่าในรหัส (ของที่มีอยู่ไม่หาย)', [
+      ['⬆ นำเข้า', function(){
+        S.floor = S.floor || {};
+        Object.keys(lv).forEach(function(id){ S.floor[id] = Math.max(S.floor[id]||0, lv[id]); });
+        save(); alertBox('นำเข้าแล้ว — หน้าจะโหลดใหม่'); setTimeout(function(){ location.reload(); }, 900);
+      }], ['ยกเลิก', null]]);
+  }
+  function codeBox(ro){
+    var ta = document.createElement('textarea'); ta.rows = 5; ta.style.cssText = 'width:100%;font-family:monospace;font-size:.8rem;word-break:break-all';
+    if (ro) ta.readOnly = true; else ta.placeholder = 'รหัสสั้น เช่น A1B2C3-… หรือรหัสเต็ม ETCZ1.…';
+    return ta;
+  }
+  function copyText(ta){
+    var t = ta.value;
+    function legacy(){ ta.focus(); ta.select(); var ok=false; try { ok = document.execCommand('copy'); } catch(e){} alertBox(ok ? 'คัดลอกแล้ว ✓' : 'กดค้างที่รหัส → เลือกทั้งหมด → คัดลอก'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ alertBox('คัดลอกแล้ว ✓ นำไปวางในโน้ต/LINE/อีเมลได้'); }, legacy);
+    else legacy();
+  }
+  function exportCode(){
+    makeCode().then(function(code){
+      var ta = codeBox(true); ta.value = code;
+      choose('📋 รหัสความก้าวหน้า (progress code)', 'คัดลอกรหัสนี้ไปเก็บ (เช่น ส่ง LINE ถึงตัวเอง) แล้วไปที่เครื่องอื่น → ⬆ Import → วางรหัส · ยาว '+code.length.toLocaleString()+' ตัวอักษร', [
+        ['📋 คัดลอกรหัส', function(){ copyText(ta); }, true],
+        ['ปิด', null]], ta);
+    });
+  }
+  function importCode(){
+    var ta = codeBox(false);
+    choose('📋 ใส่รหัสความก้าวหน้า', 'พิมพ์รหัสสั้น หรือวางรหัสเต็มที่คัดลอกมาจากอีกเครื่อง แล้วกดนำเข้า', [
+      ['⬆ นำเข้ารหัสนี้', function(){
+        var lv = readShort(ta.value); if (lv) return applyShort(lv);
+        if (ta.value.replace(/[\s-]/g,'').length < 60) return alertBox('รหัสสั้นไม่ถูกต้อง ลองตรวจตัวอักษรอีกครั้ง');
+        readCode(ta.value).then(function(d){ applyImport(d, 'รหัสความก้าวหน้า'); })
+          .catch(function(e){ alertBox(e && e.message==='old' ? 'เบราว์เซอร์นี้เก่าเกินไปสำหรับรหัสแบบย่อ ลองใช้ไฟล์แทน' : 'รหัสไม่ถูกต้องหรือคัดลอกไม่ครบ'); });
+      }],
+      ['ยกเลิก', null]], ta);
+    setTimeout(function(){ ta.focus(); }, 50);
+  }
+
+  /* ---------- D69 🧮 calculator: a floating panel on every page ----------
+     Safe expression parser (no eval): numbers (1,234.5), + − × ÷ * / ^, ( ), unary −, postfix %,
+     sqrt/√ ln log (base 10) log2 exp abs round, pi, e, ans. Offloading arithmetic frees working memory
+     for the economics (Ellington 2003 meta-analysis: no harm to operational skills, better problem solving). */
+  function calcEval(src, ans){
+    var t = String(src).replace(/[×xX]/g, '*').replace(/÷/g, '/').replace(/[−–]/g, '-').replace(/√/g, 'sqrt')
+      .replace(/(\d),(?=\d{3}\b)/g, '$1').replace(/\s+/g, '');
+    var i = 0;
+    function err(m){ throw new Error(m); }
+    function peek(){ return t[i]; }
+    function num(){
+      var m = /^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/i.exec(t.slice(i)); if (!m) return null; i += m[0].length; return parseFloat(m[0]); }
+    function prim(){
+      var c = peek();
+      if (c === '(') { i++; var v = add(); if (peek() !== ')') err('วงเล็บไม่ครบ'); i++; return v; }
+      if (c === '-') { i++; return -pow(); }
+      if (c === '+') { i++; return pow(); }
+      var n = num(); if (n !== null) return n;
+      var m = /^[a-z]+\d?/i.exec(t.slice(i)); if (!m) err(c ? 'ไม่รู้จักเครื่องหมาย "' + c + '"' : 'พิมพ์ยังไม่จบ');
+      var w = m[0].toLowerCase(); i += m[0].length;
+      if (w === 'pi') return Math.PI; if (w === 'e') return Math.E;
+      if (w === 'ans') { if (ans === undefined) err('ยังไม่มีผลก่อนหน้า (ans)'); return ans; }
+      var F = {sqrt: Math.sqrt, ln: Math.log, log: Math.log10, log2: Math.log2, exp: Math.exp, abs: Math.abs, round: Math.round};
+      if (!F[w]) err('ไม่รู้จัก "' + w + '"');
+      if (peek() !== '(') err(w + ' ต้องตามด้วยวงเล็บ เช่น ' + w + '(2)');
+      i++; var a = add(); if (peek() !== ')') err('วงเล็บไม่ครบ'); i++; return F[w](a);
+    }
+    function post(){ var v = prim(); while (peek() === '%') { i++; v = v / 100; } return v; }
+    function pow(){ var b = post(); if (peek() === '^') { i++; var e = (peek() === '-') ? (i++, -pow()) : pow(); return Math.pow(b, e); } return b; }
+    function mul(){ var v = pow(); while (peek() === '*' || peek() === '/') { var o = t[i++], r = pow(); v = o === '*' ? v * r : v / r; } return v; }
+    function add(){ var v = mul(); while (peek() === '+' || peek() === '-') { var o = t[i++], r = mul(); v = o === '+' ? v + r : v - r; } return v; }
+    if (!t) err('');
+    var v = add(); if (i < t.length) err(t[i] === ')' ? 'วงเล็บปิดเกิน' : 'ไม่รู้จักเครื่องหมาย "' + t[i] + '"');
+    if (!isFinite(v)) err('หารด้วยศูนย์หรือค่าไม่นิยาม');
+    return v;
+  }
+  function calcFmt(v){
+    if (Math.abs(v) >= 1e15 || (Math.abs(v) < 1e-6 && v !== 0)) return v.toExponential(6);
+    var r = parseFloat(v.toPrecision(12));
+    var parts = String(r).split('.'); parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.join('.');
+  }
+  function calcInit(){
+    if (document.getElementById('calc')) return;
+    var p = document.createElement('div'); p.id = 'calc'; p.className = 'calc'; p.hidden = true;
+    p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'เครื่องคิดเลข');
+    p.innerHTML = '<div class="calc-h"><b>🧮 เครื่องคิดเลข</b><span class="small"> พิมพ์ทั้งสูตรได้ เช่น (110-100)/100*100</span><button type="button" class="ghost calc-x" aria-label="ปิด">✕</button></div>' +
+      '<input type="text" class="calc-in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="(110-100)/100*100" aria-label="สูตร">' +
+      '<div class="calc-out" aria-live="polite"></div>' +
+      '<div class="calc-k">' + ['(', ')', '^', '√(', '%', '÷', '×', '−', '+', 'ans', 'ln(', 'log('].map(function(k){ return '<button type="button" class="ghost" data-k="' + k + '">' + k + '</button>'; }).join('') +
+      '<button type="button" class="ghost" data-k="⌫">⌫</button><button type="button" data-k="=">=</button></div>' +
+      '<ol class="calc-hist"></ol><p class="small calc-tip">Enter = คำนวณ · ↑ ดึงสูตรก่อนหน้า · แตะประวัติเพื่อใช้ซ้ำ · x% = x÷100 · log = ฐาน 10, ln = ฐาน e</p>';
+    document.body.appendChild(p);
+    var inp = p.querySelector('.calc-in'), out = p.querySelector('.calc-out'), hl = p.querySelector('.calc-hist');
+    S.calc = S.calc || []; var ans, hi = -1;
+    if (S.calc.length) ans = S.calc[0][1];
+    function hist(){ hl.innerHTML = S.calc.slice(0, 8).map(function(x, k){ return '<li data-i="' + k + '"><span>' + esc(x[0]) + '</span> = <b>' + calcFmt(x[1]) + '</b></li>'; }).join(''); }
+    function live(){ if (!inp.value.trim()) { out.textContent = ''; out.className = 'calc-out'; return; }
+      try { out.textContent = '= ' + calcFmt(calcEval(inp.value, ans)); out.className = 'calc-out ok'; }
+      catch(e){ out.textContent = e.message ? '… ' + e.message : ''; out.className = 'calc-out no'; } }
+    function enter(){ try { var v = calcEval(inp.value, ans); ans = v; S.calc.unshift([inp.value.trim(), v]); S.calc = S.calc.slice(0, 20); save(); hist(); out.textContent = '= ' + calcFmt(v); out.className = 'calc-out ok'; inp.select(); hi = -1; } catch(e){ live(); } }
+    inp.addEventListener('input', live);
+    inp.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { e.preventDefault(); enter(); }
+      else if (e.key === 'Escape') toggle(false);
+      else if (e.key === 'ArrowUp' && S.calc.length) { e.preventDefault(); hi = Math.min(S.calc.length - 1, hi + 1); inp.value = S.calc[hi][0]; live(); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); hi = Math.max(-1, hi - 1); inp.value = hi < 0 ? '' : S.calc[hi][0]; live(); } });
+    p.querySelector('.calc-k').addEventListener('click', function(e){
+      var b = e.target.closest('button'); if (!b) return; var k = b.getAttribute('data-k');
+      if (k === '=') return enter();
+      var a = inp.selectionStart == null ? inp.value.length : inp.selectionStart, z = inp.selectionEnd == null ? a : inp.selectionEnd;
+      if (k === '⌫') { if (a === z && a > 0) a--; inp.value = inp.value.slice(0, a) + inp.value.slice(z); inp.setSelectionRange(a, a); }
+      else { inp.value = inp.value.slice(0, a) + k + inp.value.slice(z); inp.setSelectionRange(a + k.length, a + k.length); }
+      live(); if (window.innerWidth > 700) inp.focus(); });
+    hl.addEventListener('click', function(e){ var li = e.target.closest('li'); if (!li) return; var x = S.calc[+li.getAttribute('data-i')]; inp.value = e.target.closest('b') ? String(parseFloat(x[1].toPrecision(12))) : x[0]; live(); inp.focus(); });
+    p.querySelector('.calc-x').onclick = function(){ toggle(false); };
+    function toggle(on){ if (on === undefined) on = p.hidden; p.hidden = !on; var b = document.getElementById('btn-calc'); if (b) b.classList.toggle('on', on); if (on) { hist(); setTimeout(function(){ inp.focus(); }, 30); } }
+    calcInit.toggle = toggle;
+    document.addEventListener('keydown', function(e){ if ((e.altKey || e.ctrlKey) && (e.key === 'c' || e.key === 'C') && e.shiftKey) { e.preventDefault(); toggle(); } });
+  }
+  function choose(title, msg, opts, extra){
+    var bg = document.createElement('div');
+    bg.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;display:flex;align-items:center;justify-content:center;padding:1rem';
+    var box = document.createElement('div'); box.className = 'card';
+    box.style.cssText = 'background:var(--card,#fff);color:var(--ink);max-width:26rem;width:100%;max-height:92vh;overflow:auto;padding:1rem 1.2rem;border-radius:10px';
+    var h = document.createElement('h3'); h.textContent = title; h.style.marginTop = '0'; box.appendChild(h);
+    var pm = document.createElement('p'); pm.textContent = msg; box.appendChild(pm);
+    if (extra) box.appendChild(extra);
+    opts.forEach(function(o){
+      var b = document.createElement('button'); b.textContent = o[0];
+      b.style.cssText = 'display:block;width:100%;margin:.4rem 0;text-align:left';
+      if (!o[1]) b.className = 'ghost';
+      b.onclick = function(){ if (!o[2]) bg.remove(); if (o[1]) o[1](); };
+      box.appendChild(b);
+    });
+    bg.appendChild(box); document.body.appendChild(bg);
+  }
+  function resetAll(){
+    choose('🔄 เริ่มใหม่ทั้งหมด (reset progress)', 'ความก้าวหน้าทุกบท บัตรทบทวน และคำตอบที่เขียนไว้จะถูกล้าง ระบบจะดาวน์โหลดไฟล์สำรองให้ก่อน ถ้าเปลี่ยนใจภายหลังให้ Import ไฟล์นั้นแบบ "แทนที่"', [
+      ['ดาวน์โหลดสำรอง แล้วเริ่มใหม่', function(){
+        exportData();
+        setTimeout(function(){ var keep = S.set; S = blank(); S.set = keep; save(); alertBox('เริ่มใหม่แล้ว — หน้าจะโหลดใหม่'); setTimeout(function(){ location.reload(); }, 900); }, 800);
+      }],
+      ['ยกเลิก', null]]);
+  }
+  function alertBox(msg){
+    var d = document.createElement('div');
+    d.textContent = msg;
+    d.style.cssText = 'position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:#1f2328;color:#fff;padding:.6rem 1rem;border-radius:8px;z-index:99';
+    document.body.appendChild(d); setTimeout(function(){ d.remove(); }, 2500);
+  }
+  function header(homeHref){
+    var h = document.createElement('header'); h.className='top';
+    h.innerHTML = (homeHref ? '<a href="'+homeHref+'">← หน้าหลัก (Hub)</a>' : '<b>Econ-Trade Course</b>') +
+      '<span class="sp"></span><button class="ghost" id="btn-calc" title="เครื่องคิดเลข (Ctrl+Shift+C)" aria-label="เครื่องคิดเลข">🧮</button><span class="tools"><button class="ghost" id="btn-fs-" title="ตัวอักษรเล็กลง">ก−</button><button class="ghost" id="btn-fs" title="ตัวอักษรใหญ่ขึ้น">ก+</button><button class="ghost" id="btn-dark" title="โหมดกลางคืน">🌙</button><button class="ghost" id="btn-snd" title="เสียงตอบสนอง (ปิดเป็นค่าเริ่มต้น)">🔕</button></span>' +
+      (fsSupported ? '<button class="ghost" id="btn-file"></button>' : '') +
+      (homeHref ? '' : '<button class="ghost" id="btn-reset" title="เริ่มใหม่ทั้งหมด (ดาวน์โหลดสำรองให้ก่อน)">🔄</button>') +
+      '<button class="ghost" id="btn-exp" title="บันทึกความก้าวหน้าเป็นไฟล์">⬇ Export</button>' +
+      '<button class="ghost" id="btn-impc" title="นำเข้าความก้าวหน้า: จากไฟล์ หรือวางรหัส">⬆ Import</button><input type="file" accept=".json,application/json" id="btn-imp" style="display:none">';
+    document.body.insertBefore(h, document.body.firstChild);
+    // phones: one compact sticky row; the other tools fold behind ⚙️
+    var more = document.createElement('button'); more.className = 'ghost'; more.id = 'btn-more'; more.textContent = '⚙️';
+    more.title = 'เครื่องมือ: ขนาดตัวอักษร โหมดมืด เสียง บันทึก/สำรอง';
+    more.onclick = function(){ var o = h.classList.toggle('open'); more.textContent = o ? '✕' : '⚙️'; };
+    h.appendChild(more);
+    document.getElementById('btn-exp').onclick = function(){
+      choose('⬇ Export ความก้าวหน้า', 'เลือกรูปแบบที่สะดวก — ทั้งสองแบบนำเข้าได้ที่ปุ่ม ⬆ Import ทุกเครื่อง', [
+        ['📄 ไฟล์ .json (เก็บเป็นไฟล์สำรอง)', exportData],
+        ['🔢 รหัสสั้น + QR/ลิงก์ไปมือถือ (ระดับของแต่ละบท)', exportShort],
+        ['📋 รหัสเต็ม (ครบทุกอย่าง แต่ยาว)', exportCode],
+        ['ยกเลิก', null]]);
+    };
+    document.getElementById('btn-impc').onclick = function(){
+      choose('⬆ Import ความก้าวหน้า', 'นำเข้าจากไฟล์หรือรหัสที่ Export ไว้', [
+        ['📄 เลือกไฟล์ .json', function(){ var f = document.getElementById('btn-imp'); f.value = ''; f.click(); }],
+        ['🔢 ใส่รหัส (สั้นหรือเต็ม)', importCode],
+        ['ยกเลิก', null]]);
+    };
+    if (!homeHref) document.getElementById('btn-reset').onclick = resetAll;
+    if (fsSupported){ fileLabel(''); document.getElementById('btn-file').onclick = fileClick; fileInit(); }
+    S.set = S.set || {};
+    function applySet(){ document.body.classList.toggle('dark', !!S.set.dark); document.documentElement.style.setProperty('--fs', (S.set.fs||17)+'px'); }
+    applySet();
+    document.getElementById('btn-dark').onclick = function(){ S.set.dark = !S.set.dark; applySet(); save(); };
+    document.getElementById('btn-fs').onclick = function(){ S.set.fs = Math.min((S.set.fs||17)+1, 24); applySet(); save(); };
+    document.getElementById('btn-fs-').onclick = function(){ S.set.fs = Math.max((S.set.fs||17)-1, 14); applySet(); save(); };
+    var sb = document.getElementById('btn-snd');
+    function sndLabel(){ sb.textContent = S.set.snd ? '🔔' : '🔕'; }
+    sndLabel(); sb.onclick = function(){ S.set.snd = !S.set.snd; sndLabel(); save(); if (S.set.snd) tone('ok'); };
+    addSpeech();
+    zhInit();
+    calcInit(); document.getElementById('btn-calc').onclick = function(){ calcInit.toggle(); };
+    // D69: index.html#sc=CODE (from the QR / shared link) → confirm, then import
+    if (/^#sc=/.test(location.hash)) {
+      var hc = decodeURIComponent(location.hash.slice(4)); try { history.replaceState(null, '', location.pathname + location.search); } catch(e){}
+      var hl = readShort(hc);
+      setTimeout(function(){ if (hl) applyShort(hl); else alertBox('ลิงก์นำเข้าไม่ถูกต้องหรือไม่ครบ ลองใส่รหัสด้วยมือที่ ⬆ Import'); }, 400);
+    }
+    ambButton();
+    document.getElementById('btn-imp').onchange = function(e){ if (e.target.files[0]) importData(e.target.files[0]); };
+    var w = document.createElement('div'); w.id='storage-warn'; w.className='flag';
+    w.style.cssText='display:none;margin:.5rem 1rem';
+    w.textContent = 'เบราว์เซอร์นี้บันทึกความก้าวหน้าไม่ได้ (localStorage ถูกปิด) — ให้กด Export บ่อย ๆ หรือเปิดด้วย Chrome/Edge';
+    h.after(w);
+    try { localStorage.setItem('etc.test','1'); localStorage.removeItem('etc.test'); } catch(e){ storageOK=false; w.style.display='block'; }
+  }
+
+
+  /* optional ambient background sound (generated with Web Audio: no files, no lyrics, off by default) */
+  var amb = {ctx:null, nodes:[], timer:null};
+  function ambStop(){ amb.nodes.forEach(function(n){ try{ n.stop ? n.stop() : 0; }catch(e){} try{ n.disconnect(); }catch(e){} }); amb.nodes=[]; if (amb.timer){ clearInterval(amb.timer); amb.timer=null; } }
+  function ambStart(kind){
+    ambStop(); if (!kind) return;
+    try {
+      amb.ctx = amb.ctx || new (window.AudioContext||window.webkitAudioContext)(); var c = amb.ctx; if (c.state==='suspended') c.resume();
+      var master = c.createGain(); master.gain.value = (S.set.ambVol||0.5) * 0.12; master.connect(c.destination); amb.nodes.push(master);
+      if (kind === 'rain'){
+        var len = c.sampleRate*4, buf = c.createBuffer(1,len,c.sampleRate), d = buf.getChannelData(0), last = 0;
+        for (var i=0;i<len;i++){ var w = Math.random()*2-1; last = (last + 0.02*w)/1.02; d[i] = last*3.5; }
+        var src = c.createBufferSource(); src.buffer = buf; src.loop = true;
+        var lp = c.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value = 900;
+        src.connect(lp); lp.connect(master); src.start(); amb.nodes.push(src, lp);
+      } else if (kind === 'pad'){
+        var chords = [[220,277.18,329.63],[196,246.94,293.66],[174.61,220,261.63],[196,246.94,329.63]], k = 0;
+        var lp2 = c.createBiquadFilter(); lp2.type='lowpass'; lp2.frequency.value = 1200; lp2.connect(master); amb.nodes.push(lp2);
+        function play(){
+          var t = c.currentTime;
+          chords[k%chords.length].forEach(function(f){
+            var o = c.createOscillator(), g = c.createGain(); o.type='sine'; o.frequency.value=f;
+            g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(0.25,t+3); g.gain.linearRampToValueAtTime(0.0001,t+9.5);
+            o.connect(g); g.connect(lp2); o.start(t); o.stop(t+10);
+          }); k++;
+        }
+        play(); amb.timer = setInterval(play, 8000);
+      }
+    } catch(e){}
+  }
+  function ambButton(){
+    var tools = document.querySelector('header.top .tools'); if (!tools) return;
+    var b = document.createElement('button'); b.className='ghost'; b.id='btn-amb';
+    var order = ['', 'rain', 'pad'], lab = {'':'🎵 ปิด', rain:'🌧️ ฝน', pad:'🎹 ambient'};
+    function label(){ b.textContent = lab[S.set.amb||'']; b.title = 'เสียงพื้นหลัง (ปิดเป็นค่าเริ่มต้น) · งานวิจัยพบว่าเพลงพื้นหลังทำให้อ่านเข้าใจลดลงเล็กน้อย จึงแนะนำใช้ตอนทบทวนบัตรหรือพัก ไม่ใช่ตอนอ่านเนื้อหาใหม่'; }
+    b.onclick = function(){ var i = order.indexOf(S.set.amb||''); S.set.amb = order[(i+1)%order.length]; save(); label(); ambStart(S.set.amb); };
+    label(); tools.appendChild(b);
+    if (S.set.amb){ var go = function(){ ambStart(S.set.amb); document.removeEventListener('pointerdown', go); document.removeEventListener('keydown', go); }; document.addEventListener('pointerdown', go); document.addEventListener('keydown', go); }
+  }
+
+  /* optional feedback sounds (Web Audio, no files, off by default) */
+  var actx = null;
+  function tone(kind){
+    if (!S.set || !S.set.snd) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      var seq = kind==='ok' ? [[660,0],[880,0.09]] : kind==='no' ? [[220,0],[196,0.11]] : [[1200,0]];
+      seq.forEach(function(n){
+        var o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + n[1];
+        o.type = 'sine'; o.frequency.value = n[0];
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.12, t+0.01); g.gain.exponentialRampToValueAtTime(0.0001, t+(kind==='tick'?0.05:0.16));
+        o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+0.2);
+      });
+    } catch(e){}
+  }
+
+  /* optional pronunciation: browser's built-in offline voices, never autoplay */
+  function speak(text){
+    if (!('speechSynthesis' in window)) return;
+    var zh = /[\u4e00-\u9fff]/.test(text); if (zh) text = (text.match(/[\u3000-\u303f\u4e00-\u9fff\uff0c\uff1f\uff01]+/g)||[]).join('，');
+    var u = new SpeechSynthesisUtterance(text); u.lang = zh ? 'zh-CN' : 'en-US'; u.rate = zh ? 0.8 : 0.9;
+    if (zh) { var vs = speechSynthesis.getVoices().filter(function(v){ return /^zh[-_](CN|Hans)/i.test(v.lang); }); if (vs.length) u.voice = vs[0]; }
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }
+  function addSpeech(){
+    if (!('speechSynthesis' in window)) return;
+    /* run now (not after a delay) so step mode measures table rows with their 🔊 buttons */
+    (function(){
+      document.querySelectorAll('table.vocab tr').forEach(function(tr){
+        var td = tr.children[1]; if (!td || td.tagName!=='TD' || td.querySelector('.speak')) return;
+        var txt = td.textContent; var b = document.createElement('button'); b.className='speak'; b.title='ฟังการออกเสียง (ต้องเปิดเสียง)'; b.textContent='🔊';
+        b.onclick = function(){ speak(txt.replace(/\(.*?\)/g,'')); }; td.appendChild(b);
+        var ex = tr.children[2]; if (ex && /[A-Za-z]{3}/.test(ex.textContent)){ var b2=b.cloneNode(true); b2.onclick=function(){ speak(ex.textContent); }; ex.appendChild(b2); }
+      });
+    })();
+  }
+
+  /* ---------- cards / spaced review ---------- */
+  function cardState(id){ return S.cards[id]; }
+  function gradeCard(id, grade){ // grade: 0 forgot, 1 unsure, 2 knew
+    var c = S.cards[id] || {box:0};
+    if (grade===2) c.box = Math.min((c.box||0)+1, 5);
+    else if (grade===1) c.box = Math.max(c.box||1, 1);
+    else c.box = 1;
+    c.last = Date.now(); tone('tick');
+    c.due = addDays(today(), INTERVALS[c.box]);
+    S.cards[id] = c; logStudy('card'); save();
+    return c;
+  }
+  var NOREVIEW = {R1: 1};
+  function dueCards(all){
+    var t = today();
+    // D69: planning units (🧭 R1) stay out of the spaced-review queue
+    return all.filter(function(c){ var st=S.cards[c.id]; return st && st.due <= t && !NOREVIEW[String(c.id).split('-')[0]]; });
+  }
+
+  /* ---------- unit page widgets ---------- */
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  function renderMCQ(el, unitId, q, qid){
+    var st = u(unitId);
+    var name = 'mcq-'+qid;
+    var html = '<div class="q"><b>'+q.q+'</b></div><div class="opts">';
+    q.opts.forEach(function(o,i){ html += '<label><input type="radio" name="'+name+'" value="'+i+'"> '+o+'</label>'; });
+    html += '</div><div class="fb"></div>';
+    el.innerHTML = html; el.classList.add('card');
+    var fb = el.querySelector('.fb');
+    function show(i, record){
+      var labels = el.querySelectorAll('.opts label');
+      labels.forEach(function(l){ l.classList.remove('correct','wrong'); });
+      labels[q.ans].classList.add('correct');
+      if (i!==q.ans) labels[i].classList.add('wrong');
+      var why = typeof q.why === 'string' ? '<div><b>'+q.why+'</b></div>' : (q.why && q.why[i]) ? '<div>'+q.why[i]+'</div>' : '';
+      fb.className = 'fb show ' + (i===q.ans?'ok':'no'); if (record) tone(i===q.ans?'ok':'no');
+      var body = why + '<div>'+ (q.ex||'') +'</div>';
+      // a restored answer keeps the explanation folded, so pages laid out for step mode stay the same height
+      fb.innerHTML = (i===q.ans ? '✓ ถูกต้อง. ' : '✗ ยังไม่ใช่. ') + (record ? body : '<details><summary>ดูคำอธิบายอีกครั้ง</summary>' + body + '</details>');
+      if (record){ if (st.mcq[qid]===undefined) st.mcq[qid] = (i===q.ans?1:0); pk(st).mcq[qid] = i; logStudy('mcq'); save(); updateProgress(unitId); }
+    }
+    el.querySelectorAll('input').forEach(function(inp){ inp.onchange = function(){ show(+inp.value, true); }; });
+    /* D73: show the last answer again after a reload (before: only the first-try score was kept, so the page looked blank) */
+    var last = pk(st).mcq[qid];
+    if (last === undefined && st.mcq[qid] === 1) last = q.ans; // answered before D73 and right first time: show the right answer
+    if (last !== undefined && last < q.opts.length){ var r = el.querySelectorAll('.opts input')[last]; if (r) r.checked = true; show(last, false); }
+    if (st.mcq[qid]!==undefined){ el.insertAdjacentHTML('beforeend','<div class="src">ตอบไปแล้ว: '+(st.mcq[qid]?'ครั้งแรกถูก':'ครั้งแรกผิด')+' (ลองใหม่ได้)</div>'); }
+  }
+
+  function renderNum(el, unitId, q, qid){
+    var st = u(unitId);
+    var html = '<div class="q"><b>'+q.q+'</b></div>' +
+      '<div><input type="number" step="any" style="width:10rem"> '+(q.unit||'')+' <button>ตรวจคำตอบ</button> <button class="ghost hint">ขอคำใบ้</button></div>' +
+      '<div class="hints"></div><div class="fb"></div>';
+    el.innerHTML = html; el.classList.add('card');
+    var inp = el.querySelector('input'), fb = el.querySelector('.fb'), hb = el.querySelector('.hints');
+    var hintN = 0, tries = 0;
+    function check(record){
+      var v = parseFloat(inp.value); if (isNaN(v)) return;
+      if (record) tries++;
+      var ok = Math.abs(v - q.ans) <= (q.tol!==undefined ? q.tol : Math.abs(q.ans)*0.01 + 1e-9);
+      fb.className = 'fb show ' + (ok?'ok':'no'); if (record) tone(ok?'ok':'no');
+      if (ok){ fb.innerHTML = '✓ ถูกต้อง (' + q.ans + ' ' + (q.unit||'') + ')' + (q.sol? '<details><summary>ดูวิธีทำเต็ม</summary>'+q.sol+'</details>' : ''); }
+      else {
+        var extra = '';
+        (q.traps||[]).forEach(function(t){ if (Math.abs(v-t.v) <= Math.abs(t.v)*0.01+1e-9) extra = '<div>'+t.msg+'</div>'; });
+        fb.innerHTML = '✗ ยังไม่ใช่' + extra + (tries>=2 && q.sol ? '<details><summary>ดูวิธีทำเต็ม</summary>'+q.sol+'</details>' : '<div class="small">ลองใหม่ หรือกด "ขอคำใบ้"</div>');
+      }
+      if (!record) return;
+      if (st.num[qid]===undefined){ st.num[qid] = ok?1:0; }
+      else if (ok && st.num[qid]===0) st.num[qid]=0.5;
+      pk(st).num[qid] = [inp.value, tries];
+      logStudy('num'); save(); updateProgress(unitId);
+    }
+    el.querySelector('button').onclick = function(){ check(true); };
+    inp.onkeydown = function(e){ if (e.key === 'Enter') check(true); };
+    var lastN = pk(st).num[qid];
+    if (lastN){ inp.value = lastN[0]; tries = lastN[1] || 1; check(false); }
+    el.querySelector('.hint').onclick = function(){
+      if (!q.hints || hintN>=q.hints.length){ this.disabled = true; return; }
+      hb.insertAdjacentHTML('beforeend','<div class="fb show info">คำใบ้ '+(hintN+1)+': '+q.hints[hintN]+'</div>');
+      hintN++; if (hintN>=q.hints.length) this.disabled = true;
+    };
+  }
+
+  function renderText(el, unitId, tid){
+    var st = u(unitId);
+    var ta = document.createElement('textarea');
+    ta.placeholder = el.getAttribute('data-ph') || 'พิมพ์คำตอบของคุณที่นี่ (บันทึกอัตโนมัติ)';
+    ta.value = st.text[tid] || '';
+    if (el.getAttribute('data-rows')) ta.style.minHeight = el.getAttribute('data-rows')+'rem';
+    ta.oninput = function(){ st.text[tid] = ta.value; save(); gate(); };
+    el.appendChild(ta);
+    var minc = +(el.getAttribute('data-min')||0);
+    var target = el.getAttribute('data-reveal');
+    function gate(){
+      if (!target) return;
+      var t = document.getElementById(target); if (!t) return;
+      var ok = (ta.value.trim().length >= minc);
+      t.querySelectorAll('button.reveal').forEach(function(b){ b.disabled = !ok; });
+      var hb = t.querySelector('.hidden-body'), opened = hb && hb.style.display === 'block';
+      var note = t.querySelector('.gate-note'); if (note) note.style.display = (ok || opened)?'none':'block';
+    }
+    setTimeout(gate, 0);
+  }
+
+
+  /* capstones: gather every draft box on the page into one document to copy, download or print */
+  function renderCompile(el, U){
+    el.classList.add('card');
+    el.innerHTML = '<b>📄 รวมงานทั้งหมดเป็นเอกสารเดียว</b><div class="small">ดึงทุกช่องที่คุณเขียนในหน้านี้มาเรียงตามลำดับ เพื่อคัดลอกไปวางใน Word/Google Docs หรือบันทึกเป็นไฟล์ .txt</div>' +
+      '<button class="cmp-go">รวมงาน</button><div class="cmp-out" style="display:none"><textarea readonly style="min-height:14rem"></textarea>' +
+      '<button class="ghost cmp-copy">📋 คัดลอก</button><button class="ghost cmp-dl">💾 บันทึกเป็น .txt</button> <span class="small cmp-msg"></span></div>';
+    var out = el.querySelector('.cmp-out'), ta = out.querySelector('textarea'), msg = el.querySelector('.cmp-msg');
+    function build(){
+      var st = u(U.id), parts = [U.title, 'วันที่ ' + new Date().toLocaleDateString('th-TH'), ''];
+      document.querySelectorAll('[data-text]').forEach(function(t){
+        var id = t.getAttribute('data-text'), lab = t.getAttribute('data-label'); if (!lab) return;
+        parts.push('■ ' + lab); parts.push((st.text[id] || '(ยังไม่ได้เขียน)').trim()); parts.push('');
+      });
+      return parts.join('\n');
+    }
+    el.querySelector('.cmp-go').onclick = function(){ ta.value = build(); out.style.display = 'block'; };
+    el.querySelector('.cmp-copy').onclick = function(){ ta.select(); try { document.execCommand('copy'); msg.textContent = 'คัดลอกแล้ว'; } catch(e) { msg.textContent = 'กด Ctrl/Cmd+C เพื่อคัดลอก'; } };
+    el.querySelector('.cmp-dl').onclick = function(){ var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ta.value], {type:'text/plain;charset=utf-8'})); a.download = U.id + '-my-work.txt'; document.body.appendChild(a); a.click(); a.remove(); };
+  }
+
+  function renderReveal(el, unitId, key){
+    var inner = el.innerHTML;
+    el.innerHTML = '<div class="gate-note small">ลองเขียนคำตอบของตัวเองก่อน แล้วปุ่มนี้จะกดได้ (การลองก่อนช่วยให้จำและเข้าใจดีขึ้น)</div><button class="reveal">เปิดดูคำตอบตัวอย่าง</button><div class="hidden-body" style="display:none"></div>';
+    el.querySelector('.hidden-body').innerHTML = inner;
+    var btn = el.querySelector('button.reveal');
+    function open(){ el.querySelector('.hidden-body').style.display='block'; btn.style.display='none'; var g = el.querySelector('.gate-note'); if (g) g.style.display='none'; }
+    btn.onclick = function(){ open(); if (unitId){ pk(u(unitId)).rev[key] = 1; save(); } };
+    if (unitId && pk(u(unitId)).rev[key]) { open(); el.setAttribute('data-opened', '1'); }
+  }
+  /* D73: per-unit "what is on screen" store (last MCQ pick, last number typed, opened model answers, simulator settings) */
+  function pk(st){ var v = st.view || (st.view = {}); ['mcq','num','rev','sim'].forEach(function(k){ if (!v[k]) v[k] = {}; }); return v; }
+  /* simulators are hand-written per unit; remember their controls generically and replay them through the normal input/change events */
+  function simKeys(){ var out = []; document.querySelectorAll('.sim').forEach(function(sim, n){ var sid = sim.id || ('sim' + n);
+      sim.querySelectorAll('input, select').forEach(function(x, k){ if (x.type === 'button' || x.type === 'file' || x.disabled) return; out.push([sid + ':' + (x.id || ('i' + k)), x, sim]); }); }); return out; }
+  function simVal(x){ return x.type === 'checkbox' || x.type === 'radio' ? (x.checked ? 1 : 0) : x.value; }
+  function simPersist(unitId){
+    var st = pk(u(unitId)).sim, keys = Object.keys(st);
+    if (keys.length){ var guard = 0; // replay in page order; a control may build others, so look them up again after each one
+      keys.forEach(function(){ if (guard++ > 400) return; simKeys().forEach(function(e){ var v = st[e[0]]; if (v === undefined || String(simVal(e[1])) === String(v)) return;
+        if (e[1].type === 'checkbox' || e[1].type === 'radio') e[1].checked = !!v; else e[1].value = v;
+        try { e[1].dispatchEvent(new Event('input', {bubbles:true})); e[1].dispatchEvent(new Event('change', {bubbles:true})); } catch(err){} }); }); }
+    var t = null;
+    function snap(){ t = null; var s2 = pk(u(unitId)).sim; simKeys().forEach(function(e){ s2[e[0]] = simVal(e[1]); }); save(); }
+    function later(){ if (!t) t = setTimeout(snap, 250); }
+    document.querySelectorAll('.sim').forEach(function(sim){ sim.addEventListener('input', later); sim.addEventListener('change', later); sim.addEventListener('click', function(){ setTimeout(later, 0); }); });
+  }
+
+  function renderRubric(el, unitId, rid){
+    var st = u(unitId);
+    var items = el.querySelectorAll('li');
+    items.forEach(function(li, i){
+      var key = rid+'-'+i;
+      var cb = document.createElement('input'); cb.type='checkbox'; cb.checked = !!st.rub[key];
+      cb.onchange = function(){ st.rub[key] = cb.checked; save(); updateProgress(unitId); };
+      li.insertBefore(cb, li.firstChild);
+    });
+  }
+
+  function renderDone(el, unitId, sec){
+    var st = u(unitId);
+    el.className = 'done-row';
+    el.innerHTML = '<label><input type="checkbox"> ทำส่วนนี้เสร็จแล้ว</label>';
+    var cb = el.querySelector('input'); cb.checked = !!st.secs[sec];
+    cb.onchange = function(){ st.secs[sec] = cb.checked; logStudy('sec'); save(); updateProgress(unitId); };
+  }
+
+  function renderCards(el, unitId, cards){
+    var i = 0;
+    el.classList.add('card');
+    function draw(){
+      if (!cards.length) return;
+      var c = cards[i], cs = S.cards[c.id];
+      el.innerHTML = '<div class="small">บัตร '+(i+1)+' / '+cards.length + (cs? ' · กล่อง '+cs.box+' · ทบทวนครั้งถัดไป '+new Date(cs.due).toLocaleDateString('th-TH') : ' · ยังไม่เคยทบทวน')+'</div>' +
+        '<div class="q"><b>'+c.q+'</b></div>' +
+        '<div class="small">ตอบในใจหรือเขียนลงกระดาษก่อน แล้วค่อยเปิดเฉลย</div>' +
+        '<button class="flip">เปิดเฉลย</button><div class="ans" style="display:none"><div class="fb show info">'+c.a+'</div>' +
+        '<div style="margin-top:.4rem">ฉันตอบได้: <button data-g="2">ได้ครบ</button><button data-g="1" class="ghost">ได้บางส่วน</button><button data-g="0" class="ghost">ตอบไม่ได้</button></div></div>' +
+        '<div style="margin-top:.4rem"><button class="ghost prev">‹ ก่อนหน้า</button><button class="ghost next">ถัดไป ›</button></div>';
+      el.querySelector('.flip').onclick = function(){ el.querySelector('.ans').style.display='block'; this.style.display='none'; };
+      el.querySelectorAll('[data-g]').forEach(function(b){ b.onclick = function(){ gradeCard(c.id, +b.getAttribute('data-g')); updateProgress(unitId); i = (i+1)%cards.length; draw(); }; });
+      el.querySelector('.prev').onclick = function(){ i = (i-1+cards.length)%cards.length; draw(); };
+      el.querySelector('.next').onclick = function(){ i = (i+1)%cards.length; draw(); };
+    }
+    draw();
+  }
+
+  var FLOOR = [0, 0.25, 0.5, 0.8, 1];
+  function unitProgress(unitId, meta){
+    var fl = (S.floor && S.floor[unitId]) ? FLOOR[S.floor[unitId]] || 0 : 0;
+    return Math.max(fl, unitProgress0(unitId, meta));
+  }
+  function unitProgress0(unitId, meta){
+    var st = S.units[unitId]; if (!st) return 0;
+    var nSec = meta.secs||0, nQ = meta.nq||0, nC = meta.nc||0;
+    var doneSec = Object.keys(st.secs).filter(function(k){return st.secs[k];}).length;
+    var doneQ = Object.keys(st.mcq).length + Object.keys(st.num).length;
+    var doneC = (meta.cardIds||[]).filter(function(id){ return S.cards[id]; }).length;
+    var tot = nSec + nQ + nC; if (!tot) return 0;
+    return Math.min(1, (Math.min(doneSec,nSec) + Math.min(doneQ,nQ) + Math.min(doneC,nC)) / tot);
+  }
+  var META = null;
+  function updateProgress(unitId){
+    if (!META) return;
+    var p = unitProgress(unitId, META);
+    var b = document.getElementById('unit-progress');
+    if (b) b.innerHTML = '<div class="bar"><i style="width:'+Math.round(p*100)+'%"></i></div><div class="small">ความก้าวหน้าบทนี้ '+Math.round(p*100)+'%</div>' +
+      (p >= 0.9 && META.cando ? '<div class="card win"><b>จบบทนี้แล้ว!</b> ตอนนี้คุณ'+META.cando+' — บัตรทบทวนของบทนี้จะกลับมาตามกำหนดในหน้าหลัก</div>' : '');
+  }
+
+
+  /* step-by-step ("one screen at a time") mode — learner-paced segments (Mayer's segmenting principle) */
+  function setupPages(U, resumeAt){
+    var main = document.querySelector('main'); if (!main) return;
+    var kids = Array.prototype.slice.call(main.children), pages = [], cur = null, lastQuiz = false, fitted = null;
+    function isQuiz(el){ return el.hasAttribute && (el.hasAttribute('data-num') || el.hasAttribute('data-mcq')); }
+    function brk(el, prev){
+      if (el.tagName === 'H2') return true;
+      if (el.hasAttribute('data-text') && prev && prev.tagName === 'P') return false;
+      if (el.tagName === 'SCRIPT' || el.hasAttribute('data-done') || el.hasAttribute('data-rubric') || el.hasAttribute('data-reveal-body')) return false;
+      if (el.matches('.card.steps, .sim, [data-text], .persp, .gl, .law, #cards')) return !(cur && cur._fresh);
+      if (isQuiz(el)) return !lastQuiz && !(cur && cur._fresh);
+      return false;
+    }
+    var groups = [];
+    kids.forEach(function(el, i){
+      if (!cur || (i > 0 && brk(el, kids[i-1]))) { cur = []; cur._fresh = true; groups.push(cur); }
+      cur.push(el);
+      if (el.tagName !== 'H2' && el.tagName !== 'SCRIPT') cur._fresh = false;
+      if (el.tagName === 'H2') cur._fresh = true;
+      lastQuiz = isQuiz(el) ? true : (el.tagName === 'SCRIPT' || el.hasAttribute('data-done') ? lastQuiz : false);
+    });
+    if (!groups.length) return;
+    var sb = document.createElement('button'); sb.className = 'startbtn big'; sb.textContent = '▶ เริ่มเรียนทีละหน้า';
+    groups[0].push(sb);
+    function availH(){
+      var h = document.querySelector('header.top'), n = document.querySelector('.stepnav');
+      return Math.max(260, window.innerHeight - (h ? h.offsetHeight : 0) - (n ? n.offsetHeight : 64) - 36);
+    }
+    /* build pages: semantic groups, then split any group that is taller than one screen (step mode only) */
+    function paginate(fit){
+      pages.forEach(function(p){ if (p.parentNode) p.parentNode.removeChild(p); });
+      pages = [];
+      var H0 = availH(), H = H0 - 14;
+      document.documentElement.style.setProperty('--pgH', H0 + 'px');
+      var cs = getComputedStyle(main); document.documentElement.style.setProperty('--pgW', (main.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) + 'px');
+      main.classList.add('measuring');
+      groups.forEach(function(g, gi){
+        var pg = null;
+        function fresh(){ pg = document.createElement('div'); pg.className = 'pg'; if (gi === 0 && !pages.length) pg.classList.add('cover'); pages.push(pg); main.appendChild(pg); }
+        fresh();
+        function splittable(el){ return el && el.nodeType === 1 && el.matches('.card, .hist, .worked, table, ul, ol') && !el.matches('.sim, .toc') && rowsOf(el).length > 1; }
+        function rowsOf(el){ if (el.tagName === 'TABLE') { var rs = Array.prototype.slice.call(el.querySelectorAll('tr')); return rs.slice(1); } return Array.prototype.slice.call(el.children); }
+        function split(el){
+          /* move trailing children of an over-tall box into a continuation copy on a new page */
+          var rows = rowsOf(el), shell = el.cloneNode(false), body = shell;
+          if (el.tagName === 'TABLE') { var hr = el.querySelector('tr'); var tb = document.createElement('tbody'); tb.appendChild(hr.cloneNode(true)); shell.appendChild(tb); body = tb; }
+          shell.classList.add('cont'); shell.removeAttribute('id');
+          var moved = [];
+          while (pg.scrollHeight > H && rows.length > 1) { var r = rows.pop(); moved.unshift(r); r.parentNode.removeChild(r); }
+          if (!moved.length) return null;
+          moved.forEach(function(r){ body.appendChild(r); });
+          fresh(); pg.appendChild(shell); return shell;
+        }
+        g.forEach(function(el, k){
+          pg.appendChild(el);
+          if (!fit || el.tagName === 'SCRIPT') return;
+          /* a lone "done" checkbox never gets its own page: let the page scroll a little instead */
+          if (el.classList && el.classList.contains('done-row')) return;
+          if (!el.textContent.trim() && !(el.querySelector && el.querySelector('svg,input,textarea,select,canvas,img,button'))) return;
+          if (pg.scrollHeight > H && pg.children.length > 1) {
+            var prev = g[k-1], keep = [el];
+            /* keep a prompt paragraph together with its answer box, and a heading with what follows */
+            if (prev && pg.children.length > 2 && ((el.hasAttribute('data-text') && prev.tagName === 'P') || /^H[23]$/.test(prev.tagName))) keep.unshift(prev);
+            fresh(); keep.forEach(function(x){ pg.appendChild(x); });
+          }
+          var cur = el, guard = 0;
+          while (pg.scrollHeight > H && splittable(cur) && guard++ < 12) { cur = split(cur); if (!cur) break; }
+        });
+      });
+      /* fold pages that hold nothing to read (only a "done" tick or empty leftovers) into the page before */
+      var lastKept = null;
+      pages = pages.filter(function(p, i){
+        if (!i) { lastKept = p; return true; }
+        var real = Array.prototype.some.call(p.children, function(c){
+          return !c.classList.contains('done-row') && (c.textContent.trim() || c.querySelector('svg,input,textarea,select,canvas,img,button'));
+        });
+        if (real) { lastKept = p; return true; }
+        while (p.firstChild) lastKept.appendChild(p.firstChild); p.remove(); return false;
+      });
+      pages.forEach(function(p){ p.classList.toggle('scrolly', !!fit && p.scrollHeight > H0 + 2); });
+      main.classList.remove('measuring');
+    }
+    var st = u(U.id);
+    var nav = document.createElement('div'); nav.className = 'stepnav';
+    nav.innerHTML = '<button class="ghost" id="pg-prev">◀ ก่อนหน้า</button><span class="bar"><i></i></span><span class="small" id="pg-n"></span><button id="pg-next">ถัดไป ▶</button>';
+    document.body.appendChild(nav);
+    var idx = 0;
+    function show(i, scroll){
+      idx = Math.max(0, Math.min(pages.length - 1, i)); st.pg = idx; save();
+      pages.forEach(function(p, k){ p.classList.toggle('on', k === idx); });
+      nav.querySelector('.bar i').style.width = Math.round(100 * idx / Math.max(1, pages.length - 1)) + '%';
+      if (pages[idx]) pages[idx].scrollTop = 0;
+      document.getElementById('pg-n').textContent = (idx + 1) + ' / ' + pages.length;
+      document.getElementById('pg-prev').disabled = idx === 0;
+      var nx = document.getElementById('pg-next');
+      nx.textContent = idx === pages.length - 1 ? '▶ บทที่แนะนำต่อไป' : 'ถัดไป ▶';
+      nx.title = idx === pages.length - 1 ? 'ไปบทถัดไปที่ระบบแนะนำ (ตามเส้นทางที่เลือก) โดยไม่ต้องเลือกเอง' : '';
+      if (scroll !== false) window.scrollTo(0, 0);
+    }
+    sb.onclick = function(){ if (!document.body.classList.contains('stepmode')) setStep(true); show(idx || 1); };
+    document.getElementById('pg-prev').onclick = function(){ show(idx - 1); };
+    document.getElementById('pg-next').onclick = function(){ if (idx === pages.length - 1) location.href = 'index.html?go=next&from=' + U.id; else { show(idx + 1); tone('tick'); } };
+    document.addEventListener('keydown', function(e){
+      if (!document.body.classList.contains('stepmode')) return;
+      var t = e.target.tagName; if (t === 'TEXTAREA' || t === 'INPUT' || t === 'SELECT') return;
+      if (e.key === 'ArrowRight') show(idx + 1); if (e.key === 'ArrowLeft') show(idx - 1);
+    });
+    main.addEventListener('click', function(e){
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a || !document.body.classList.contains('stepmode')) return;
+      var tgt = document.getElementById(a.getAttribute('href').slice(1)); if (!tgt) return;
+      var k = pages.indexOf(tgt.closest('.pg')); if (k >= 0) { e.preventDefault(); show(k); }
+    });
+    var tb = document.createElement('button'); tb.className = 'ghost'; tb.id = 'btn-step';
+    var tools = document.querySelector('header.top .tools'); if (tools) tools.insertBefore(tb, tools.firstChild);
+    function setStep(on){ S.set.step = on; save(); document.body.classList.toggle('stepmode', on);
+      if (on !== fitted) { var anchor = pages[idx] && pages[idx].firstElementChild; paginate(on); fitted = on; if (anchor) { var k = pages.indexOf(anchor.closest('.pg')); if (k >= 0) idx = k; } idx = Math.min(idx, pages.length - 1); }
+      tb.textContent = on ? '📜 เลื่อนอ่าน' : '🎴 ทีละหน้า'; tb.title = on ? 'กลับไปแบบเลื่อนอ่านทั้งหน้า' : 'เรียนทีละหน้าจอ กดถัดไปเรื่อย ๆ'; if (on) show(idx, false); }
+    tb.onclick = function(){ setStep(!S.set.step); };
+    paginate(false); idx = Math.min(st.pg || 0, pages.length - 1);
+    setStep(!!S.set.step);
+    setupPages.go = function(k){ show(k); };
+    if (resumeAt){   // D72: open at the first unfinished section
+      if (S.set.step){ var rk = pages.indexOf(resumeAt.closest('.pg')); if (rk >= 0) show(rk); }
+      else setTimeout(function(){ var hd = document.querySelector('header.top'); window.scrollTo(0, resumeAt.getBoundingClientRect().top + window.pageYOffset - (hd ? hd.offsetHeight : 0) - 12); }, 60);
+    }
+    var rt = null;
+    window.addEventListener('resize', function(){ if (!S.set.step) return; clearTimeout(rt); rt = setTimeout(function(){ var a = pages[idx] && pages[idx].firstElementChild; paginate(true); if (a) { var k = pages.indexOf(a.closest('.pg')); if (k >= 0) idx = k; } show(idx, false); }, 250); });
+  }
+
+
+  /* fast-changing tags: add "latest news" search + official source links (open only when online) */
+  // D57: dark-ink figure text (fill #333 etc.) turns light in dark mode, unless it sits on a light-filled box
+  function markDarkText(root){
+    function lum(c){ if (!c) return -1; c = c.trim().toLowerCase(); if (c === 'none' || c === 'transparent') return -1;
+      var m = c.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/); if (!m) return c === 'white' ? 1 : c === 'black' ? 0 : 0.5;
+      var h = m[1].length === 3 ? m[1].replace(/(.)/g, '$1$1') : m[1];
+      var r = parseInt(h.substr(0,2),16), g = parseInt(h.substr(2,2),16), b = parseInt(h.substr(4,2),16);
+      return (0.2126*r + 0.7152*g + 0.0722*b) / 255; }
+    function fillOf(el){ while (el && el.getAttribute){ var f = el.getAttribute('fill'); if (f) return f; el = el.parentNode; if (el && el.tagName && el.tagName.toLowerCase() === 'svg') return el.getAttribute('fill'); } return null; }
+    (root || document).querySelectorAll('svg').forEach(function(svg){
+      if (svg.closest('.sim') || svg.classList.contains('map')) return;
+      var boxes = [].slice.call(svg.querySelectorAll('rect')).map(function(r){
+        return {x:+r.getAttribute('x')||0, y:+r.getAttribute('y')||0, w:+r.getAttribute('width')||0, h:+r.getAttribute('height')||0, l:lum(fillOf(r))}; })
+        .filter(function(b){ return b.l > 0.35 && b.w > 0 && b.h > 0; });
+      svg.querySelectorAll('text').forEach(function(t){
+        var l = lum(fillOf(t)); if (l < 0 || l > 0.35) return;
+        var x = parseFloat(t.getAttribute('x'))||0, y = parseFloat(t.getAttribute('y'))||0;
+        var onLight = boxes.some(function(b){ return x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h + 4; });
+        if (!onLight) t.setAttribute('data-dk', '');
+      });
+    });
+  }
+  function renderLive(){
+    document.querySelectorAll('.live[data-q]').forEach(function(el){
+      var q = el.getAttribute('data-q'), src = el.getAttribute('data-src');
+      var w = document.createElement('span'); w.className = 'live-links';
+      w.innerHTML = '<a target="_blank" rel="noopener" href="https://www.google.com/search?tbs=qdr:m&q='+encodeURIComponent(q)+'" title="เปิด Google ค้นข่าว 1 เดือนล่าสุด (ต้องต่ออินเทอร์เน็ต)">🔎 เช็กข่าวล่าสุด</a>' +
+        (src ? ' <a target="_blank" rel="noopener" href="'+src+'" title="เว็บไซต์หน่วยงานที่เป็นแหล่งข้อมูลทางการ">🏛️ แหล่งทางการ</a>' : '');
+      el.after(w);
+    });
+  }
+
+
+  /* prerequisite gate on unit pages (only when lock mode is on and the unit has not been started) */
+  function gateUnit(U){
+    if (!U.pre || (S.set && S.set.lock === false)) return;
+    var st = S.units[U.id]; if (st && (Object.keys(st.secs).length || Object.keys(st.mcq).length || Object.keys(st.num).length)) return;
+    var lt = (S.set && S.set.light) || [];
+    var miss = Object.keys(U.pre).filter(function(k){ var m = U.pre[k]; return !(m && unitProgress(k, m) >= (lt.indexOf(k) >= 0 ? 0.3 : 0.8)); });
+    if (!miss.length) return;
+    var o = document.createElement('div'); o.className = 'gate';
+    o.innerHTML = '<div class="card"><h2 style="border:0;margin-top:0">🔒 บทนี้ยังล็อกอยู่</h2><p>บทนี้ใช้ความรู้จาก <b>'+miss.join(', ')+'</b> เรียนบทนั้นให้ได้อย่างน้อย 80% แล้วบทนี้จะปลดล็อกเอง</p>' +
+      miss.filter(function(k){ return U.pre[k]; }).map(function(k){ return '<a class="btn big" href="'+U.pre[k].file+'">▶ ไปเรียน '+k+'</a> '; }).join('') +
+      '<p class="small" style="margin-top:1rem">อยากเลือกเรียนเองโดยไม่ต้องรอ? <button class="ghost" id="gate-off">🔓 ปลดล็อกทุกบท</button> (เปลี่ยนกลับได้ที่หน้าหลัก)</p><p><a href="index.html">← กลับหน้าหลัก</a></p></div>';
+    document.body.appendChild(o); document.body.classList.add('gated');
+    document.getElementById('gate-off').onclick = function(){ S.set.lock = false; save(); o.remove(); document.body.classList.remove('gated'); };
+  }
+
+  function initUnit(U){
+    header('index.html');
+    var st = u(U.id); save();
+    META = {secs: document.querySelectorAll('[data-done]').length,
+            nq: Object.keys(U.mcq||{}).length + Object.keys(U.num||{}).length,
+            cando: U.cando||'', nc: (U.cards||[]).length, cardIds: (U.cards||[]).map(function(c){return c.id;})};
+    document.querySelectorAll('[data-mcq]').forEach(function(el){ var id=el.getAttribute('data-mcq'); renderMCQ(el, U.id, U.mcq[id], id); });
+    document.querySelectorAll('[data-num]').forEach(function(el){ var id=el.getAttribute('data-num'); renderNum(el, U.id, U.num[id], id); });
+    document.querySelectorAll('[data-reveal-body]').forEach(function(el, n){ renderReveal(el, U.id, 'rv' + n); });
+    document.querySelectorAll('[data-text]').forEach(function(el){ renderText(el, U.id, el.getAttribute('data-text')); });
+    document.querySelectorAll('[data-rubric]').forEach(function(el){ renderRubric(el, U.id, el.getAttribute('data-rubric')); });
+    document.querySelectorAll('[data-done]').forEach(function(el){ renderDone(el, U.id, el.getAttribute('data-done')); });
+    document.querySelectorAll('[data-compile]').forEach(function(el){ renderCompile(el, U); });
+    var cel = document.getElementById('cards'); if (cel) renderCards(cel, U.id, U.cards||[]);
+    try { simPersist(U.id); } catch(e){}
+    updateProgress(U.id);
+    renderLive();
+    markDarkText();
+    var main = document.querySelector('main');
+    if (main){ var nr = document.createElement('div'); nr.className = 'nextrec';
+      nr.innerHTML = '<a class="btn" href="index.html?go=next&from='+U.id+'">▶ ไปบทที่แนะนำต่อไป</a> <span class="small">ไม่ต้องเลือกเอง ระบบเลือกตามเส้นทางที่ตั้งไว้ที่หน้าหลัก</span>';
+      main.parentNode.insertBefore(nr, main.nextSibling); }
+    var resumeAt = findResume(U);
+    setupPages(U, resumeAt);
+    gateUnit(U);
+  }
+  /* D72: reopen a half-done unit at the first section not yet ticked, with a short "what you already did" note
+     (resumption cue + context reinstatement: Altmann & Trafton 2002; the urge to resume an interrupted task: Ovsiankina effect,
+     Ghibellini & Meier 2025). Skipped when the link names a place (#...), when nothing is ticked yet, or when every section is ticked. */
+  function findResume(U){
+    if (location.hash) return null;
+    var st = S.units[U.id]; if (!st || !st.secs) return null;
+    var dones = [].slice.call(document.querySelectorAll('main [data-done]')); if (!dones.length) return null;
+    var ticked = dones.filter(function(el){ return st.secs[el.getAttribute('data-done')]; });
+    var first = dones.filter(function(el){ return !st.secs[el.getAttribute('data-done')]; })[0];
+    if (!ticked.length || !first) return null;
+    function h2Before(el){ var all = [].slice.call(document.querySelectorAll('main h2')), r = null;
+      all.forEach(function(h){ if (h.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) r = h; }); return r; }
+    var h = h2Before(first); if (!h || h === document.querySelector('main h2')) return null;
+    function title(x){ return (x ? x.textContent : '').replace(/^\S*\s*/, function(m){ return /^\d/.test(m) ? m : ''; }).replace(/^\d+\.\s*/, '').trim(); }
+    var doneTitles = ticked.map(function(el){ return title(h2Before(el)); }).filter(Boolean);
+    var n = dones.indexOf(first) + 1;
+    var note = document.createElement('div'); note.className = 'resume-note small'; note.setAttribute('role', 'status');
+    note.innerHTML = '↩️ <b>ต่อจากที่ค้างไว้</b> · ส่วนที่ '+n+'/'+dones.length+' · ทำเสร็จแล้ว '+ticked.length+' ส่วน: '+doneTitles.slice(-3).map(function(t){ return '✓ '+t; }).join(' · ')+
+      '<br>ลองนึกสั้น ๆ ว่าส่วนก่อนหน้าพูดถึงอะไร แล้วค่อยอ่านต่อ <button type="button" class="ghost" data-act="top">⬆ เริ่มจากต้นบท</button><button type="button" class="ghost" data-act="x" aria-label="ปิดข้อความนี้">✕</button>';
+    h.parentNode.insertBefore(note, h.nextSibling);
+    note.addEventListener('click', function(e){ var a = e.target.getAttribute && e.target.getAttribute('data-act'); if (!a) return;
+      note.remove(); if (a === 'top'){ if (setupPages.go) setupPages.go(0); window.scrollTo(0, 0); } });
+    return h;
+  }
+
+
+  /* ---------- Chinese track (D63): human audio, tone & minimal-pair drills, record-and-compare ----------
+     Audio: window.ZHA = {key: dataURI} embedded per unit (audio-cmn, CC BY-SA). Keys: syllables 'ma1', words 'w:买'. */
+  var ZHT = {1:[[0,5],[1,5]], 2:[[0,3],[1,5]], 3:[[0,2],[0.45,1],[1,4]], 4:[[0,5],[1,1]]};
+  function zhContour(t, w, h){ var p = ZHT[t]; if (!p) return ''; w = w||34; h = h||22;
+    var d = p.map(function(q,i){ return (i?'L':'M')+(3+q[0]*(w-6)).toFixed(1)+' '+(h-2-(q[1]-1)/4*(h-4)).toFixed(1); }).join(' ');
+    return '<svg class="zhc" viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'" aria-hidden="true"><path d="'+d+'" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
+  var zhAudio = null;
+  function zhPlay(key, rate){
+    var src = window.ZHA && window.ZHA[key];
+    if (!src){ var txt = key.indexOf('w:') === 0 ? key.slice(2) : key; if (/[\u4e00-\u9fff]/.test(txt)) speak(txt); return false; }
+    try { if (zhAudio) zhAudio.pause(); zhAudio = new Audio(src); zhAudio.playbackRate = rate || 1; var pr = zhAudio.play(); if (pr && pr.catch) pr.catch(function(){}); } catch(e){}
+    return true; }
+  var TM = {a:'āáǎà', e:'ēéěè', i:'īíǐì', o:'ōóǒò', u:'ūúǔù', 'ü':'ǖǘǚǜ'};
+  function zhMark(s){ // 'ma3' -> 'mǎ', 'lv4' -> 'lǜ', tone 5/0 = neutral; several syllables separated by spaces join into one word
+    if (/\s/.test(s)) return s.split(/\s+/).map(zhMark).join('');
+    var m = /^([a-zü:v]+)([0-5])$/i.exec(s); if (!m) return s; var b = m[1].replace(/v|u:/g,'ü'), t = +m[2]; if (!t || t === 5) return b;
+    var i = b.search(/[ae]/); if (i < 0) i = b.indexOf('ou'); if (i < 0) { for (var k = b.length-1; k >= 0; k--) if ('iouü'.indexOf(b[k]) >= 0) { i = k; break; } }
+    if (i < 0) return b; return b.slice(0,i) + TM[b[i]][t-1] + b.slice(i+1); }
+  function zhInit(){
+    document.querySelectorAll('[data-zh]').forEach(function(el){ // inline play button
+      if (el.querySelector('.zhp')) return; var b = document.createElement('button'); b.className = 'zhp speak'; b.type = 'button'; b.textContent = '🔊'; b.title = 'ฟังเสียงคนจริง';
+      b.onclick = function(e){ e.preventDefault(); var ks = el.getAttribute('data-zh').split(' '), i = 0; (function nx(){ if (i < ks.length){ var k = ks[i++]; zhPlay(k); if (ks.length > 1) setTimeout(nx, k.indexOf('w:') === 0 ? 1100 : 620); } })(); };
+      el.appendChild(b); });
+    document.querySelectorAll('[data-zhdrill]').forEach(zhDrill);
+    document.querySelectorAll('[data-zhrec]').forEach(zhRec);
+    document.querySelectorAll('[data-zhdlg]').forEach(zhDlg);
+    document.querySelectorAll('[data-zhorder]').forEach(zhOrder);
+  }
+  // ---- D66 dialogue player: TTS whole sentences, toggles for pinyin/Thai, role-play with pauses (speaking optional, no recording) ----
+  function zhVoice(){ return ('speechSynthesis' in window) && speechSynthesis.getVoices().some(function(v){ return /^zh[-_](CN|Hans)/i.test(v.lang); }); }
+  function sayZh(t, rate, done){
+    if (!('speechSynthesis' in window)){ if (done) setTimeout(done, 1500); return; }
+    var u = new SpeechSynthesisUtterance(t); u.lang = 'zh-CN'; u.rate = rate || 0.8;
+    var vs = speechSynthesis.getVoices().filter(function(v){ return /^zh[-_](CN|Hans)/i.test(v.lang); }); if (vs.length) u.voice = vs[0];
+    var fired = false, fin = function(){ if (!fired){ fired = true; if (done) done(); } };
+    u.onend = fin; u.onerror = fin; setTimeout(fin, 1200 + t.length * 450 / (rate || 0.8));   // fallback if onend never fires
+    speechSynthesis.speak(u); }
+  function zhDlg(box){
+    var lines = [].slice.call(box.querySelectorAll('[data-l]')).map(function(p){ return {r: p.getAttribute('data-l'), zh: p.textContent.trim(), py: p.getAttribute('data-py') || '', th: p.getAttribute('data-th') || ''}; });
+    var roles = {}; (box.getAttribute('data-roles') || '').split(',').forEach(function(x){ var q = x.split('='); if (q[0]) roles[q[0].trim()] = q[1]; });
+    var me = box.getAttribute('data-me') || 'A', rd = box.hasAttribute('data-read');
+    box.classList.add('card', 'zhdlg'); if (rd) box.classList.add('zread');
+    box.innerHTML = '<div class="small"><b>' + (rd ? '📖 ' : '💬 ') + (box.getAttribute('data-title') || 'บทสนทนา') + '</b>' + (rd ? '' : ' · แตะตัวจีนเพื่อดูคำแปลทีละประโยค') + '</div>' +
+      '<div class="zd-ctl"><button type="button" class="zd-all">▶ ฟังทั้งบท</button> <button type="button" class="ghost zd-slow">🐢 ช้า</button> ' + (rd ? '' : '<button type="button" class="ghost zd-role">🎭 เล่นเป็น ' + (roles[me] || me) + '</button> ') +
+      '<label class="small"><input type="checkbox" class="zd-py" checked> พินอิน</label> <label class="small"><input type="checkbox" class="zd-th"> คำแปล</label></div>' +
+      '<div class="small muted zd-nv" style="display:none">เครื่องนี้ยังไม่มีเสียงอ่านภาษาจีน (เสียงเครื่อง) อ่านตามได้ หรือเพิ่มเสียงภาษาจีนในการตั้งค่าเสียงอ่านของเครื่อง (Android: แปลงข้อความเป็นคำพูด → ติดตั้งข้อมูลเสียงภาษาจีน · Mac: การช่วยการเข้าถึง → เนื้อหาที่พูด → จัดการเสียง)</div>' +
+      '<div class="small zd-st" aria-live="polite"></div><ol class="zd-lines">' + lines.map(function(l, i){ return '<li class="zd-l" data-i="' + i + '">' + (rd ? '' : '<span class="zd-r">' + (roles[l.r] || l.r) + ':</span> ') + '<span class="zh">' + l.zh + '</span> <button type="button" class="ghost zd-say" aria-label="ฟังประโยคนี้">🔊</button><div class="py zd-p">' + l.py + '</div><div class="small zd-t" style="display:none">' + l.th + '</div></li>'; }).join('') + '</ol>';
+    var L = box.querySelectorAll('.zd-l'), st = box.querySelector('.zd-st'), run = 0;
+    setTimeout(function(){ if (!zhVoice()) box.querySelector('.zd-nv').style.display = 'block'; }, 900);
+    box.querySelector('.zd-py').onchange = function(){ var on = this.checked; box.querySelectorAll('.zd-p').forEach(function(e){ e.style.display = on ? '' : 'none'; }); };
+    box.querySelector('.zd-th').onchange = function(){ var on = this.checked; box.querySelectorAll('.zd-t').forEach(function(e){ e.style.display = on ? '' : 'none'; }); };
+    L.forEach(function(li, i){ li.querySelector('.zd-say').onclick = function(){ run++; if (window.speechSynthesis) speechSynthesis.cancel(); mark(i); sayZh(lines[i].zh, 0.8); }; li.querySelector('.zh').onclick = function(){ var t = li.querySelector('.zd-t'); t.style.display = t.style.display === 'none' ? '' : 'none'; }; });
+    function mark(i){ L.forEach(function(x, j){ x.classList.toggle('on', j === i); x.classList.remove('hide'); }); }
+    function play(rate, role){
+      var id = ++run; if ('speechSynthesis' in window) speechSynthesis.cancel();
+      if (role) L.forEach(function(x, j){ if (lines[j].r === me) x.classList.add('hide'); });
+      (function step(i){
+        if (id !== run) return; if (i >= lines.length){ mark(-1); st.textContent = role ? '🎭 จบบท ลองอีกรอบโดยปิดพินอินดูก็ได้' : ''; return; }
+        L[i].scrollIntoView({block: 'nearest'}); L.forEach(function(x, j){ x.classList.toggle('on', j === i); });
+        if (role && lines[i].r === me){ st.textContent = '🗣️ ถึงตาคุณ: พูดประโยคนี้ (ดูคำใบ้ภาษาไทย) แล้วประโยคจะเฉลย'; L[i].classList.add('turn');
+          var wait = 2500 + lines[i].zh.length * 550 / (rate || 0.8);
+          setTimeout(function(){ if (id !== run) return; L[i].classList.remove('hide', 'turn'); sayZh(lines[i].zh, rate, function(){ setTimeout(function(){ step(i + 1); }, 400); }); }, wait);
+        } else { st.textContent = ''; sayZh(lines[i].zh, rate, function(){ setTimeout(function(){ step(i + 1); }, 350); }); }
+      })(0);
+    }
+    box.querySelector('.zd-all').onclick = function(){ play(0.85); };
+    box.querySelector('.zd-slow').onclick = function(){ play(0.6); };
+    if (!rd) box.querySelector('.zd-role').onclick = function(){ box.querySelectorAll('.zd-t').forEach(function(e, j){ if (lines[j].r === me) e.style.display = ''; }); play(0.8, true); };
+  }
+  // ---- D66 sentence builder: tap words into order (grammar practice); first-try accuracy saved as S.zh[id] ----
+  function zhOrder(box){
+    var id = box.getAttribute('data-zhorder'), items = [].slice.call(box.querySelectorAll('i[data-ans]')).map(function(x){ return {ans: x.getAttribute('data-ans').split('|'), th: x.getAttribute('data-th'), py: x.getAttribute('data-py') || '', extra: (x.getAttribute('data-extra') || '').split('|').filter(Boolean)}; });
+    box.classList.add('card', 'sim', 'zhord'); S.zh = S.zh || {};
+    var k = 0, first = 0, tried = false;
+    box.innerHTML = '<div class="small"><b>🧩 ' + (box.getAttribute('data-title') || 'เรียงคำเป็นประโยค') + '</b> <span class="zo-n"></span></div><div class="zo-q"></div><div class="zo-b zh"></div><div class="zo-t zh"></div>' +
+      '<div><button type="button" class="zo-ck">✓ ตรวจ</button> <button type="button" class="ghost zo-clr">↺ ล้าง</button></div><div class="small zo-f" aria-live="polite"></div>';
+    var q = box.querySelector('.zo-q'), bd = box.querySelector('.zo-b'), tl = box.querySelector('.zo-t'), f = box.querySelector('.zo-f');
+    function load(){
+      var it = items[k]; tried = false; f.innerHTML = ''; bd.innerHTML = ''; box.querySelector('.zo-n').textContent = '· ข้อ ' + (k + 1) + '/' + items.length;
+      q.innerHTML = 'ภาษาไทย: <b>' + it.th + '</b>';
+      var w = it.ans.concat(it.extra).map(function(x, i){ return {x: x, i: i}; }); for (var a = w.length - 1; a > 0; a--){ var b = Math.floor(Math.random() * (a + 1)), t = w[a]; w[a] = w[b]; w[b] = t; }
+      tl.innerHTML = w.map(function(o){ return '<button type="button" class="ghost zo-w">' + o.x + '</button>'; }).join('');
+      tl.querySelectorAll('.zo-w').forEach(function(b){ b.onclick = function(){ if (b.disabled) return; b.disabled = true; var c = document.createElement('button'); c.type = 'button'; c.className = 'zo-w'; c.textContent = b.textContent; c.onclick = function(){ c.remove(); b.disabled = false; }; bd.appendChild(c); }; });
+    }
+    box.querySelector('.zo-clr').onclick = load;
+    box.querySelector('.zo-ck').onclick = function(){
+      var it = items[k], got = [].map.call(bd.querySelectorAll('.zo-w'), function(b){ return b.textContent; }).join(''), want = it.ans.join('');
+      if (got === want){ if (!tried) first++; f.innerHTML = '✓ ถูก: <span class="zh">' + want + '</span> <span class="py">' + it.py + '</span> <button type="button" class="ghost zo-s">🔊</button> ' + (k + 1 < items.length ? '<button type="button" class="zo-nx">ข้อต่อไป ▶</button>' : '<b>ครบแล้ว</b> · ถูกตั้งแต่ครั้งแรก ' + first + '/' + items.length + ' <button type="button" class="ghost zo-re">เล่นใหม่</button>');
+        f.querySelector('.zo-s').onclick = function(){ sayZh(want, 0.8); }; sayZh(want, 0.85);
+        var nx = f.querySelector('.zo-nx'); if (nx) nx.onclick = function(){ k++; load(); };
+        var re = f.querySelector('.zo-re'); if (re) re.onclick = function(){ k = 0; first = 0; load(); };
+        if (k + 1 >= items.length){ var pct = Math.round(100 * first / items.length); if (pct > (S.zh[id] || 0)){ S.zh[id] = pct; save(); } }
+      } else { tried = true; f.innerHTML = '✗ ยังไม่ถูก ลองใหม่ ' + (bd.children.length ? '· ใบ้: คำแรกคือ <span class="zh">' + it.ans[0] + '</span>' : ''); }
+    };
+    load();
+  }
+  function zhDrill(box){
+    var id = box.getAttribute('data-zhdrill'), mode = box.getAttribute('data-mode') || 'tone';
+    var items = box.getAttribute('data-items').split(',').map(function(s){ return s.trim(); }).filter(Boolean);
+    var goal = +(box.getAttribute('data-goal') || 20), cur = null, n = 0, ok = 0, conf = {}, answered = false, LBL = {}, PY = {};
+    if (mode === 'tone2') items = items.map(function(it){ var q = it.split('@'); if (q[1]) PY[q[0].split('=')[0].replace(/\+/g,' ')] = q[1]; return q[0]; });   // 'w:可以=2-3@kéyǐ'
+    S.zh = S.zh || {}; var best = S.zh[id] || 0;
+    box.classList.add('card','sim','zhdrill');
+    box.innerHTML = '<div class="small">'+(box.getAttribute('data-title')||'')+'</div><div class="zhq"><button type="button" class="zh-play">▶ ฟัง</button> <button type="button" class="ghost zh-slow">🐢 ช้า</button> <span class="small zh-st"></span></div><div class="zh-opts"></div><div class="zh-fb small" aria-live="polite"></div><div class="small zh-sc"></div>';
+    var opts = box.querySelector('.zh-opts'), fb = box.querySelector('.zh-fb'), sc = box.querySelector('.zh-sc');
+    function key(it){ return mode === 'pair' ? it.split('|')[0] : it; }
+    function next(){
+      answered = false; fb.textContent = ''; var it = items[Math.floor(Math.random()*items.length)];
+      if (mode === 'pair'){ var pr = it.split('|'), pick = pr[Math.floor(Math.random() * pr.length)]; LBL = {}; pr.forEach(function(o){ var q = o.split('='); LBL[q[0]] = q[1] || ''; });   // 'shi2 si4=14|si4 shi2=40'
+        pick = pick.split('=')[0]; cur = {k: pick, ans: pick, opts: pr.map(function(o){ return o.split('=')[0]; }).sort()}; }
+      else if (mode === 'tone2'){ cur = {k: it.split('=')[0].replace(/\+/g,' '), ans: (it.split('=')[1]||''), opts: box.getAttribute('data-opts') ? box.getAttribute('data-opts').split(' ') : ['1-1','1-2','1-3','1-4','2-1','2-2','2-3','2-4','3-1','3-2','3-4','4-1','4-2','4-3','4-4']}; }
+      else { var pp = it.split('='); cur = {k: pp[0], py: pp[1] || pp[0], ans: (pp[1] || pp[0]).slice(-1), opts: (box.getAttribute('data-tones')||'1234').split('')}; if ((box.getAttribute('data-tones')||'1234').indexOf(cur.ans) < 0) return next(); }
+      opts.innerHTML = cur.opts.map(function(o){ var lab = mode === 'tone' ? zhContour(+o)+' '+o : (mode === 'pair' ? (LBL[o] ? '<b>'+LBL[o]+'</b> ' : '') + (o.indexOf('w:') === 0 ? '' : zhMark(o)) : o.replace(/·/g, '· เบา')); return '<button type="button" class="ghost zh-o" data-v="'+o+'">'+lab+'</button>'; }).join(' ');
+      opts.querySelectorAll('.zh-o').forEach(function(b){ b.onclick = function(){ answer(b.getAttribute('data-v'), b); }; });
+      play(1);
+    }
+    function play(r){ if (!cur) return; var ks = cur.k.split(' '), i = 0; (function nx(){ if (i < ks.length){ zhPlay(ks[i++], r); setTimeout(nx, r < 1 ? 1100 : 750); } })(); }
+    function answer(v, b){
+      if (answered) return; answered = true; n++; var good = v === cur.ans; if (good) ok++; else { var nm = function(x){ return mode === 'pair' ? (LBL[x] || zhMark(x.replace(/^w:/, ''))) : x; }, ck = nm(cur.ans)+'→'+nm(v); conf[ck] = (conf[ck]||0)+1; }
+      tone(good ? 'ok' : 'no'); b.classList.add(good ? 'ok' : 'bad');
+      if (!good) opts.querySelectorAll('.zh-o').forEach(function(x){ if (x.getAttribute('data-v') === cur.ans) x.classList.add('ok'); });
+      var shown = mode === 'pair' ? (LBL[cur.ans] ? LBL[cur.ans] + ' ' : '') + (cur.ans.indexOf('w:') === 0 ? cur.ans.slice(2) : zhMark(cur.ans)) : mode === 'tone2' ? cur.ans.replace(/·/g, 'เบา') + (cur.k.indexOf('w:') === 0 ? ' ' + cur.k.slice(2) : '') + (PY[cur.k] ? ' ' + PY[cur.k] : '') : (mode === 'tone' ? zhMark(cur.py) + (cur.k.indexOf('w:') === 0 ? ' ' + cur.k.slice(2) : '') + ' (เสียง '+cur.ans+')' : cur.ans);
+      fb.innerHTML = (good ? '✓ ถูก: ' : '✗ ที่ถูกคือ ') + '<b>' + shown + '</b> · <button type="button" class="ghost zh-again">🔁 ฟังอีกครั้ง</button> <button type="button" class="zh-next">ข้อต่อไป ▶</button>';
+      fb.querySelector('.zh-again').onclick = function(){ play(1); }; fb.querySelector('.zh-next').onclick = next;
+      var pct = Math.round(ok/n*100); sc.innerHTML = 'ทำแล้ว '+n+' ข้อ · ถูก '+pct+'%' + (n >= goal ? ' · ✅ ครบเป้า '+goal+' ข้อ' : ' · เป้า '+goal+' ข้อ') + (Object.keys(conf).length ? ' · พลาดบ่อย: ' + Object.keys(conf).sort(function(a,b){ return conf[b]-conf[a]; }).slice(0,3).map(function(k){ return k+' ×'+conf[k]; }).join(', ') : '') + (best ? ' · ดีที่สุดเดิม '+best+'%' : '');
+      if (n >= goal && pct > (S.zh[id]||0)) { S.zh[id] = pct; save(); }
+    }
+    box.querySelector('.zh-play').onclick = function(){ if (!cur) next(); else play(1); };
+    box.querySelector('.zh-slow').onclick = function(){ play(0.75); };
+    box.querySelector('.zh-st').textContent = 'กด ▶ เพื่อเริ่ม · ใส่หูฟังจะชัดที่สุด';
+  }
+  function zhRec(box){
+    var model = box.getAttribute('data-zhrec'); box.classList.add('card','zhrec');
+    var can = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+    box.innerHTML = '<div class="small"><b>🗣️ พูดตามต้นแบบ</b> '+(box.getAttribute('data-label')||'')+'</div>' +
+      '<div class="small muted">แบบไหนก็ได้ ไม่บังคับและไม่มีผลกับคะแนน: พูดตามเองโดยไม่อัด หรือจะอัดเสียงฟังเทียบก็ได้</div>' +
+      '<button type="button" class="zr-m">🔊 ต้นแบบ</button> <button type="button" class="ghost zr-s" title="เล่นทีละพยางค์ แล้วเว้นช่วงให้พูดตามเอง">🔁 ฟังแล้วพูดตาม (ไม่ต้องอัด)</button> ' +
+      (can ? '<button type="button" class="ghost zr-r">🎙️ อัดเทียบ (ถ้าสะดวก)</button> <button type="button" class="ghost zr-p" disabled>▶ เสียงฉัน</button> <button type="button" class="ghost zr-b" disabled>⇄ ต้นแบบ แล้ว เสียงฉัน</button>' : '<span class="small">เบราว์เซอร์นี้อัดเสียงไม่ได้ ใช้แอปอัดเสียงในโทรศัพท์แทน</span>') +
+      '<div class="small zr-n"></div>';
+    box.querySelector('.zr-m').onclick = function(){ model.split(' ').forEach(function(k,i){ setTimeout(function(){ zhPlay(k); }, i*900); }); };
+    box.querySelector('.zr-s').onclick = function(){ var ks = model.split(' '), nt0 = box.querySelector('.zr-n');   // shadowing with a pause to repeat aloud
+      ks.forEach(function(k,i){ setTimeout(function(){ zhPlay(k); nt0.textContent = '🔊 ฟัง ' + zhMark(k.replace(/^w:/,'')) + ' … แล้วพูดตาม'; }, i*2600); });
+      setTimeout(function(){ nt0.textContent = 'จบแล้ว ทำซ้ำได้ตามต้องการ'; }, ks.length*2600); };
+    if (!can) return; var rec = null, chunks = [], url = null, mine = null;
+    var rb = box.querySelector('.zr-r'), pb = box.querySelector('.zr-p'), bb = box.querySelector('.zr-b'), nt = box.querySelector('.zr-n');
+    rb.onclick = function(){
+      if (rec && rec.state === 'recording'){ rec.stop(); return; }
+      navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){
+        chunks = []; rec = new MediaRecorder(st); rec.ondataavailable = function(e){ chunks.push(e.data); };
+        rec.onstop = function(){ st.getTracks().forEach(function(t){ t.stop(); }); if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(new Blob(chunks, {type: rec.mimeType})); mine = new Audio(url); pb.disabled = bb.disabled = false; rb.textContent = '🎙️ อัดใหม่'; nt.textContent = 'ฟังเทียบ: เส้นเสียงขึ้นลงเหมือนต้นแบบไหม ลิ้นอยู่ถูกที่ไหม · เสียงที่อัดไม่ถูกเก็บหรือส่งไปไหน'; };
+        rec.start(); rb.textContent = '⏹ หยุด'; nt.textContent = 'กำลังอัด… พูดตามต้นแบบ แล้วกดหยุด';
+        setTimeout(function(){ if (rec && rec.state === 'recording') rec.stop(); }, 8000);
+      }).catch(function(){ nt.textContent = 'ไม่ได้รับอนุญาตให้ใช้ไมค์ (อนุญาตในเบราว์เซอร์ หรือใช้แอปอัดเสียงแทน)'; });
+    };
+    pb.onclick = function(){ if (mine){ mine.currentTime = 0; mine.play().catch(function(){}); } };
+    bb.onclick = function(){ var ks = model.split(' '); ks.forEach(function(k,i){ setTimeout(function(){ zhPlay(k); }, i*900); }); setTimeout(function(){ if (mine){ mine.currentTime = 0; mine.play(); } }, ks.length*900 + 400); };
+  }
+  return {calcEval:calcEval, calcFmt:calcFmt, zhPlay:zhPlay, zhMark:zhMark, zhContour:zhContour, sayZh:sayZh, _short:{make:function(b){return makeShort(b);},read:readShort}, S:function(){return S;}, save:save, header:header, initUnit:initUnit, unitProgress:unitProgress,
+          gradeCard:gradeCard, speak:speak, tone:tone, dueCards:dueCards, today:today, exportData:exportData, esc:esc, logStudy:logStudy,
+          setDiag:function(d){ S.diag=d; S.diagHist=(S.diagHist||[]).concat([d]); save(); }, getDiag:function(){ return S.diag; }};
+})();
+</script>
+<main><div class="small"><span class="pill M">M แกนหลัก</span> Track D · ประมาณ 5 ชม. (แบ่ง 2–3 ครั้ง)</div>
+<div class="small" style="margin-top:.6rem">🤝 การทูตเศรษฐกิจและการส่งเสริมการค้า (Economic diplomacy)</div><h1>D16 รูปแบบการเจรจาและการระงับข้อพิพาท <span class="en">(Negotiation modes and dispute settlement: from unilateral to multilateral, from mediation to arbitration)</span></h1>
+<div class="small">ควรเรียนก่อน: D6,T5 (ถ้ายังไม่ได้เรียน ยังเรียนบทนี้ได้ แต่อาจต้องย้อนไปดูบางส่วน)</div><div id="unit-progress"></div>
+<div class="card toc"><b>ในบทนี้</b>
+<ol><li><a href="#s1">กรณีเปิด: น้ำมะม่วงที่ดูไบไม่ได้รับเงิน</a></li>
+<li><a href="#s2">เปิดตลาดได้ 5 แบบ: ฝ่ายเดียว ทวิภาคี ภูมิภาค พหุภาคีบางส่วน พหุภาคี</a></li>
+<li><a href="#s3">บันไดการระงับข้อพิพาท: เจรจา ไกล่เกลี่ย ประนอม ชี้ขาด</a></li>
+<li><a href="#s4">อนุญาโตตุลาการทางการค้า: ข้อสัญญา กฎหมายไทย และการบังคับข้ามประเทศ</a></li>
+<li><a href="#s5">ข้อพิพาทระหว่างรัฐ และระหว่างนักลงทุนกับรัฐ: WTO, FTA, ISDS</a></li>
+<li><a href="#s6">งานจริง: เครื่องเลือกเส้นทาง + แผนช่วยผู้ส่งออก</a></li>
+<li><a href="#s7">ดึงความจำ + ศัพท์</a></li></ol>
+<p class="small"><b>เป้าหมายการเรียนรู้:</b> (1) แยกการเปิดเสรี 5 แบบพร้อมตัวอย่างของไทย (2) อธิบายความต่างของการเจรจา ไกล่เกลี่ย ประนอม อนุญาโตตุลาการ และศาล ด้วยคำถาม "ใครตัดสิน" (3) ใช้ค่าคาดหวังเลือกเส้นทางระงับข้อพิพาท (4) อธิบายระบบ WTO/MPIA กลไก FTA และ ISDS ด้วยคดีของไทย (5) วางแผนช่วยผู้ส่งออกที่ถูกค้างเงินภายในขอบเขตงานของทูตพาณิชย์</p>
+<p class="why">เชื่อมกับงานของคุณ: D6 สอนวิธีเจรจาในห้อง (BATNA, ZOPA) T5 สอนขั้นตอนคดี WTO และ X4 ให้ซ้อมเจรจา FTA บทนี้เติมส่วนที่ยังขาด: เจรจาในรูปแบบไหน (ฝ่ายเดียวถึงพหุภาคี) และเมื่อเจรจาไม่สำเร็จจะไปทางไหนต่อ งานแบบนี้เกิดกับทูตพาณิชย์บ่อย เช่น ผู้ส่งออกไทยถูกคู่ค้าไม่จ่ายเงิน และยังเชื่อมกับงานไกล่เกลี่ยหนี้ใน F4 ด้วย</p>
+</div>
+<p class="small"><b>ทำไมบทนี้สอนแบบนี้:</b> (1) <b>เทียบกรณีคู่กัน</b> (ธุรกิจกับธุรกิจ, รัฐกับรัฐ, นักลงทุนกับรัฐ) เพราะการเทียบกรณีที่ต่างกันช่วยให้เห็นหลักร่วมและนำไปใช้กับเรื่องใหม่ได้ดีกว่าการอ่านทีละกรณี (Gentner, Loewenstein &amp; Thompson, 2003; Schwartz &amp; Bransford, 1998) (2) <b>ตัดสินใจด้วยตัวเลข</b> ด้วยค่าคาดหวังจาก Q5 และ D6 เพราะงานจริงต้องเลือกว่าจะไปทางไหน (3) <b>บทบาทสมมติพร้อมเกณฑ์ประเมิน</b> เพราะการฝึกปฏิบัติพร้อมผลสะท้อนกลับช่วยพัฒนาทักษะการเจรจา (Movius, 2008) ข้อจำกัด: บทนี้ไม่ได้ทำให้คุณเป็นนักกฎหมาย คดีจริงต้องปรึกษาทนายที่มีใบอนุญาตในประเทศนั้น</p>
+
+
+<h2 id="s1"><span class="ic" aria-hidden="true">📌</span> 1. กรณีเปิด</h2>
+<div class="card case">
+<p>บริษัทแปรรูปผลไม้ไทย (กรณีสมมติ) ส่งน้ำมะม่วงเข้มข้นมูลค่า <b>120,000 ดอลลาร์</b> ให้ผู้นำเข้าในดูไบ <img class="cflag" alt="ธง AE" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJmbGFnLWljb25zLWFlIiB2aWV3Qm94PSIwIDAgNjQwIDQ4MCIgeG1sbnM6YzJwYT0iaHR0cDovL2MycGEub3JnL21hbmlmZXN0Ij4KICA8cGF0aCBmaWxsPSIjMDA3MzJmIiBkPSJNMCAwaDY0MHYxNjBIMHoiLz4KICA8cGF0aCBmaWxsPSIjZmZmIiBkPSJNMCAxNjBoNjQwdjE2MEgweiIvPgogIDxwYXRoIGZpbGw9IiMwMDAwMDEiIGQ9Ik0wIDMyMGg2NDB2MTYwSDB6Ii8+CiAgPHBhdGggZmlsbD0icmVkIiBkPSJNMCAwaDIyMHY0ODBIMHoiLz4KPG1ldGFkYXRhPjxjMnBhOm1hbmlmZXN0PkFBQVdnbXAxYldJQUFBQWVhblZ0WkdNeWNHRUFFUUFRZ0FBQXFnQTRtM0VEWXpKd1lRQUFBQlpjYW5WdFlnQUFBRWRxZFcxa1l6SnRZUUFSQUJDQUFBQ3FBRGliY1FOMWNtNDZZekp3WVRwaFpHVm1NakU0TXkxbU1qZzJMVFJpTWpFdFlUYzNNUzB5WW1VNFpqVXpaR1l4WldVQUFBQURsMnAxYldJQUFBQXBhblZ0WkdNeVlYTUFFUUFRZ0FBQXFnQTRtM0VEWXpKd1lTNWhjM05sY25ScGIyNXpBQUFBQUx4cWRXMWlBQUFBUkdwMWJXUmpZbTl5QUJFQUVJQUFBS29BT0p0eEUyTXljR0V1YVc1bmNtVmthV1Z1ZEM1Mk13QUFBQUFZWXpKemFJbGh1VWJqOGQ1NktLcWp3dXh2UDZ3QUFBQndZMkp2Y3FOcFpHTTZabTl5YldGMGJXbHRZV2RsTDNOMlp5dDRiV3hxYVc1emRHRnVZMlZKUkhnc2VHMXdPbWxwWkRveE9UbGlNakEyTUMweU56Z3dMVFF6TW1VdFlqa3lOaTB4TnpKaU56QmtOVGRrTXpsc2NtVnNZWFJwYjI1emFHbHdhSEJoY21WdWRFOW1BQUFCNG1wMWJXSUFBQUJCYW5WdFpHTmliM0lBRVFBUWdBQUFxZ0E0bTNFVFl6SndZUzVoWTNScGIyNXpMbll5QUFBQUFCaGpNbk5vMmN2WXBiYTZNczFFUGtuR3FablZIZ0FBQVpsalltOXlvbWRoWTNScGIyNXpncUptWVdOMGFXOXVhMk15Y0dFdWIzQmxibVZrYW5CaGNtRnRaWFJsY25PaGEybHVaM0psWkdsbGJuUnpnYUpqZFhKc2VDMXpaV3htSTJwMWJXSm1QV015Y0dFdVlYTnpaWEowYVc5dWN5OWpNbkJoTG1sdVozSmxaR2xsYm5RdWRqTmthR0Z6YUZnZ09TU0dBUTgvSVNDaE5Fa0VTRllZNzJ6UXhGSkxDdHZJWkFQSXhuRHJ5M2FrWm1GamRHbHZibmdkWTI5dExtRnVkR2h5YjNCcFl5NWpiR0YxWkdVdWNISnZkbWxrWldScWNHRnlZVzFsZEdWeWM2RjRIMk52YlM1aGJuUm9jbTl3YVdNdWIzSnBaMmx1TFdOdmJtWnBaR1Z1WTJWbmRXNXJibTkzYm10a1pYTmpjbWx3ZEdsdmJuaG1RMnhoZFdSbElIQnliM1pwWkdWa0lIUm9hWE1nWm1sc1pTQmhkQ0IwYUdVZ2NtVnhkV1Z6ZENCdlppQmhJSFZ6WlhJZ1lXNWtJRzFoZVNCb1lYWmxJR055WldGMFpXUWdiM0lnYlc5a2FXWnBaV1FnZEdobElHWnBiR1VnWTI5dWRHVnVkSE11YlhOdlpuUjNZWEpsUVdkbGJuU2haRzVoYldWbVEyeGhkV1JsY21Gc2JFRmpkR2x2Ym5OSmJtTnNkV1JsWlBVQUFBRElhblZ0WWdBQUFFQnFkVzFrWTJKdmNnQVJBQkNBQUFDcUFEaWJjUk5qTW5CaExtaGhjMmd1WkdGMFlRQUFBQUFZWXpKemFQcHJYeGNrY01odTJkZm9aRzYzaGdjQUFBQ0FZMkp2Y3FWallXeG5abk5vWVRJMU5tTndZV1JNQUFBQUFBQUFBQUFBQUFBQVpHaGhjMmhZSUVXWHVYaXNKcEg2MHNjcUM5MXZHaTdGU2xpMzJPeHJpY05xd2hvL1gvT05aRzVoYldWdWFuVnRZbVlnYldGdWFXWmxjM1JxWlhoamJIVnphVzl1YzRHaVpYTjBZWEowR1FGQ1pteGxibWQwYUJrZUJBQUFBajVxZFcxaUFBQUFKMnAxYldSak1tTnNBQkVBRUlBQUFLb0FPSnR4QTJNeWNHRXVZMnhoYVcwdWRqSUFBQUFDRDJOaWIzS2xZMkZzWjJaemFHRXlOVFpwYzJsbmJtRjBkWEpsZUUxelpXeG1JMnAxYldKbVBTOWpNbkJoTDNWeWJqcGpNbkJoT21Ga1pXWXlNVGd6TFdZeU9EWXROR0l5TVMxaE56Y3hMVEppWlRobU5UTmtaakZsWlM5ak1uQmhMbk5wWjI1aGRIVnlaV3BwYm5OMFlXNWpaVWxFZUN4NGJYQTZhV2xrT21VME1UVTVOVEJoTFRsa056UXRORFk0T0MxaE1XTTNMV1ExTTJJM05EQTFObVF3Wm5KamNtVmhkR1ZrWDJGemMyVnlkR2x2Ym5PRG9tTjFjbXg0TFhObGJHWWphblZ0WW1ZOVl6SndZUzVoYzNObGNuUnBiMjV6TDJNeWNHRXVhVzVuY21Wa2FXVnVkQzUyTTJSb1lYTm9XQ0E1SklZQkR6OGhJS0UwU1FSSVZoanZiTkRFVWtzSzI4aGtBOGpHY092TGRxSmpkWEpzZUNwelpXeG1JMnAxYldKbVBXTXljR0V1WVhOelpYSjBhVzl1Y3k5ak1uQmhMbUZqZEdsdmJuTXVkakprYUdGemFGZ2dDbjk5MUlBN1dRR1VOL1hETlprMzRSSWdlTnNJVGRDVVFHbDVRRFpTNVhXaVkzVnliSGdwYzJWc1ppTnFkVzFpWmoxak1uQmhMbUZ6YzJWeWRHbHZibk12WXpKd1lTNW9ZWE5vTG1SaGRHRmthR0Z6YUZnZ09rdXBEa25qN0Zsa1BwK2dTclV6Qld0Q1JueUJyTmRIWVNRVUpGN2pkak4wWTJ4aGFXMWZaMlZ1WlhKaGRHOXlYMmx1Wm0ralpHNWhiV1Z2UVc1MGFISnZjR2xqSUVacGJHVnpaM1psY25OcGIyNWxNUzR3TGpCcmMzQmxZMVpsY25OcGIyNWxNaTQwTGpBQUFCQTRhblZ0WWdBQUFDaHFkVzFrWXpKamN3QVJBQkNBQUFDcUFEaWJjUU5qTW5CaExuTnBaMjVoZEhWeVpRQUFBQkFJWTJKdmN0S0VXUUlTb2dFbUdDRlpBZ293Z2dJR01JSUJqYUFEQWdFQ0FoUkE1YUFLN3NJNTBMNjRnL29HUWdVOVoxVVRBREFLQmdncWhrak9QUVFEQXpCSk1SY3dGUVlEVlFRS0V3NUJiblJvY205d2FXTXNJRkJDUXpFdU1Dd0dBMVVFQXhNbFFXNTBhSEp2Y0dsaklFTnZiblJsYm5RZ1EzSmxaR1Z1ZEdsaGJITWdVbTl2ZENCRFFUQWVGdzB5TmpBNE1EY3hPRFF6TlRaYUZ3MHlPREE0TURZeE9UUXpOVFphTUVReEZ6QVZCZ05WQkFvVERrRnVkR2h5YjNCcFl5d2dVRUpETVNrd0p3WURWUVFERXlCQmJuUm9jbTl3YVdNZ1EyeGhkV1JsSUVOdmJuUmxiblFnVTJsbmJtbHVaekJaTUJNR0J5cUdTTTQ5QWdFR0NDcUdTTTQ5QXdFSEEwSUFCSmg2Q212TFVCZ0ZGTlUwdlVLbE9WdEU2ZGpkMTdMNVN1d1gwTGVtRmlzQk0zZGtkLzNjeWp4RkEzUW81UzQ2ZlgwL2loWTBWWjdtZmI5S0Y3MDN0NU9qV0RCV01BNEdBMVVkRHdFQi93UUVBd0lIZ0RBVkJnTlZIU1VFRGpBTUJnb3JCZ0VFQVlQb1hnSUJNQXdHQTFVZEV3RUIvd1FDTUFBd0h3WURWUjBqQkJnd0ZvQVV6bEhpQklGT1pGc2orT1BFejVvK25NSFhYTUl3Q2dZSUtvWkl6ajBFQXdNRFp3QXdaQUl3TVhNZEZKNEJldExMVlk3T1J1RTlub3FiYkFaT1puL2FBclh5VHdGQVpmS3JQenhGMnZQb0pOZjErVUNkZzFYR0FqQndYMXpkOVdHcVlrcW1MNVNGcXcxUXlTanIxekpmcEpNOSsxcmREd1NQTE1PUE9qS3VpWGpvVS9wVVVlRzlSd21oWTNCaFpGa05uZ0FBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQVBaWVFHSHl3Z0l1eExHV0toWVZydTVseWxiVExNL0FsbHBPdm9JOTVmWmZvT3ZjVGU3MjdORGZ0RWkyaDAvajEyMElIV1h0ZnlCMWxlNnAwNG9SVnF5eThmbz08L2MycGE6bWFuaWZlc3Q+PC9tZXRhZGF0YT48L3N2Zz4K"> เงื่อนไขเปิดบัญชี 60 วัน ครบกำหนดแล้วผู้ซื้อไม่จ่าย อ้างว่าสินค้าบางส่วนสีและความหวานไม่ตรงสเปก และขอลดราคา 50% ผู้ส่งออกมีผลตรวจคุณภาพก่อนส่ง สัญญามีข้อหนึ่งเขียนว่า "ข้อพิพาทให้ระงับโดยอนุญาโตตุลาการที่กรุงเทพฯ" ผู้ส่งออกโทรหา สคต. ดูไบ: "ช่วยฟ้องให้หน่อยได้ไหม? หรือควรยอมลดราคา?"</p>
+</div>
+<p><b>ทายก่อนเรียน:</b> ในฐานะเจ้าหน้าที่ สคต. คุณจะแนะนำขั้นตอนแรกอย่างไร? มีทางเลือกอะไรบ้าง และทางไหนน่าจะได้เงินคืนมากที่สุด?</p>
+<div data-text="predict" data-min="30" data-rows="3"></div>
+<div data-done="s1"></div>
+
+<h2 id="s2"><span class="ic" aria-hidden="true">📘</span> 2. เปิดตลาดได้ 5 แบบ: ฝ่ายเดียว ทวิภาคี ภูมิภาค พหุภาคีบางส่วน พหุภาคี</h2>
+<div class="card intuition">
+<p><b>สัญชาตญาณ:</b> ยิ่งมีประเทศร่วมโต๊ะมาก กติกายิ่งครอบคลุมและเป็นธรรมกับประเทศเล็ก แต่ยิ่งตกลงกันยาก ยิ่งมีประเทศน้อย ยิ่งตกลงเร็วและลึก แต่ประเทศใหญ่ได้เปรียบ และกติกาซ้อนกันจนยุ่ง (spaghetti bowl) ส่วนการเปิดเสรีฝ่ายเดียวไม่ต้องรอใครเลย เพราะประโยชน์หลักของการลดภาษีนำเข้าตกกับผู้บริโภคและผู้ผลิตในประเทศเอง (ต้นทุนวัตถุดิบถูกลง ดู T1 T3)</p></div>
+<table><caption>การเปิดเสรีและการเจรจา 5 แบบ พร้อมตัวอย่างที่เกี่ยวกับไทย (ข้อมูล ณ 12 ธ.ค. 2569)</caption>
+<tr><th>แบบ</th><th>ใครร่วม</th><th>ตัวอย่าง</th><th>ข้อดี / ข้อจำกัด</th></tr>
+<tr><td>ฝ่ายเดียว (unilateral)</td><td>ประเทศเดียวตัดสินใจ</td><td>ลดภาษีวัตถุดิบเพื่อลดต้นทุนการผลิต · GSP ที่ประเทศพัฒนาแล้วให้ · ฝั่งตรงข้าม: การขึ้นภาษีฝ่ายเดียวของสหรัฐฯ (T12)</td><td>เร็ว ไม่ต้องแลก / ไม่ได้ข้อผูกพันจากอีกฝ่าย ถอนได้ง่าย</td></tr>
+<tr><td>ทวิภาคี (bilateral)</td><td>2 ประเทศ</td><td>JTEPA ไทย–ญี่ปุ่น · ไทย–ออสเตรเลีย (TAFTA) · กรอบความตกลงการค้าต่างตอบแทนไทย–สหรัฐฯ (T12)</td><td>ลึกและเร็วกว่า / ประเทศใหญ่ต่อรองได้มากกว่า</td></tr>
+<tr><td>ภูมิภาค (regional)</td><td>กลุ่มประเทศในภูมิภาค</td><td>ATIGA, AEC (T7) · RCEP 15 ประเทศ (T11)</td><td>สร้างห่วงโซ่การผลิตในภูมิภาค / กฎถิ่นกำเนิดซับซ้อน (T6)</td></tr>
+<tr><td>พหุภาคีบางส่วน (plurilateral)</td><td>สมาชิก WTO ที่สมัครใจ</td><td>ITA (สินค้าไอที) · IFD (อำนวยความสะดวกการลงทุน) · GPA ซึ่งไทยไม่ได้เป็นภาคี</td><td>เดินหน้าได้แม้บางประเทศไม่พร้อม / ผู้ไม่เข้าร่วมไม่มีเสียงในการเขียนกติกา</td></tr>
+<tr><td>พหุภาคี (multilateral)</td><td>สมาชิก WTO ทั้งหมด (166)</td><td>ความตกลง WTO หลัก หลัก MFN (T5) · ความตกลงอำนวยความสะดวกทางการค้า (TFA)</td><td>เป็นธรรมกับประเทศเล็กที่สุด / ต้องฉันทามติ จึงช้ามาก</td></tr></table>
+<p>ข้อสังเกตที่มักไม่รู้: การลดภาษีของประเทศกำลังพัฒนาส่วนใหญ่ในอดีตไม่ได้มาจากโต๊ะเจรจา Irwin (2022) สรุปว่าระหว่าง 1983–2003 ภาษีเฉลี่ยลดจาก 29.9% เหลือ 11.3% โดยราว <b>สองในสามมาจากการลดฝ่ายเดียว</b> ราวหนึ่งในสี่จากการเจรจาพหุภาคี และราวหนึ่งในสิบจากความตกลงภูมิภาค แปลว่าในงานจริง "ไม่ลดภาษีจนกว่าอีกฝ่ายจะลด" อาจทำให้เศรษฐกิจของเราเองเสียโอกาส แต่ในการเจรจา การเก็บบางรายการไว้แลกก็มีคุณค่าเชิงต่อรอง (D6) ทีมเจรจาต้องชั่งสองด้านนี้</p>
+<div data-num="n3"></div>
+<div data-mcq="m1"></div>
+<div data-mcq="m2"></div>
+<p class="small">สถานะการเข้าร่วมความตกลงพหุภาคีบางส่วนของไทยเปลี่ยนได้ ตรวจรายงานทบทวนนโยบายการค้าของไทย (Trade Policy Review ครั้งที่ 9, 1 และ 3 ธ.ค. 2568) และกรมเจรจาการค้าระหว่างประเทศ <span class="live" data-q="Thailand WTO plurilateral e-commerce agreement Investment Facilitation for Development join latest" data-src="https://www.wto.org/english/tratop_e/tpr_e/tp_rep_e.htm">ข้อมูลล่าสุด</span></p>
+<div data-done="s2"></div>
+
+<h2 id="s3"><span class="ic" aria-hidden="true">📘</span> 3. บันไดการระงับข้อพิพาท: เจรจา ไกล่เกลี่ย ประนอม ชี้ขาด</h2>
+<div class="card intuition">
+<p><b>สัญชาตญาณ:</b> ถามคำถามเดียว: <b>"ใครเป็นคนตัดสิน?"</b> ถ้าคู่กรณีตัดสินเอง (เจรจา ไกล่เกลี่ย ประนอม) ผลยืดหยุ่น ถูก เร็ว และรักษาความสัมพันธ์ได้ แต่ไม่มีใครบังคับให้ตกลง ถ้าบุคคลที่สามตัดสิน (อนุญาโตตุลาการ ศาล) ได้ผลที่บังคับได้ แต่แพง ช้า และมักจบความสัมพันธ์ Ury, Brett &amp; Goldberg (1988) แนะนำลำดับ <b>ผลประโยชน์ → สิทธิ → อำนาจ</b>: แก้ที่ผลประโยชน์ก่อน ใช้การชี้สิทธิเมื่อจำเป็น ใช้อำนาจ (ตอบโต้ คว่ำบาตร ตัดสัมพันธ์) เป็นทางสุดท้าย และออกแบบให้ "วนกลับ" มาเจรจาได้เสมอ</p></div>
+<table><caption>บันไดจากคู่กรณีตัดสินเองไปสู่บุคคลที่สามตัดสิน</caption>
+<tr><th>วิธี</th><th>บุคคลที่สามทำอะไร</th><th>ผลผูกพัน?</th><th>ตัวอย่าง</th></tr>
+<tr><td>เจรจา (negotiation)</td><td>ไม่มีบุคคลที่สาม</td><td>เมื่อทำสัญญาตกลง</td><td>ผู้ส่งออกคุยกับผู้ซื้อเอง (D6) · ปรึกษาหารือใน WTO 60 วัน</td></tr>
+<tr><td>ช่วยเป็นสื่อกลาง (good offices)</td><td>ส่งสาร จัดเวที ไม่แตะเนื้อหา</td><td>ไม่</td><td>สคต. ช่วยติดต่อผู้ซื้อ · ผอ.ใหญ่ WTO (DSU ข้อ 5)</td></tr>
+<tr><td>ไกล่เกลี่ย (mediation)</td><td>ช่วยให้คุยกันจนหาทางออกเอง</td><td>เมื่อทำข้อตกลงประนีประนอม</td><td>ศูนย์ไกล่เกลี่ย ไกล่เกลี่ยหนี้ (F4)</td></tr>
+<tr><td>ประนอมข้อพิพาท (conciliation)</td><td>ประเมินและเสนอเงื่อนไขให้พิจารณา</td><td>ไม่ จนกว่าจะยอมรับ</td><td>คณะกรรมการประนอม · กลไกใน FTA บางฉบับ</td></tr>
+<tr><td>อนุญาโตตุลาการ (arbitration)</td><td>ฟังพยานหลักฐานแล้วชี้ขาด</td><td>ผูกพัน บังคับผ่านศาล</td><td>TAI, THAC, ICC, SIAC · ISDS · MPIA</td></tr>
+<tr><td>ศาล (litigation)</td><td>ผู้พิพากษาของรัฐพิพากษา</td><td>ผูกพัน อุทธรณ์ได้</td><td>ศาลทรัพย์สินทางปัญญาและการค้าระหว่างประเทศ</td></tr></table>
+<p class="small">หมายเหตุศัพท์: ในเอกสารสากลรุ่นใหม่ mediation กับ conciliation มักใช้แทนกัน (UNCITRAL เปลี่ยนชื่อกฎหมายแม่แบบเป็น "mediation" ในปี 2018) ในกฎหมายไทยก็มีทั้ง "ไกล่เกลี่ย" และ "ประนอมข้อพิพาท" สิ่งที่สำคัญคืออ่านกติกาของแต่ละเวทีว่าผู้ไกล่เกลี่ยเสนอทางออกได้หรือไม่ และข้อตกลงบังคับได้อย่างไร</p>
+<p><b>ในประเทศไทย:</b> ข้อพิพาทที่ไกล่เกลี่ยได้ไม่รวมเรื่องสถานะบุคคล สิทธิในครอบครัว และกรรมสิทธิ์อสังหาริมทรัพย์ นอกจากการไกล่เกลี่ยในศาลและชั้นบังคับคดีแล้ว พ.ร.บ.การไกล่เกลี่ยข้อพิพาท พ.ศ. 2562 เปิดให้หน่วยงานรัฐและศูนย์ไกล่เกลี่ยภาคประชาชนไกล่เกลี่ยนอกศาลได้ และข้อตกลงที่ได้นำไปขอให้ศาลบังคับได้ เป็นเครื่องมือเดียวกับที่ใช้แก้หนี้ครัวเรือน (F4) จึงเกี่ยวกับงานแก้หนี้ครัวเรือนของ สศค. โดยตรง</p>
+<div class="law" id="law-D16-1" data-agency="MOJ" data-law="พ.ร.บ.การไกล่เกลี่ยข้อพิพาท พ.ศ. 2562"><dl>
+<dt>กฎหมายและมาตรา</dt><dd>ม.20 (หน่วยงานรัฐ: แพ่งไม่เกิน 5 ล้านบาท) · ม.69 (ศูนย์ภาคประชาชน: ไม่เกิน 500,000 บาท) · ม.32–33 (ขอศาลบังคับภายใน 3 ปี) · ม.6 (อายุความขยาย 60 วัน)</dd>
+<dt>ใครมีอำนาจ</dt><dd>คู่กรณีตัดสินเอง ผู้ไกล่เกลี่ยจากบัญชีของหน่วยงาน ศาลบังคับเมื่อฝ่ายหนึ่งไม่ทำตาม</dd>
+<dt>เครื่องมือ</dt><dd>ข้อตกลงเป็นหนังสือ (ม.30) ยื่นศาลขอบังคับได้ ไม่ต้องฟ้องใหม่ทั้งเรื่อง</dd>
+<dt>ถ้าไม่มีกฎหมายรองรับ</dt><dd>ข้อตกลงนอกศาลเป็นแค่สัญญา ผิดนัดต้องฟ้องใหม่ คนจึงไม่อยากไกล่เกลี่ย</dd></dl>
+<p class="small">หน่วยงาน: กระทรวงยุติธรรม · แหล่ง: พ.ร.บ.การไกล่เกลี่ยข้อพิพาท พ.ศ. 2562 · ใช้ในไทยเท่านั้น · ข้อมูล ณ 12 ธ.ค. 2569</p></div>
+<div data-mcq="m3"></div>
+<p class="small">การบังคับข้อตกลงไกล่เกลี่ยข้ามประเทศ: อนุสัญญาสิงคโปร์ว่าด้วยการไกล่เกลี่ย (2019) ทำหน้าที่คล้ายอนุสัญญานิวยอร์กแต่สำหรับข้อตกลงไกล่เกลี่ย ข้อมูลที่ตรวจได้ล่าสุดไม่พบไทยในรายชื่อผู้ลงนาม ⚠️ ตรวจสถานะปัจจุบันก่อนอ้างอิง <span class="live" data-q="Singapore Convention on Mediation status Thailand signatory" data-src="https://uncitral.un.org/en/texts/mediation/conventions/international_settlement_agreements/status">สถานะ UNCITRAL</span></p>
+<div data-done="s3"></div>
+
+<h2 id="s4"><span class="ic" aria-hidden="true">📘</span> 4. อนุญาโตตุลาการทางการค้า: ข้อสัญญา กฎหมายไทย และการบังคับข้ามประเทศ</h2>
+<p>อนุญาโตตุลาการเกิดจาก<b>สัญญา</b>: ถ้าไม่มีข้อสัญญาอนุญาโตตุลาการ (หรือไม่ได้ตกลงกันภายหลัง) ก็ใช้ไม่ได้ ข้อสัญญาที่ดีตอบ 5 คำถาม: <b>ที่ไหน</b> (ที่ตั้ง seat ซึ่งกำหนดว่าศาลประเทศใดดูแลการเพิกถอน) <b>สถาบันใด</b> (เช่น สถาบันอนุญาโตตุลาการ สำนักงานศาลยุติธรรม TAI · ศูนย์อนุญาโตตุลาการแห่งประเทศไทย THAC · ICC · SIAC) <b>ผู้ชี้ขาดกี่คน</b> <b>ภาษาใด</b> และ <b>ใช้กฎหมายใด</b> ศาลไทยเพิกถอนคำชี้ขาดได้เฉพาะเหตุจำกัด เช่น สัญญาอนุญาโตตุลาการไม่สมบูรณ์ คู่กรณีไม่ได้รับแจ้งหรือไม่มีโอกาสชี้แจง ชี้ขาดเกินขอบเขต หรือขัดความสงบเรียบร้อย ศาลไม่พิจารณาเนื้อหาคดีใหม่ ข้อสัญญาในกรณีเปิด ("อนุญาโตตุลาการที่กรุงเทพฯ") บอกที่ตั้งแต่ไม่บอกสถาบัน ภาษา และกฎหมายที่ใช้ อาจเกิดข้อโต้แย้งตั้งแต่ขั้นตั้งผู้ชี้ขาด</p>
+<div class="formula">ค่าคาดหวังสุทธิของเส้นทาง = โอกาสชนะ × จำนวนเงิน × สัดส่วนที่เก็บได้จริง − ค่าใช้จ่าย<br>ไกล่เกลี่ยก่อน = p<sub>ตกลง</sub> × เงินที่ตกลง + (1 − p<sub>ตกลง</sub>) × ค่าคาดหวังของทางกฎหมาย − ค่าไกล่เกลี่ย</div>
+<div class="worked"><p><b>✅ ตัวอย่างทำทีละขั้น: น้ำมะม่วง 120,000 ดอลลาร์ (ตัวเลขสมมติเพื่อฝึก)</b></p>
+<ol><li><b>อนุญาโตตุลาการทันที:</b> โอกาสชนะ 70% (มีผลตรวจก่อนส่ง) UAE เป็นภาคีอนุสัญญานิวยอร์ก (เข้าร่วม 21 ส.ค. 2006) จึงสมมติเก็บได้ 80% ค่าใช้จ่าย 30,000 → 0.7 × 120,000 × 0.8 − 30,000 = <b>37,200</b></li>
+<li><b>ฟ้องศาลที่ดูไบ:</b> ภาษาและทนายท้องถิ่น ความเสี่ยงสูงขึ้นเล็กน้อย สมมติโอกาสชนะ 65% เก็บได้ 80% ค่าใช้จ่าย 40,000 → 0.65 × 120,000 × 0.8 − 40,000 = <b>22,400</b></li>
+<li><b>ไกล่เกลี่ยก่อน:</b> โอกาสตกลง 60% ที่ 75,000 (62.5% ของยอด) ไม่สำเร็จค่อยไปอนุญาโตตุลาการ ค่าไกล่เกลี่ย 2,000 → 0.6 × 75,000 + 0.4 × 37,200 − 2,000 = <b>57,880</b></li>
+<li><b>ข้อสรุป:</b> ไกล่เกลี่ยก่อนให้ค่าคาดหวังสูงสุด และอาจรักษาลูกค้าไว้ได้ ข้อสัญญาอนุญาโตตุลาการยังมีค่าแม้ไม่ได้ใช้ เพราะมันเป็น BATNA ที่ทำให้ผู้ซื้อยอมคุยจริงจัง ถ้าไม่มีข้อสัญญานี้และ BATNA เหลือแค่ศาลดูไบ (22,400) ผู้ส่งออกจะต่อรองได้น้อยลง</li></ol></div>
+<div data-num="n1"></div>
+<div data-num="n2"></div>
+<div data-num="n4"></div>
+<div class="law" id="law-D16-2" data-agency="COJ" data-law="พ.ร.บ.อนุญาโตตุลาการ พ.ศ. 2545 (แก้ไขเพิ่มเติม ฉบับที่ 2 พ.ศ. 2562)"><dl>
+<dt>กฎหมายและมาตรา</dt><dd>ม.40 (ขอเพิกถอนภายใน 90 วัน ด้วยเหตุจำกัด) · ม.41–45 (บังคับคำชี้ขาดไม่ว่าทำในประเทศใด ยื่นภายใน 3 ปี) · ฉบับที่ 2 (15 เม.ย. 2562) ให้อนุญาโตตุลาการและผู้แทนต่างชาติทำงานในไทยได้</dd>
+<dt>ใครมีอำนาจ</dt><dd>อนุญาโตตุลาการที่คู่กรณีเลือกชี้ขาดเนื้อหา ศาล (ยุติธรรม หรือปกครองถ้าเป็นสัญญาทางปกครอง) ตรวจเฉพาะเหตุตามกฎหมาย</dd>
+<dt>เครื่องมือ</dt><dd>ข้อสัญญา → คำชี้ขาด → ศาลสั่งบังคับ · ต่างประเทศใช้อนุสัญญานิวยอร์ก 1958 (ไทยร่วม 21 ธ.ค. 1959, 172 ภาคี)</dd>
+<dt>ถ้าไม่มีกฎหมายรองรับ</dt><dd>คำชี้ขาดเป็นแค่ความเห็นเอกชน ผู้แพ้ไม่ทำตามต้องฟ้องใหม่ และไม่มีใครเลือกไทยเป็นที่ตั้ง</dd></dl>
+<p class="small">หน่วยงาน: สำนักงานศาลยุติธรรม (TAI) · แหล่ง: พ.ร.บ.อนุญาโตตุลาการ 2545; Kluwer (2019); Tilleke (2568); UNCITRAL · ข้อมูล ณ 12 ธ.ค. 2569</p></div>
+<div data-mcq="m4"></div>
+<div data-mcq="m8"></div>
+<div class="flag"><p><b>⚠️ สัญญาของรัฐกับเอกชน:</b> หลังรัฐแพ้คดีอนุญาโตตุลาการหลายคดี ครม. เคยมีมติปี 2547 และ ก.ค. 2552 ห้ามข้อสัญญาอนุญาโตตุลาการในสัญญารัฐกับเอกชน เว้นแต่ ครม. อนุมัติเป็นราย ๆ ต่อมามติ 14 ก.ค. 2558 ผ่อนให้ต้องขออนุมัติเฉพาะ PPP โครงการใหญ่ (F7) สัญญาสัมปทาน และสัญญาที่ต้องเสนอ ครม. ตามกฎหมายอยู่แล้ว (สรุปจาก Herbert Smith Freehills, พ.ย. 2558) ก่อนอ้างอิงในงาน ตรวจมติ ครม. ฉบับล่าสุด</p></div>
+<div class="hist"><p><b>📜 ประวัติศาสตร์: สยามกับศาลอนุญาโตตุลาการถาวร</b></p>
+<p>ปี 1872 คณะอนุญาโตตุลาการที่เจนีวาชี้ขาดคดี Alabama Claims ให้อังกฤษจ่ายสหรัฐฯ 15.5 ล้านดอลลาร์ แทนที่สองประเทศจะทำสงครามกัน ความสำเร็จนี้นำไปสู่การประชุมสันติภาพกรุงเฮก 1899 ซึ่งตั้งศาลอนุญาโตตุลาการถาวร (PCA) สยามลงนามอนุสัญญาว่าด้วยการระงับข้อพิพาทระหว่างประเทศโดยสันติ 29 ก.ค. 1899 และให้สัตยาบัน 4 ก.ย. 1900 ในยุคที่สยามต้องรักษาเอกราชด้วยการทูตมากกว่ากำลัง (D14) ล่าสุด 2 ก.ย. 2026 (2569) ไทยลงนามความตกลงประเทศเจ้าภาพกับ PCA เป็นรัฐที่ 21 ทำให้จัดกระบวนการอนุญาโตตุลาการ ไกล่เกลี่ย และประนอมของ PCA ในไทยได้</p></div>
+<div data-done="s4"></div>
+
+<h2 id="s5"><span class="ic" aria-hidden="true">📘</span> 5. ข้อพิพาทระหว่างรัฐ และระหว่างนักลงทุนกับรัฐ: WTO, FTA, ISDS</h2>
+<p>บันไดเดียวกันใช้กับรัฐ แต่ "ศาล" ต่างกันตามว่าใครเป็นคู่กรณี:</p>
+<table><caption>สามระบบที่ทูตพาณิชย์ต้องแยกให้ออก (ข้อมูล ณ 12 ธ.ค. 2569)</caption>
+<tr><th>ระบบ</th><th>ใครฟ้องใคร</th><th>ขั้นตอนหลัก</th><th>สถานะที่ควรรู้</th></tr>
+<tr><td>WTO (DSU)</td><td>รัฐฟ้องรัฐ</td><td>ปรึกษาหารือ 60 วัน → ช่วยเป็นสื่อกลาง/ไกล่เกลี่ย/ประนอม (ข้อ 5 สมัครใจ) → คณะผู้พิจารณา → อุทธรณ์ (T5)</td><td>องค์กรอุทธรณ์ไม่มีองค์คณะตั้งแต่ ธ.ค. 2019 · MPIA ใช้ข้อ 25 แทน มี 62 สมาชิก (9 ก.ย. 2569) ไทยยังไม่ร่วม</td></tr>
+<tr><td>FTA / อาเซียน</td><td>รัฐฟ้องรัฐ</td><td>บทระงับข้อพิพาทของแต่ละ FTA เช่น RCEP บทที่ 19 · พิธีสาร EDSM อาเซียน 2019 (มีผล 20 มิ.ย. 2565)</td><td>ใช้น้อยมากในอาเซียน ธุรกิจใช้ ASSIST ร้องเรียนอุปสรรคได้ฟรี แต่ไม่ผูกพัน</td></tr>
+<tr><td>ISDS</td><td>นักลงทุนต่างชาติฟ้องรัฐ</td><td>อนุญาโตตุลาการตาม BIT หรือบทลงทุนใน FTA (UNCITRAL, ICSID ฯลฯ)</td><td>ไทยมี BIT 43 ฉบับ (มีผล 35) ตามข้อมูล UNCTAD · ลงนาม ICSID 6 ธ.ค. 1985 แต่ยังไม่ให้สัตยาบัน · RCEP ยังไม่มี ISDS (อยู่ในวาระหารือ)</td></tr></table>
+<p><b>คดี ISDS ของไทยสองคดีที่ควรรู้:</b> (1) <b>Walter Bau</b> ฟ้องตามความตกลงคุ้มครองการลงทุนไทย–เยอรมนี เรื่องโครงการทางยกระดับดอนเมือง คำชี้ขาด 1 ก.ค. 2009 ให้ไทยจ่าย 29.2 ล้านยูโร (ราว 41.1 ล้านดอลลาร์) และเป็นเหตุให้ ครม. ออกมติจำกัดอนุญาโตตุลาการในสัญญารัฐ (ข้อ 4) (2) <b>Kingsgate</b> บริษัทแม่ของเหมืองทองชาตรี (อัครา) ฟ้องตาม FTA ไทย–ออสเตรเลีย ในปี 2017 หลังรัฐสั่งระงับการทำเหมืองทองด้วยเหตุผลด้านสุขภาพและสิ่งแวดล้อม คดีลากยาวราว 8 ปีพร้อมการเจรจาคู่ขนาน เหมืองกลับมาเปิดในปี 2566 สองฝ่ายตกลงยุติข้อพิพาท พ.ย. 2568 และบริษัทถอนข้อเรียกร้องทั้งหมดโดยไม่มีเงื่อนไข ไทยไม่ต้องจ่ายค่าชดเชย (ครม. รับทราบ 17 ก.พ. 2569) ขณะที่ 24 มี.ค. 2569 ศาลแพ่งสั่งให้บริษัทอัคราจ่ายค่าเสียหายแก่ชาวบ้าน 382 รายที่ได้รับผลกระทบ คนละไม่เกิน 200,000 บาทและฟื้นฟูพื้นที่ (ข้อมูลจาก Human Rights Watch)</p>
+<div data-mcq="m6"></div>
+<div data-mcq="m7"></div>
+<div class="gl">
+<p><b>⚖️ ใครได้ ใครเสีย: การให้นักลงทุนต่างชาติฟ้องรัฐได้ (ISDS)</b></p>
+<table><tr><th>กลุ่ม</th><th>ได้</th><th>เสีย / เสี่ยง</th></tr>
+<tr><td>นักลงทุนต่างชาติ</td><td>เวทีเป็นกลาง</td><td>ค่าใช้จ่ายสูง คดียาว</td></tr>
+<tr><td>รัฐผู้รับการลงทุน (ไทย)</td><td>อาจดึงดูดการลงทุน (หลักฐานยังไม่ชัด)</td><td>ค่าชดเชย และลังเลออกนโยบาย (regulatory chill)</td></tr>
+<tr><td>ชุมชนรอบโครงการ</td><td>-</td><td>ไม่ใช่คู่กรณี ต้องฟ้องศาลไทยแยก</td></tr>
+<tr><td>นักลงทุนไทยในต่างประเทศ</td><td>คุ้มครองตัวเองในประเทศที่ศาลอ่อน</td><td>-</td></tr></table>
+<p class="small">ไทยอยู่ทั้งสองฝั่ง ท่าทีจึงไม่ใช่ "เอาหรือไม่เอา ISDS" แต่คือเขียนเงื่อนไขให้รักษาพื้นที่นโยบายด้านสุขภาพและสิ่งแวดล้อม</p></div>
+<div class="persp">
+<dl>
+<dt>🏛️ รัฐ</dt><dd>กรมเจรจาการค้าระหว่างประเทศดูแลคดี WTO และ FTA หน่วยงานเจ้าของเรื่องกับอัยการสูงสุดทำคดี ISDS สศค. ประเมินภาระการคลังถ้าต้องจ่ายค่าชดเชย ทูตพาณิชย์ช่วยเอกชนด้วยข้อมูลและการเปิดทางเจรจา ไม่ได้ว่าความ</dd>
+<dt>🏭 ผู้ประกอบการ / ประชาชน</dt><dd>SME มักใช้แบบฟอร์มสัญญาของผู้ซื้อ การป้องกันก่อนเกิดเรื่อง (L/C ประกันการส่งออกของ ธสน. ใน B3 ตรวจผู้ซื้อ) ถูกกว่าการต่อสู้ภายหลังมาก ชุมชนที่ได้รับผลกระทบใช้ศาลในประเทศและการเคลื่อนไหวสาธารณะ</dd>
+<dt>🌐 องค์การระหว่างประเทศ / ภาคประชาสังคม</dt><dd>UNCITRAL เขียนกฎหมายแม่แบบและอนุสัญญา UNCTAD ติดตามคดี ISDS PCA และ ICSID บริหารคดี TNI และ Human Rights Watch วิจารณ์ว่า ISDS ให้สิทธินักลงทุนเหนือชุมชน</dd>
+</dl></div>
+<div data-done="s5"></div>
+
+<h2 id="s6"><span class="ic" aria-hidden="true">📘</span> 6. งานจริง: เครื่องเลือกเส้นทาง + แผนช่วยผู้ส่งออก</h2>
+<div class="sim" id="sim-route">
+<b>เครื่องจำลอง: ควรเลือกเส้นทางไหน (ดอลลาร์)</b>
+<svg id="rt-svg" viewBox="0 0 400 200" style="max-width:560px" role="img" aria-label="ค่าคาดหวังของแต่ละเส้นทาง"></svg>
+<div class="ctrl" id="rt-ctrl"></div>
+<label><input type="checkbox" id="rt-nyc" checked> ผู้ซื้ออยู่ในประเทศภาคีอนุสัญญานิวยอร์ก</label>
+<div id="rt-out" class="small"></div>
+</div>
+<script>
+(function(){
+  function g(i){ return document.getElementById(i); }
+  var C=[['ยอดที่เรียก','cl',20000,300000,5000,120000,''],['โอกาสชนะ (%)','pw',10,95,5,70,''],['ค่าอนุญาโตตุลาการ','ac',5000,80000,1000,30000,''],['โอกาสไกล่เกลี่ยสำเร็จ (%)','ps',0,100,5,60,''],['เงินที่ตกลงได้ (% ของยอด)','sh',20,100,2.5,62.5,''],['คุณค่าความสัมพันธ์ถ้าตกลงได้','rel',0,100000,5000,0,'']], h='';
+  C.forEach(function(c){ h+='<label>'+c[0]+' <input type="range" id="rt'+c[1]+'" min="'+c[2]+'" max="'+c[3]+'" step="'+c[4]+'" value="'+c[5]+'"> <b id="rt'+c[1]+'v"></b></label> '; });
+  g('rt-ctrl').innerHTML=h;
+  function v(k){ var x=+g('rt'+k).value; g('rt'+k+'v').textContent=(k==='pw'||k==='ps'||k==='sh')?x+'%':x.toLocaleString('en-US'); return x; }
+  function f(x){ return Math.round(x).toLocaleString('en-US'); }
+  function draw(){
+    var cl=v('cl'),pw=v('pw')/100,ac=v('ac'),ps=v('ps')/100,sh=v('sh')/100,rel=v('rel'),nyc=g('rt-nyc').checked;
+    var col=nyc?0.8:0.4, arb=pw*cl*col-ac, court=Math.max(0,pw-0.05)*cl*0.8-ac*4/3;
+    var med=ps*(sh*cl+rel)+(1-ps)*Math.max(arb,court,0)-2000;
+    var R=[['ไกล่เกลี่ยก่อน แล้วค่อยใช้ทางกฎหมายที่ดีที่สุด',med,'#2E7D32','≈ 2 ด. (ไม่สำเร็จ +12–18 ด.)'],['อนุญาโตตุลาการทันที',arb,'#1565C0','≈ 12–18 ด.'],['ฟ้องศาลในประเทศผู้ซื้อ',court,'#6A1B9A','≈ 24 ด.'],['ปล่อยไป (ตัดเป็นหนี้สูญ)',0,'#9E9E9E','']];
+    var mx=Math.max.apply(null,R.map(function(r){return Math.abs(r[1]);}))||1, s='', best=0;
+    R.forEach(function(r,i){ if(r[1]>R[best][1]) best=i; });
+    R.forEach(function(r,i){ var y=i*50, w=Math.max(2,Math.abs(r[1])/mx*170), neg=r[1]<0;
+      s+='<text class="vt" x="0" y="'+(y+13)+'" font-size="12">'+r[0]+'</text>';
+      s+='<rect x="1" y="'+(y+19)+'" width="'+w+'" height="16" '+(neg?'fill="none" stroke="#C62828" stroke-dasharray="4 3"':'fill="'+r[2]+'"'+(i===best?'':' opacity="0.55"'))+'/>';
+      s+='<text class="vt" x="'+(w+6)+'" y="'+(y+32)+'" font-size="11">'+f(r[1])+(neg?' (ขาดทุน)':'')+(i===best?' ★':'')+(r[3]?' · '+r[3]:'')+'</text>'; });
+    g('rt-svg').innerHTML=s;
+    var msg='ค่าคาดหวังสูงสุด: <b>'+R[best][0]+'</b> ('+f(R[best][1])+' ดอลลาร์)';
+    if(!nyc) msg+=' · ไม่ใช่ภาคีอนุสัญญานิวยอร์ก: คำชี้ขาดบังคับยากขึ้น (สมมติเก็บได้ 40%)';
+    if(arb<0) msg+=' · ยอดเล็กเกินกว่าจะคุ้มค่าอนุญาโตตุลาการ';
+    g('rt-out').innerHTML=msg;
+  }
+  C.forEach(function(c){ g('rt'+c[1]).oninput=draw; }); g('rt-nyc').onchange=draw; draw();
+})();
+</script>
+<p class="small">แบบจำลองค่าคาดหวังอย่างง่าย ตัวเลขตั้งต้นมาจากกรณีเปิด (สมมติ) · ด. = เดือน · ศาล: สมมติโอกาสชนะต่ำกว่าอนุญาโตตุลาการ 5 จุด ค่าใช้จ่ายสูงกว่า 1/3 เก็บเงินได้ 80% · ค่าไกล่เกลี่ย 2,000 · คดีจริงมีปัจจัยอื่นอีก เช่น เวลา ชื่อเสียง และความเสี่ยงที่ผู้ซื้อล้มละลาย</p>
+<p><b>ลองทำ:</b> (1) ลดยอดที่เรียกเหลือ 30,000 อนุญาโตตุลาการยังคุ้มไหม? (คดีเล็กมักคุ้มแค่การเจรจาหรือประกันการส่งออก) (2) เอาเครื่องหมายอนุสัญญานิวยอร์กออก ค่าคาดหวังของ "ไกล่เกลี่ยก่อน" เปลี่ยนอย่างไร และทำไมผู้ซื้อจึงยอมคุยน้อยลง (3) ใส่คุณค่าความสัมพันธ์ 50,000 (กำไรจากคำสั่งซื้อในอนาคต) แล้วดูว่าข้อเสนอที่ต่ำลงแค่ไหนยังน่ารับ</p>
+<div data-mcq="m5"></div>
+<div class="card task">
+<p><b>บทของคุณ:</b> เจ้าหน้าที่ สคต. ดูไบ ที่ได้รับสายจากผู้ส่งออกน้ำมะม่วงในกรณีเปิด</p>
+<p><b>เขียนแผนช่วยเหลือ:</b> (1) ข้อมูล 5 อย่างที่ต้องขอจากผู้ส่งออกก่อนติดต่อผู้ซื้อ (2) สิ่งที่ สคต. ทำได้และสิ่งที่ไม่ควรทำ (3) ข้อความแรกถึงผู้ซื้อ 3–4 ประโยค ที่เป็นกลางและเปิดทางเจรจา (4) เส้นทางที่แนะนำพร้อมเหตุผลจากค่าคาดหวัง และจุดที่ควรเปลี่ยนไปใช้ทางกฎหมาย (5) บทเรียนเชิงป้องกันสำหรับผู้ส่งออกรายอื่น 3 ข้อ แล้วเปิดดูตัวอย่างคำตอบ</p>
+<div data-text="task1" data-min="200" data-reveal="model1" data-rows="12"></div>
+<ul data-rubric="r1" class="rubric">
+<li>ขอข้อเท็จจริงและเอกสารก่อน (สัญญา ใบแจ้งหนี้ ผลตรวจ หลักฐานการส่งมอบ ข้อร้องเรียนของผู้ซื้อ)</li>
+<li>บทบาท สคต. เป็นผู้อำนวยความสะดวกที่เป็นกลาง ไม่รับประกันผล ไม่ว่าความ</li>
+<li>เลือกเส้นทางด้วยตัวเลขและความสัมพันธ์ และรู้ว่าจะเปลี่ยนไปใช้ทางกฎหมายเมื่อใด</li>
+<li>ข้อความถึงผู้ซื้อสุภาพ ฟังอีกฝ่าย ไม่ข่มขู่ และไม่กล่าวหา</li>
+<li>บทเรียนป้องกันใช้ได้จริง (ข้อสัญญา วิธีชำระเงิน ประกัน ตรวจผู้ซื้อ)</li></ul>
+<div id="model1" data-reveal-body><div class="card">
+<p><b>ตัวอย่างแผน (ย่อ):</b> (1) ขอ: สัญญาและข้อสัญญาระงับข้อพิพาท ใบแจ้งหนี้และใบตราส่ง ผลตรวจคุณภาพก่อนส่งและตัวอย่างเก็บ ข้อร้องเรียนของผู้ซื้อเป็นลายลักษณ์อักษรพร้อมหลักฐาน ประวัติการค้าและการจ่ายเงินของผู้ซื้อ (และถามว่าซื้อประกันการส่งออกไว้หรือไม่ ถ้าซื้อ ต้องแจ้ง ธสน. ตามกำหนดในกรมธรรม์ทันที) (2) ทำได้: ตรวจสถานะผู้ซื้อ ติดต่อผู้ซื้อเพื่อฟังข้อร้องเรียน เสนอเป็นช่องทางสื่อสาร แนะนำให้ใช้ผู้ตรวจสอบอิสระ แนะนำทนายท้องถิ่นหรือสถาบันอนุญาโตตุลาการ บันทึกข้อมูลไว้เตือนผู้ส่งออกรายอื่น · ไม่ควร: รับปากว่าจะได้เงิน ว่าความแทน ตัดสินว่าใครถูก หรือประจานผู้ซื้อ (3) "สำนักงานส่งเสริมการค้าไทยได้รับแจ้งว่ามีความเห็นไม่ตรงกันเรื่องคุณภาพของสินค้าล็อตเดือน... เราอยากเข้าใจข้อกังวลของท่านให้ครบถ้วน และยินดีช่วยประสานให้สองฝ่ายตรวจสอบข้อเท็จจริงร่วมกัน เช่น ให้ผู้ตรวจสอบอิสระตรวจตัวอย่าง เพื่อหาทางออกที่รักษาความร่วมมือระยะยาว" (4) แนะนำไกล่เกลี่ยก่อน (ค่าคาดหวังราว 57,880 เทียบอนุญาโตตุลาการ 37,200) ตั้งเส้นตาย 30–45 วัน ถ้าผู้ซื้อไม่ตอบหรือเสนอต่ำกว่าราว 39,200 ให้ทนายส่งหนังสือแจ้งเริ่มกระบวนการอนุญาโตตุลาการ และระวังอายุความ (5) ป้องกัน: เขียนข้อสัญญาระงับข้อพิพาทให้ครบ (สถาบัน ที่ตั้ง ภาษา กฎหมาย) ลูกค้าใหม่ใช้ L/C หรือมัดจำ (B3) ซื้อประกันการส่งออก ตรวจผู้ซื้อผ่าน สคต. ก่อนส่งของ และกำหนดวิธีตรวจคุณภาพปลายทางที่สองฝ่ายยอมรับไว้ในสัญญา</p>
+<p class="small">⚠️ ขอบเขตบริการด้านข้อพิพาทของ สคต. แต่ละแห่งไม่ได้ประกาศเป็นมาตรฐานเดียวในแหล่งที่ตรวจได้ (ณ 12 ธ.ค. 2569) ตัวอย่างนี้ยึดหลักทั่วไปของการทูตพาณิชย์ (D4) ถามกรมส่งเสริมการค้าระหว่างประเทศเมื่อได้ทำงานจริง</p></div></div>
+</div>
+<div data-done="s6"></div>
+
+<h2 id="s7"><span class="ic" aria-hidden="true">🧠</span> 7. ดึงความจำ + ศัพท์</h2>
+<div id="cards"></div>
+<h3>ศัพท์ไทย–อังกฤษ</h3>
+<table class="terms vocab"><tr><th>ไทย</th><th>English</th><th>ใช้ในประโยค / หมายเหตุ</th></tr><tr><td>การเปิดเสรีฝ่ายเดียว</td><td>unilateral liberalisation</td><td class="small">ลดภาษีเองโดยไม่ต้องแลก</td></tr><tr><td>พหุภาคีบางส่วน</td><td>plurilateral agreement</td><td class="small">เช่น ITA, IFD</td></tr><tr><td>การไกล่เกลี่ย</td><td>mediation</td><td class="small">คู่กรณีตกลงกันเอง</td></tr><tr><td>การประนอมข้อพิพาท</td><td>conciliation</td><td class="small">ผู้ประนอมเสนอทางออกได้</td></tr><tr><td>อนุญาโตตุลาการ</td><td>arbitration</td><td class="small">ชี้ขาดผูกพัน</td></tr><tr><td>คำชี้ขาด</td><td>arbitral award</td><td class="small">บังคับผ่านศาล</td></tr><tr><td>ข้อสัญญาระงับข้อพิพาท</td><td>dispute resolution clause</td><td class="small">เขียนก่อนทะเลาะ</td></tr><tr><td>ข้อพิพาทนักลงทุนกับรัฐ</td><td>investor-state dispute settlement (ISDS)</td><td class="small">ตาม BIT/FTA</td></tr><tr><td>อนุญาโตตุลาการอุทธรณ์ชั่วคราว</td><td>Multi-Party Interim Appeal Arbitration Arrangement (MPIA)</td><td class="small">ไทยยังไม่ร่วม</td></tr></table>
+<div class="more"><p><b>📺 สื่อเสริม (ไม่บังคับ)</b></p><ul>
+<li><b>UNCITRAL</b> (uncitral.un.org) ตัวบทอนุสัญญานิวยอร์ก อนุสัญญาสิงคโปร์ และสถานะภาคี</li>
+<li><b>UNCTAD Investment Policy Hub</b> ฐานข้อมูลความตกลงการลงทุนและคดี ISDS รายประเทศ</li>
+<li><b>WTO e-learning</b> คอร์สระบบระงับข้อพิพาทสำหรับเจ้าหน้าที่รัฐ</li>
+<li><b>ASSIST</b> (assist.asean.org) คู่มือภาษาไทยสำหรับภาคเอกชน</li></ul></div>
+<h3>แหล่งข้อมูลของบทนี้</h3>
+<ul class="src"><li>พ.ร.บ.อนุญาโตตุลาการ พ.ศ. 2545 ม.40–45 และ (ฉบับที่ 2) พ.ศ. 2562; Kluwer Arbitration Blog (17 ธ.ค. 2019) "Thawing the Restrictions on International Arbitration in Thailand"; Tilleke &amp; Gibbins (26 ก.พ. 2025) Enforcement of arbitral awards under Thailand's Arbitration Act</li>
+<li>พ.ร.บ.การไกล่เกลี่ยข้อพิพาท พ.ศ. 2562 ม.6, 20, 30, 32–33, 69</li>
+<li>Herbert Smith Freehills (พ.ย. 2015) Thai government lifts total ban on arbitration clauses in state contracts (มติ ครม. 14 ก.ค. 2558)</li>
+<li>UNCITRAL: สถานะอนุสัญญานิวยอร์ก 1958 (172 ภาคี; ไทย 21 ธ.ค. 1959; UAE 21 ส.ค. 2006) และ CISG (97 ภาคี ไม่มีไทย) · กระทรวงการต่างประเทศ เอกสารนำเสนอเรื่อง CISG</li>
+<li>ICSID (17 ก.ค. 2026) รายชื่อรัฐผู้ลงนามและภาคี: ไทยลงนาม 6 ธ.ค. 1985 ยังไม่ให้สัตยาบัน</li>
+<li>UNCTAD Investment Policy Hub: Thailand (BIT 43 ฉบับ มีผล 35) และคดี Walter Bau v. Thailand, Kingsgate v. Thailand</li>
+<li>The Nation (18 ก.พ. 2026) Kingsgate drops lawsuit unconditionally · Human Rights Watch (26 มี.ค. 2026) Landmark ruling for victims of Thailand gold mine contamination</li>
+<li>WTO (3 ธ.ค. 2025) Trade Policy Review: Thailand, Concluding remarks by the Chairperson · European Commission (9 ก.ย. 2026) EU welcomes Cambodia to WTO appeal arrangement (MPIA 62 สมาชิก)</li>
+<li>ASEAN ASSIST FAQs · NUS Centre for International Law: 2019 ASEAN Protocol on Enhanced Dispute Settlement Mechanism</li>
+<li>ASIL (2026) The Permanent Court of Arbitration and Thailand enter into a host country agreement · UK Treaties Online: Siam actions (อนุสัญญาเฮก 1899)</li>
+<li>Irwin, D. A. (2022, 2 ธ.ค.) Most developing economies reduced tariffs voluntarily, not because of trade agreements. PIIE Charts</li>
+<li>Ury, W., Brett, J. M., &amp; Goldberg, S. B. (1988). <i>Getting Disputes Resolved: Designing Systems to Cut the Costs of Conflict</i>. Jossey-Bass</li>
+<li>Gentner, D., Loewenstein, J., &amp; Thompson, L. (2003). Learning and transfer: A general role for analogical encoding. <i>Journal of Educational Psychology</i>, 95(2), 393–408 · Schwartz, D. L., &amp; Bransford, J. D. (1998). A time for telling. <i>Cognition and Instruction</i>, 16(4), 475–522 · Movius, H. (2008). The effectiveness of negotiation training. <i>Negotiation Journal</i>, 24(4), 509–531</li></ul>
+<div data-done="s7"></div>
+<p><a href="index.html">← กลับหน้าหลัก</a> · บทถัดไปที่แนะนำ: D7 พิธีการทูต การสื่อสารข้ามวัฒนธรรม และเครือข่าย</p>
+</main>
+<script>var U={"id": "D16", "title": "D16 รูปแบบการเจรจาและการระงับข้อพิพาท", "mcq": {"m1": {"q": "สิทธิพิเศษทางภาษีศุลกากร (GSP) ที่ประเทศพัฒนาแล้วให้สินค้าบางรายการจากไทย เป็นการเปิดตลาดแบบใด?", "opts": ["ทวิภาคี เพราะเป็นเรื่องระหว่างสองประเทศ", "ฝ่ายเดียว (unilateral) เพราะประเทศผู้ให้กำหนดและถอนได้เอง ไทยไม่ต้องลดภาษีตอบแทน", "พหุภาคี เพราะ WTO อนุญาต", "ภูมิภาค"], "ans": 1, "ex": "GSP เป็นสิทธิพิเศษที่ประเทศผู้ให้ให้ฝ่ายเดียว ไม่มีข้อผูกพันตอบแทน จึงถูกตัดหรือลดได้ตามนโยบายของผู้ให้ (ไทยเคยถูกตัด GSP หลายครั้ง) ต่างจาก FTA ที่ทั้งสองฝ่ายผูกพันกัน WTO อนุญาต GSP ผ่านข้อยกเว้นที่เรียกว่า Enabling Clause (1979) แต่การให้ยังเป็นการตัดสินใจฝ่ายเดียว", "why": {"0": "มีสองประเทศเกี่ยวข้อง แต่ไม่มีการแลกข้อผูกพันกัน", "2": "WTO เปิดทางให้ แต่ไม่ได้เป็นข้อตกลงที่สมาชิกทุกประเทศผูกพัน", "3": "ไม่ได้มีกลุ่มประเทศในภูมิภาคเจรจาร่วมกัน"}}, "m2": {"q": "ข้อใดอธิบายความตกลงพหุภาคีบางส่วน (plurilateral agreement) ใน WTO ได้ถูกต้อง?", "opts": ["สมาชิก WTO ทุกประเทศต้องเข้าร่วม", "สมาชิกที่สมัครใจเข้าร่วมเท่านั้นรับข้อผูกพัน บางความตกลงให้ประโยชน์แก่ทุกสมาชิก (เช่น ITA) บางความตกลงให้เฉพาะภาคี (เช่น GPA)", "เป็นชื่อเรียก FTA ระหว่างสองประเทศ", "ไม่มีผลทางกฎหมาย เป็นแค่ปฏิญญา"], "ans": 1, "ex": "Plurilateral อยู่ระหว่างทวิภาคีกับพหุภาคี: กลุ่มสมาชิกที่พร้อมเดินหน้าก่อน ITA (สินค้าไอที) ให้ภาษีศูนย์แก่ทุกสมาชิกตามหลัก MFN ส่วน GPA (จัดซื้อภาครัฐ) ผูกพันและให้ประโยชน์เฉพาะภาคี ไทยไม่ได้เป็นภาคี GPA และในการทบทวนนโยบายการค้าของไทย ธ.ค. 2568 สมาชิกระบุว่าไทยร่วมความตกลงอำนวยความสะดวกการลงทุนเพื่อการพัฒนา (IFD) และกฎระเบียบภายในด้านบริการ และเชิญไทยเข้าร่วมความตกลงการค้าอิเล็กทรอนิกส์", "why": {"0": "นั่นคือพหุภาคี (multilateral) เช่น ความตกลง WTO หลัก", "2": "FTA สองประเทศคือทวิภาคี", "3": "หลายความตกลงมีผลผูกพันเต็มที่ เช่น ITA และ GPA"}}, "m3": {"q": "ข้อใดแยกบทบาทของผู้ไกล่เกลี่ย ผู้ประนอมข้อพิพาท และอนุญาโตตุลาการได้ถูกต้อง?", "opts": ["ทั้งสามมีอำนาจชี้ขาดผูกพันคู่กรณี", "ผู้ไกล่เกลี่ยช่วยให้คู่กรณีคุยกันจนหาข้อตกลงเอง ผู้ประนอมมักเสนอเงื่อนไขให้พิจารณาแต่ไม่ผูกพัน อนุญาโตตุลาการฟังพยานหลักฐานแล้วชี้ขาดผูกพัน", "อนุญาโตตุลาการเป็นศาลของรัฐ", "การประนอมข้อพิพาทใช้เฉพาะคดีอาญา"], "ans": 1, "ex": "เส้นแบ่งสำคัญคือ \"ใครตัดสิน\": ในการเจรจา ไกล่เกลี่ย และประนอม คู่กรณีตัดสินเอง (ตกลงหรือไม่ก็ได้) ในอนุญาโตตุลาการและศาล บุคคลที่สามตัดสินและผูกพัน ข้อควรระวัง: เอกสารสากลรุ่นใหม่ใช้คำว่า mediation และ conciliation แทนกันได้ (UNCITRAL เปลี่ยนชื่อกฎหมายแม่แบบจาก conciliation เป็น mediation ในปี 2018) จึงต้องอ่านกติกาของแต่ละสถาบันว่าผู้ไกล่เกลี่ยเสนอข้อตกลงได้หรือไม่", "why": {"0": "ผู้ไกล่เกลี่ยและผู้ประนอมไม่มีอำนาจชี้ขาด", "2": "อนุญาโตตุลาการเป็นบุคคลที่คู่กรณีเลือกตามสัญญา ไม่ใช่ศาล แต่ศาลช่วยบังคับคำชี้ขาด", "3": "ใช้กับข้อพิพาททางแพ่งและการค้าเป็นหลัก ระหว่างรัฐก็มี (DSU ข้อ 5)"}}, "m4": {"q": "ทำไมสัญญาการค้าระหว่างประเทศจำนวนมากเลือกอนุญาโตตุลาการแทนการฟ้องศาล?", "opts": ["เพราะถูกกว่าศาลเสมอ", "เพราะคำชี้ขาดบังคับได้ในกว่า 170 ประเทศผ่านอนุสัญญานิวยอร์ก 1958 คู่กรณีเลือกผู้ชี้ขาดที่เป็นกลางและเชี่ยวชาญได้ และเป็นความลับ", "เพราะอุทธรณ์ได้หลายชั้น", "เพราะไม่ต้องมีหลักฐาน"], "ans": 1, "ex": "อนุสัญญานิวยอร์กมีภาคี 172 ประเทศ (ข้อมูล UNCITRAL) ไทยเข้าเป็นภาคีตั้งแต่ 21 ธ.ค. 1959 ขณะที่คำพิพากษาศาลไทยไปบังคับในต่างประเทศได้ยากกว่ามาก เพราะไม่มีอนุสัญญาที่ครอบคลุมกว้างเท่า ข้อเสีย: ค่าใช้จ่ายอาจสูงสำหรับคดีเล็ก และอุทธรณ์เนื้อหาไม่ได้ (ศาลเพิกถอนได้เฉพาะเหตุจำกัด เช่น กระบวนการไม่เป็นธรรม หรือขัดความสงบเรียบร้อย)", "why": {"0": "สำหรับคดีเล็ก อนุญาโตตุลาการอาจแพงกว่าศาล", "2": "ตรงกันข้าม อนุญาโตตุลาการมักจบชั้นเดียว", "3": "ต้องพิสูจน์ด้วยพยานหลักฐานเหมือนกัน"}}, "m5": {"q": "ผู้ส่งออกไทยโทรหา สคต. ว่าผู้ซื้อต่างประเทศไม่จ่ายเงิน ข้อใดเป็นสิ่งที่เจ้าหน้าที่ สคต. ควรทำ?", "opts": ["รับรองกับผู้ส่งออกว่าจะได้เงินคืนแน่นอน", "ไปเป็นทนายความว่าความแทนผู้ส่งออกในศาลต่างประเทศ", "ตรวจข้อมูลผู้ซื้อ ติดต่อผู้ซื้อเพื่อฟังอีกฝ่ายและเปิดทางเจรจาอย่างเป็นกลาง แนะนำเส้นทางและผู้เชี่ยวชาญ (ทนาย สถาบันอนุญาโตตุลาการ ธสน. หากมีประกัน) และบันทึกข้อมูลเพื่อเตือนผู้ส่งออกรายอื่น", "ประกาศชื่อผู้ซื้อในสื่อทันทีเพื่อกดดัน"], "ans": 2, "ex": "ทูตพาณิชย์เป็นผู้อำนวยความสะดวกและให้ข้อมูล ไม่ใช่ศาลหรือทนาย การฟังอีกฝ่ายสำคัญเพราะบ่อยครั้งข้อพิพาทเริ่มจากความเข้าใจผิดเรื่องคุณภาพหรือเอกสาร ข้อควรระวัง: ขอบเขตบริการด้านข้อพิพาทของ สคต. แต่ละแห่งไม่ได้ประกาศเป็นมาตรฐานเดียว ⚠️ ตรวจแนวปฏิบัติกับกรมส่งเสริมการค้าระหว่างประเทศก่อนรับปากผู้ส่งออก", "why": {"0": "รัฐรับประกันผลแทนเอกชนไม่ได้ และอาจสร้างความคาดหวังผิด", "1": "เจ้าหน้าที่รัฐไม่ใช่ทนายของบริษัท และอาจขัดกฎหมายวิชาชีพของประเทศนั้น", "3": "เสี่ยงหมิ่นประมาท และปิดทางเจรจา"}}, "m6": {"q": "ในระบบระงับข้อพิพาทระหว่างนักลงทุนกับรัฐ (ISDS) ใครฟ้องใคร และฟ้องตามอะไร?", "opts": ["รัฐฟ้องรัฐ ตามความตกลง WTO", "นักลงทุนต่างชาติฟ้องรัฐผู้รับการลงทุน ตามความตกลงการลงทุน (BIT) หรือบทการลงทุนใน FTA", "ผู้บริโภคฟ้องบริษัท ตามกฎหมายคุ้มครองผู้บริโภค", "รัฐฟ้องนักลงทุน ตามกฎหมายภาษี"], "ans": 1, "ex": "ISDS ให้นักลงทุนต่างชาติฟ้องรัฐได้โดยตรงต่ออนุญาโตตุลาการระหว่างประเทศ ตัวอย่างไทย: Walter Bau (ตามความตกลงไทย–เยอรมนี คำชี้ขาด 2009 ให้ไทยจ่าย 29.2 ล้านยูโร) และ Kingsgate (ตาม FTA ไทย–ออสเตรเลีย ยื่น 2017 จบเมื่อบริษัทถอนข้อเรียกร้องทั้งหมดโดยไม่มีเงื่อนไข ครม. รับทราบ 17 ก.พ. 2569) ส่วน WTO เป็นระบบรัฐกับรัฐ บริษัทฟ้องเองไม่ได้", "why": {"0": "นั่นคือ WTO ซึ่งเป็นรัฐกับรัฐ", "2": "นั่นคือคดีภายในประเทศ", "3": "ISDS โดยทั่วไปเปิดให้นักลงทุนเป็นผู้ฟ้อง"}}, "m7": {"q": "ไทยมีข้อพิพาทใน WTO กับประเทศที่เป็นสมาชิก MPIA แล้วแพ้ในชั้นคณะผู้พิจารณา ข้อใดถูกต้อง (ณ ธ.ค. 2569 ไทยยังไม่ได้เข้าร่วม MPIA)?", "opts": ["ไทยอุทธรณ์ผ่าน MPIA ได้ทันที", "ไทยอุทธรณ์ได้ แต่องค์กรอุทธรณ์ไม่มีองค์คณะตั้งแต่ ธ.ค. 2019 รายงานจึงค้างไม่มีผล (appeal into the void) เว้นแต่สองฝ่ายตกลงใช้อนุญาโตตุลาการตาม DSU ข้อ 25 เป็นกรณีไป", "ไทยต้องปฏิบัติตามทันทีโดยอุทธรณ์ไม่ได้", "ส่งเรื่องไปศาลยุติธรรมระหว่างประเทศ (ICJ)"], "ans": 1, "ex": "MPIA ใช้เฉพาะระหว่างสมาชิกที่เข้าร่วมทั้งสองฝ่าย ณ 9 ก.ย. 2569 มี 62 สมาชิก WTO (EU นับรวม) ในอาเซียนมีกัมพูชา มาเลเซีย ฟิลิปปินส์ สิงคโปร์ เวียดนาม ในการทบทวนนโยบายการค้าของไทย ธ.ค. 2568 สมาชิกเชิญไทยเข้าร่วม MPIA นี่คือการตัดสินใจเชิงนโยบาย: ได้ความแน่นอนว่าคดีจบ แต่ก็เสียทางเลือก \"อุทธรณ์เข้าสู่ความว่างเปล่า\" เมื่อไทยเป็นฝ่ายแพ้", "why": {"0": "ต้องเป็นสมาชิก MPIA ทั้งสองฝ่าย", "2": "ยังอุทธรณ์ได้ตามตัวบท แต่ไม่มีองค์คณะพิจารณา", "3": "ข้อพิพาทการค้าตามความตกลง WTO ใช้ DSU ไม่ใช่ ICJ"}}, "m8": {"q": "ไทยยังไม่เป็นภาคีอนุสัญญาสหประชาชาติว่าด้วยสัญญาซื้อขายสินค้าระหว่างประเทศ (CISG) สิ่งที่ผู้ส่งออกไทยควรทำมากที่สุดคือ?", "opts": ["ไม่ต้องทำอะไร เพราะกฎหมายไทยใช้บังคับเสมอ", "ระบุในสัญญาให้ชัดว่าใช้กฎหมายใด (governing law) ระงับข้อพิพาทอย่างไร ที่ไหน (สถาบันและที่ตั้ง) และภาษาใด", "ใช้แต่สัญญาด้วยวาจา", "ส่งสินค้าก่อนแล้วค่อยตกลงเงื่อนไข"], "ans": 1, "ex": "เมื่อสัญญาไม่ได้กำหนดกฎหมายที่ใช้บังคับ การหาว่าใช้กฎหมายใดอาจกลายเป็นข้อพิพาทอีกชั้น และถ้าคู่ค้าอยู่ในประเทศภาคี CISG (UNCITRAL นับ 97 ประเทศ รวมสิงคโปร์ เวียดนาม ลาว) CISG อาจถูกนำมาใช้ได้ผ่านหลักกฎหมายขัดกัน ข้อสัญญาระงับข้อพิพาทที่ชัดเจนเขียนตอนที่สองฝ่ายยังดีกันง่ายกว่าตอนทะเลาะกันมาก ไทยเคยมอบหมายให้ศึกษาการเข้าเป็นภาคี CISG ตั้งแต่ปี 2540 ⚠️ ตรวจสถานะล่าสุดก่อนอ้างอิง", "why": {"0": "ศาลหรืออนุญาโตตุลาการต่างประเทศอาจใช้กฎหมายอื่นถ้าสัญญาไม่ระบุ", "2": "พิสูจน์ยากมากเมื่อเกิดข้อพิพาท", "3": "เพิ่มความเสี่ยงทั้งการไม่ได้เงินและการตีความเงื่อนไข"}}}, "num": {"n1": {"q": "ผู้ส่งออกเรียกเงิน 120,000 ดอลลาร์ ถ้ายื่นอนุญาโตตุลาการ: โอกาสชนะ 70% เมื่อชนะเก็บเงินได้จริง 80% ของคำชี้ขาด ค่าใช้จ่ายรวม 30,000 ดอลลาร์ (จ่ายแน่นอน) ค่าคาดหวังสุทธิกี่ดอลลาร์?", "ans": 37200, "tol": 50, "unit": "ดอลลาร์", "hints": ["ค่าคาดหวังของเงินที่ได้ = โอกาสชนะ × จำนวนเงิน × สัดส่วนที่เก็บได้", "0.7 × 120,000 × 0.8 = 67,200 แล้วหักค่าใช้จ่ายที่ต้องจ่ายแน่นอน"], "sol": "0.7 × 120,000 × 0.8 = 67,200 · หักค่าใช้จ่าย 30,000 → <b>37,200 ดอลลาร์</b> ชนะคดีไม่ได้แปลว่าได้เงินเต็ม ต้องคิดทั้งโอกาสชนะ การเก็บเงินจริง และค่าใช้จ่าย", "traps": [{"v": 84000, "msg": "นี่คือ 0.7 × 120,000 ยังไม่คูณสัดส่วนที่เก็บได้และยังไม่หักค่าใช้จ่าย"}, {"v": 67200, "msg": "ยังไม่ได้หักค่าใช้จ่าย 30,000"}, {"v": 54000, "msg": "หักค่าใช้จ่ายก่อนคูณโอกาสชนะ แต่ค่าใช้จ่ายต้องจ่ายไม่ว่าชนะหรือแพ้"}]}, "n2": {"q": "ต่อจากข้อก่อน: ถ้าไกล่เกลี่ยก่อน โอกาสตกลงได้ 60% ที่ 75,000 ดอลลาร์ ถ้าไม่สำเร็จค่อยไปอนุญาโตตุลาการ (ค่าคาดหวัง 37,200) ค่าไกล่เกลี่ย 2,000 ดอลลาร์ ค่าคาดหวังของ \"ไกล่เกลี่ยก่อน\" เท่าไร?", "ans": 57880, "tol": 50, "unit": "ดอลลาร์", "hints": ["สองกิ่ง: สำเร็จ (0.6) ได้ 75,000 · ไม่สำเร็จ (0.4) ได้ค่าคาดหวังของอนุญาโตตุลาการ 37,200", "0.6 × 75,000 + 0.4 × 37,200 แล้วหักค่าไกล่เกลี่ย"], "sol": "0.6 × 75,000 = 45,000 · 0.4 × 37,200 = 14,880 · รวม 59,880 − 2,000 = <b>57,880 ดอลลาร์</b> สูงกว่าไปอนุญาโตตุลาการทันที (37,200) เพราะการไกล่เกลี่ยไม่ได้ปิดทางไปอนุญาโตตุลาการ มันเพิ่มโอกาสจบเร็วโดยเสียน้อย", "traps": [{"v": 43000, "msg": "คิดแค่กิ่งสำเร็จ ลืมว่าถ้าไม่สำเร็จยังไปอนุญาโตตุลาการได้"}, {"v": 59880, "msg": "ยังไม่ได้หักค่าไกล่เกลี่ย 2,000"}]}, "n3": {"q": "Irwin (2022) สรุปว่าภาษีนำเข้าเฉลี่ยของประเทศกำลังพัฒนาลดจาก 29.9% (1983) เหลือ 11.3% (2003) และราวสองในสามของการลดมาจากการลดฝ่ายเดียว ส่วนที่มาจากการลดฝ่ายเดียวคิดเป็นราวกี่จุดเปอร์เซ็นต์? (ทศนิยม 1 ตำแหน่ง)", "ans": 12.4, "tol": 0.15, "unit": "จุด", "hints": ["ลดลงทั้งหมด = 29.9 − 11.3", "คูณด้วย 2/3"], "sol": "29.9 − 11.3 = 18.6 จุด · 18.6 × 2/3 = <b>12.4 จุด</b> การลดภาษีส่วนใหญ่ของประเทศกำลังพัฒนาในช่วงนั้นไม่ได้เกิดจากโต๊ะเจรจา แต่จากการปฏิรูปของประเทศเอง", "traps": [{"v": 18.6, "msg": "นี่คือการลดทั้งหมด ยังไม่คูณสองในสาม"}, {"v": 6.2, "msg": "นี่คือหนึ่งในสาม (ส่วนที่ไม่ใช่ฝ่ายเดียว)"}]}, "n4": {"q": "ผู้ซื้อเสนอจ่ายทันทีเพื่อจบเรื่อง ถ้าไม่รับ ผู้ส่งออกจะไปอนุญาโตตุลาการ (ค่าคาดหวัง 37,200 ดอลลาร์) การรับข้อเสนอต้องจ่ายค่าไกล่เกลี่ย 2,000 ดอลลาร์ ข้อเสนอต่ำสุดที่ยังคุ้มกว่าไปอนุญาโตตุลาการคือกี่ดอลลาร์? (ยังไม่คิดคุณค่าของความสัมพันธ์)", "ans": 39200, "tol": 50, "unit": "ดอลลาร์", "hints": ["นี่คือราคาต่ำสุดที่ยอมรับ (reservation price) จาก BATNA ใน D6", "ข้อเสนอ − 2,000 ≥ 37,200"], "sol": "ข้อเสนอ − 2,000 ≥ 37,200 → ข้อเสนอ ≥ <b>39,200 ดอลลาร์</b> BATNA ของการไกล่เกลี่ยคือเส้นทางทางกฎหมายที่ดีที่สุด ถ้าเส้นทางนั้นอ่อน (เช่น ไม่มีข้อสัญญาอนุญาโตตุลาการ) ราคาต่ำสุดที่ยอมรับก็ต่ำลง", "traps": [{"v": 37200, "msg": "ลืมบวกค่าไกล่เกลี่ยที่ต้องจ่าย"}, {"v": 35200, "msg": "ต้องบวก 2,000 ไม่ใช่ลบ"}]}}, "cards": [{"id": "D16-c1", "q": "เปิดเสรี 5 แบบเรียงจากผู้เข้าร่วมน้อยไปมาก?", "a": "ฝ่ายเดียว → ทวิภาคี → ภูมิภาค → พหุภาคีบางส่วน (plurilateral) → พหุภาคี (multilateral)", "unit": "D16"}, {"id": "D16-c2", "q": "ลำดับ ผลประโยชน์ → สิทธิ → อำนาจ (Ury, Brett & Goldberg) หมายถึงอะไร?", "a": "เริ่มจากการแก้ที่ผลประโยชน์ (เจรจา ไกล่เกลี่ย) ใช้การชี้สิทธิ (อนุญาโตตุลาการ ศาล) เมื่อจำเป็น และใช้อำนาจ (ตอบโต้ ตัดสัมพันธ์) เป็นทางสุดท้าย เพราะต้นทุนสูงขึ้นตามลำดับ", "unit": "D16"}, {"id": "D16-c3", "q": "ไกล่เกลี่ย กับ อนุญาโตตุลาการ ต่างกันที่จุดใดสำคัญที่สุด?", "a": "ใครตัดสิน: ไกล่เกลี่ย คู่กรณีตกลงกันเอง · อนุญาโตตุลาการ บุคคลที่สามชี้ขาดผูกพัน", "unit": "D16"}, {"id": "D16-c4", "q": "ขอเพิกถอนคำชี้ขาดอนุญาโตตุลาการในไทยต้องยื่นภายในกี่วัน?", "a": "90 วันนับแต่ได้รับสำเนาคำชี้ขาด (พ.ร.บ.อนุญาโตตุลาการ 2545 ม.40) ส่วนการขอบังคับตามคำชี้ขาดต้องยื่นภายใน 3 ปี", "unit": "D16"}, {"id": "D16-c5", "q": "อนุสัญญานิวยอร์ก 1958 ทำอะไร และไทยเป็นภาคีเมื่อใด?", "a": "ให้ศาลประเทศภาคียอมรับและบังคับคำชี้ขาดอนุญาโตตุลาการต่างประเทศ (172 ภาคี) ไทยเข้าเป็นภาคี 21 ธ.ค. 1959", "unit": "D16"}, {"id": "D16-c6", "q": "MPIA คืออะไร ไทยอยู่ในนั้นไหม?", "a": "กลไกอุทธรณ์ชั่วคราวของ WTO ผ่านอนุญาโตตุลาการตาม DSU ข้อ 25 (62 สมาชิก ณ ก.ย. 2569) ไทยยังไม่เข้าร่วม สมาชิกเชิญไทยในการทบทวนนโยบายการค้า ธ.ค. 2568", "unit": "D16"}, {"id": "D16-c7", "q": "คดี ISDS ที่ไทยเป็นผู้ถูกฟ้อง 2 คดีที่รู้จักมากที่สุด?", "a": "Walter Bau (ไทย–เยอรมนี BIT, คำชี้ขาด 2009 ไทยแพ้ 29.2 ล้านยูโร) · Kingsgate/เหมืองทองชาตรี (TAFTA, 2017–2569 บริษัทถอนข้อเรียกร้องโดยไม่มีเงื่อนไข)", "unit": "D16"}, {"id": "D16-c8", "q": "ASSIST ของอาเซียนคืออะไร?", "a": "ช่องทางออนไลน์ฟรีให้ธุรกิจที่จดทะเบียนในอาเซียนร้องเรียนอุปสรรคการค้าต่อรัฐบาลประเทศอาเซียนอื่น ไม่ผูกพัน ไม่ใช่ศาล", "unit": "D16"}, {"id": "D16-c9", "q": "สามสิ่งที่ทูตพาณิชย์ทำได้และสองสิ่งที่ไม่ควรทำเมื่อผู้ส่งออกถูกค้างเงิน?", "a": "ทำได้: ตรวจข้อมูลผู้ซื้อ เปิดทางเจรจาอย่างเป็นกลาง แนะนำเส้นทางและผู้เชี่ยวชาญ · ไม่ควร: รับประกันผล ว่าความแทน", "unit": "D16"}], "cando": "แยกการเปิดเสรีแบบฝ่ายเดียว ทวิภาคี ภูมิภาค พหุภาคีบางส่วน และพหุภาคี พร้อมตัวอย่างของไทย อธิบายความต่างของการเจรจา การไกล่เกลี่ย การประนอมข้อพิพาท อนุญาโตตุลาการ และการฟ้องศาล เลือกเส้นทางระงับข้อพิพาทการค้าด้วยค่าคาดหวังและความสัมพันธ์ระยะยาว อธิบายระบบ WTO/MPIA กลไก FTA และ ISDS ด้วยคดีของไทย และวางแผนช่วยผู้ส่งออกไทยที่ถูกคู่ค้าต่างประเทศไม่จ่ายเงินในขอบเขตงานของทูตพาณิชย์"};U.pre={"D6": {"file": "D6-negotiation.html", "secs": 7, "nq": 10, "nc": 6, "cardIds": ["D6-c1", "D6-c2", "D6-c3", "D6-c4", "D6-c5", "D6-c6"]}, "T5": {"file": "T5-wto-principles-disputes.html", "secs": 7, "nq": 10, "nc": 10, "cardIds": ["T5-c1", "T5-c2", "T5-c3", "T5-c4", "T5-c5", "T5-c6", "T5-c7", "T5-c8", "T5-law1", "T5-c9"]}};ETC.initUnit(U);</script>
+</body></html>

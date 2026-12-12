@@ -569,8 +569,9 @@ var ETC = (function(){
   SC_UNITS.B = SC_UNITS.A.concat('MK1,MK2,MK3,MK4,MK5,MK6,B8,F7,PF9'.split(','));   // D58: marketing track + B8 + F7 + PF9 appended
   SC_UNITS.C = SC_UNITS.B.concat('ZH1,ZH2,ZH3,ZH4,ZH5,ZH6,ZH7'.split(','));   // D63: Chinese track appended
   SC_UNITS.D = SC_UNITS.C.concat(['Q7','Q8']);   // D70: mental maths + logs/vectors/matrices
+  SC_UNITS.E = SC_UNITS.D.concat(['D16']);   // D74: negotiation modes + dispute settlement
   var WEB = 'https://junerlnw-hub.github.io/Econ-trade-course/';   // D69: online copy, target of import links/QR
-  var SC_CUR = 'D', B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  var SC_CUR = 'E', B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
   function lvl(p){ return p >= 0.9 ? 4 : p >= 0.8 ? 3 : p >= 0.5 ? 2 : p > 0 ? 1 : 0; }
   function scCheck(body){ var c = 0; for (var i = 0; i < body.length; i++) c = (c * 7 + B32.indexOf(body[i]) + i) % 32; return B32[c]; }
   function makeShort(built){
