@@ -577,6 +577,13 @@ var ETC = (function(){
     var el = document.getElementById('storage-warn');
     if (el) el.style.display = 'block';
   }
+  /* Ask the browser not to clear the saved progress when the device runs low on space (SYS-001, SYS-002).
+     Asked once per page on the first tap; Chrome, Edge and Brave answer without a prompt. The saved-file copy is still the real backup. */
+  window.addEventListener('pointerdown', function(){
+    try { var st = navigator.storage;
+      if (st && st.persist) st.persisted().then(function(y){ return y || st.persist(); }).catch(function(){});
+    } catch(e){}
+  }, {once: true, passive: true});
   function u(id){ if(!S.units[id]) S.units[id] = {secs:{}, mcq:{}, num:{}, text:{}, rub:{}, started:Date.now()}; return S.units[id]; }
   function today(){ var d=new Date(); d.setHours(0,0,0,0); return d.getTime(); }
   function addDays(t,n){ return t + n*86400000; }
