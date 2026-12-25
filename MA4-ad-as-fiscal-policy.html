@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MA4 AD/AS ตัวทวี และนโยบายการคลัง</title><style>:root{--fs:17px;--bg:#fbfaf7;--card:#fff;--ink:#1f2328;--muted:#5b6470;--line:#e3e0d8;--accent:#005A8C;--accent2:#9A4A00;--ok:#007A55;--bad:#C62828;--soft:#eef4f8;--warn:#fff6e5;--btntext:#fff}
+<title>MA4 AD/AS ตัวทวี และนโยบายการคลัง</title><style>:root{--fs:18px;--bg:#fbfaf7;--card:#fff;--ink:#1f2328;--muted:#5b6470;--line:#e3e0d8;--accent:#005A8C;--accent2:#9A4A00;--ok:#007A55;--bad:#C62828;--soft:#eef4f8;--warn:#fff6e5;--btntext:#fff}
 *{box-sizing:border-box}
 html{font-size:var(--fs)}
 a{color:var(--accent)}a:visited{color:var(--accent)}
@@ -46,7 +46,7 @@ summary{cursor:pointer;color:var(--accent);font-weight:600}
 .rubric td{font-size:.92rem}
 .small{font-size:.88rem}
 @media print{header.top,button{display:none}}
-@media (max-width:600px){html{font-size:calc(var(--fs) - 1px)}main{padding:.8rem .6rem 4rem}.formula{font-size:1rem}}
+@media (max-width:600px){main{padding:.8rem .6rem 4rem}.formula{font-size:1rem}}
 @media(max-width:900px){main table{display:block;overflow-x:auto;max-width:100%}}
 select{max-width:100%}
 main{overflow-wrap:break-word}.sim .ctrl label{max-width:100%;flex-wrap:wrap}.sim .ctrl select{min-width:0;max-width:100%}
@@ -121,7 +121,7 @@ body.dark .sim{background:#eceae4;color:#1f2328;border-color:#4a515c}
 body.dark .sim .small,body.dark .sim b{color:#1f2328}
 body.dark .sim input{background:#fff;color:#1f2328}
 body.dark .sim button.ghost{background:#fff!important;color:#005A8C!important}
-.sim svg text:not([fill]),.vt text:not([fill]){fill:var(--ink)}
+.sim svg text:not([fill]),.vt text:not([fill]),svg text.vt:not([fill]){fill:var(--ink)}
 body.dark .sim svg text:not([fill]),body.dark .sim .vt text:not([fill]){fill:#1f2328}
 body.dark .sim .sym th{background:#f4f2ec;color:#1f2328}body.dark .sim select{background:#fff;color:#1f2328}
 /* D69 calculator */
@@ -217,10 +217,7 @@ body.stepmode .sim svg,body.stepmode figure.viz svg{max-height:38vh}body.stepmod
   .stepnav .bar{flex:1 1 auto;min-width:40px}
   #pg-n{white-space:nowrap}
 }
-.gate{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:1rem}
-.gate .card{max-width:560px;background:var(--card)}
-body.gated{overflow:hidden}
-.locked{color:var(--muted)}.lockbar{margin:.3rem 0 .8rem}
+.pre-note{margin:.4rem 0 .8rem;padding:.5rem .8rem;border-left:4px solid var(--accent);background:var(--soft);border-radius:8px}
 .pill.ready{background:#e8f5e9;color:#1b5e20}body.dark .pill.ready{background:#1d3321;color:#6FD3A0}
 .nextrec{max-width:860px;margin:-3.5rem auto 2rem;padding:0 1rem}
 body.stepmode .nextrec{display:none}
@@ -264,6 +261,8 @@ body.stepmode .nextrec{display:none}
 .zhdlg.zread .zd-lines{list-style:none;padding-left:0}.zhdlg.zread .zd-l{display:block}
 .zhdlg .zd-st{position:sticky;top:64px;z-index:1;background:var(--card);padding:.1rem 0}
 
+.try-note{margin:.6rem 0;padding:.6rem .8rem;border-left:4px solid #56B4E9;background:var(--soft);border-radius:8px}
+.try-spot{outline:3px solid #56B4E9;outline-offset:6px;border-radius:8px}
 .fbk{margin:0 0 1rem}.fbrow{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;margin:.4rem 0}.fbrow span{width:7.5rem}
 @media (max-width:600px){.fbrow span{width:100%}}
 /* AI2 ✨ check my answer with Claude (ai-check.js) */
@@ -412,7 +411,7 @@ h2.sub{border-top:0;font-size:1.2rem;margin-top:2.4rem;padding-top:0;color:var(-
 .trk .tm{margin-left:auto;color:var(--muted);font-size:.9rem;font-weight:400;white-space:nowrap}
 .ulist{list-style:none;margin:0 0 .8rem;padding:0 0 0 1.4rem}
 .ulist li{display:flex;gap:.6rem;align-items:baseline;padding:.5rem 0;border-top:1px solid var(--line)}
-.ulist li>a,.ulist li>.locked{flex:1;text-decoration:none}.ulist .us{color:var(--muted);font-size:.85rem;text-align:right;max-width:42%}.ulist .dn .us{color:var(--ok)}
+.ulist li>a{flex:1;text-decoration:none}.ulist .us{color:var(--muted);font-size:.85rem;text-align:right;max-width:42%}.ulist .dn .us{color:var(--ok)}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin:1.4rem 0}.facts b{display:block;font-size:1.5rem;line-height:1.3}.facts span{color:var(--muted);font-size:.9rem}
 .cando{padding-left:1.2rem}.cando li{margin:.5rem 0}
 .bars{margin:.4rem 0}.bars>div{display:grid;grid-template-columns:8.5rem 1fr;gap:.6rem;align-items:center;padding:.2rem 0}.bars dt,.bars dd{margin:0}.bars dd{display:grid;grid-template-columns:1fr 9rem;gap:.6rem;align-items:center;font-size:.92rem}
@@ -442,12 +441,12 @@ var ETC = (function(){
     try { var s = JSON.parse(localStorage.getItem(KEY)); return (s && s.v===1) ? s : blank(); }
     catch(e){ return blank(); }
   }
+  var STAMP = 'etc.stamp', TAB = Math.random().toString(36).slice(2, 8), seen = null;
+  try { seen = localStorage.getItem(STAMP); } catch(e){}   // read the stamp before the data: a write in between is then noticed
   var S = load();
   var storageOK = true;
   /* D77: several tabs may be open. Each write leaves a stamp in STAMP; if another tab wrote since our last write,
      merge its data into S (in place, so open widgets keep their references) before writing, instead of overwriting it. */
-  var STAMP = 'etc.stamp', TAB = Math.random().toString(36).slice(2, 8), seen = null;
-  try { seen = localStorage.getItem(STAMP); } catch(e){}
   function pullOther(){
     var now = null; try { now = localStorage.getItem(STAMP); } catch(e){ return true; }
     if (now === seen) return true;
@@ -456,7 +455,11 @@ var ETC = (function(){
     if ((o.ep||0) === (S.ep||0)) merge(S, o);
     seen = now; return true;
   }
+  /* Try-out link: page.html#try=s4 (or window.ETC_TRY in a draft copy) opens at that spot; see 92-try-spot.js.
+     Nothing done on such a visit is saved, so trying a change never alters the learner's scores or time. */
+  var TRY = window.ETC_TRY || (/^#try=([\w-]+)$/.exec(location.hash) || [])[1] || '';
   function save(){
+    if (TRY) return;
     if (!pullOther()) { location.reload(); return; }
     S.t = Date.now();
     try { localStorage.setItem(KEY, JSON.stringify(S)); seen = TAB + S.t; localStorage.setItem(STAMP, seen); }
@@ -697,7 +700,7 @@ var ETC = (function(){
     return p.then(function(t){ var d = JSON.parse(t); if (!d || d.v!==1) throw new Error('bad'); return d; });
   }
   /* ---------- short code (D51): ~43 characters = level of each unit only ----------
-     level 0 none · 1 started · 2 ≥50% · 3 ≥80% (unlocks next) · 4 ≥90% done.
+     level 0 none · 1 started · 2 ≥50% · 3 ≥80% (next unit's basics are ready) · 4 ≥90% done.
      Units are packed base-5 into a big number, written in Crockford base32 (no I L O U),
      plus a version letter and a check character. Append new units to a new list and bump the version. */
   var SC_UNITS = {A: 'R1,Q1,M0,M1,M2,Q2,MA1,M3,MA2,T1,D1,D11,D14,M4,M5,M6,D15,F4,F5,PF1,PF2,B1,B6,B7,PF3,PF4,PF5,PF6,PF7,PF8,MA3,D12,MA4,F6,MA5,MA6,Q3,Q4,Q5,T2,T3,T4,G2,G4,G5,T5,F1,F2,F3,T6,T7,T11,T12,T8,K1,K2,K3,K4,D13,T9,T10,D2,D10,D3,D4,B2,G1,G3,D5,D6,D7,B3,B4,D8,D9,B5,C1,P1,P2,P3,P4,MA7,Q6,X1,X2,X3,X4'.split(',')};
@@ -748,7 +751,7 @@ var ETC = (function(){
         '<p class="muted" style="margin:.3rem 0 0;font-size:.85rem">📱 สแกนด้วยกล้องมือถือ → เปิดลิงก์ → กดนำเข้า (ใช้กับฉบับออนไลน์)</p>';
       wrap.appendChild(qd); } catch(e){} }
     var lt = codeBox(true); lt.rows = 2; lt.value = link; lt.style.display = 'none'; wrap.appendChild(lt);
-    choose('🔢 รหัสสั้น (short code)', 'เก็บระดับความก้าวหน้าของทุกบท (ปลดล็อก แถบความคืบหน้า) แต่ไม่รวมคำตอบที่เขียนและบัตรทบทวน — ถ้าต้องการครบ ใช้ไฟล์หรือรหัสเต็ม', [
+    choose('🔢 รหัสสั้น (short code)', 'เก็บระดับความก้าวหน้าของทุกบท (แถบความคืบหน้าและบทที่แนะนำ) แต่ไม่รวมคำตอบที่เขียนและบัตรทบทวน — ถ้าต้องการครบ ใช้ไฟล์หรือรหัสเต็ม', [
       ['📋 คัดลอกรหัส', function(){ copyText(ta); }, true],
       [navigator.share ? '📤 แชร์ลิงก์นำเข้า (LINE/อีเมล)' : '🔗 คัดลอกลิงก์นำเข้า', function(){
         if (navigator.share) navigator.share({title: 'ความก้าวหน้า Econ-Trade Course', url: link}).catch(function(){});
@@ -950,11 +953,11 @@ var ETC = (function(){
     var rsb = document.getElementById('btn-reset'); if (rsb) rsb.onclick = resetAll;
     if (fsSupported){ fileLabel(''); document.getElementById('btn-file').onclick = fileClick; fileInit(); }
     S.set = S.set || {};
-    function applySet(){ document.body.classList.toggle('dark', !!S.set.dark); document.getElementById('btn-dark').textContent = S.set.dark ? '☀️ โหมดสว่าง' : '🌙 โหมดมืด'; document.documentElement.style.setProperty('--fs', (S.set.fs||17)+'px'); }
+    function applySet(){ document.body.classList.toggle('dark', !!S.set.dark); document.getElementById('btn-dark').textContent = S.set.dark ? '☀️ โหมดสว่าง' : '🌙 โหมดมืด'; document.documentElement.style.setProperty('--fs', (S.set.fs||18)+'px'); }
     applySet();
     document.getElementById('btn-dark').onclick = function(){ S.set.dark = !S.set.dark; applySet(); save(); };
-    document.getElementById('btn-fs').onclick = function(){ S.set.fs = Math.min((S.set.fs||17)+1, 24); applySet(); save(); };
-    document.getElementById('btn-fs-').onclick = function(){ S.set.fs = Math.max((S.set.fs||17)-1, 14); applySet(); save(); };
+    document.getElementById('btn-fs').onclick = function(){ S.set.fs = Math.min((S.set.fs||18)+1, 24); applySet(); save(); };
+    document.getElementById('btn-fs-').onclick = function(){ S.set.fs = Math.max((S.set.fs||18)-1, 14); applySet(); save(); };
     var sb = document.getElementById('btn-snd');
     function sndLabel(){ sb.textContent = S.set.snd ? '🔔 เสียงตอบ: เปิด' : '🔕 เสียงตอบ: ปิด'; }
     sndLabel(); sb.onclick = function(){ S.set.snd = !S.set.snd; sndLabel(); save(); if (S.set.snd) tone('ok'); };
@@ -1341,7 +1344,7 @@ var ETC = (function(){
         function fresh(){ pg = document.createElement('div'); pg.className = 'pg'; if (gi === 0 && !pages.length) pg.classList.add('cover'); pages.push(pg); main.appendChild(pg); }
         fresh();
         function over(){ return pg.scrollHeight > H; }
-        function boxLike(el){ return !!el && el.nodeType === 1 && el.matches('.card, .hist, .worked, .gl, .law, .persp, table, ul, ol, dl, .hzgrid') && !el.matches('.sim, .toc') && unitsOf(el).length > 0; }
+        function boxLike(el){ return !!el && el.nodeType === 1 && el.matches('.card, .hist, .worked, .gl, .law, .persp, table, ul, ol, dl, .hzgrid') && !el.matches('.sim') && unitsOf(el).length > 0; }
         /* the pieces a box may be cut between; a term (dt) stays with its explanation (dd) */
         function unitsOf(el){
           if (el.tagName === 'TABLE') return Array.prototype.slice.call(el.querySelectorAll('tr')).slice(1).map(function(x){ return [x]; });
@@ -1454,7 +1457,7 @@ var ETC = (function(){
       else setTimeout(function(){ var hd = document.querySelector('header.top'); window.scrollTo(0, resumeAt.getBoundingClientRect().top + window.pageYOffset - (hd ? hd.offsetHeight : 0) - 12); }, 60);
     }
     var rt = null;
-    function refit(){ var a = pages[idx] && pages[idx].firstElementChild, at = idx / Math.max(1, pages.length - 1); paginate(true);
+    function refit(){ var a = pages[idx] && (pages[idx].querySelector('.try-note, .resume-note') || pages[idx].firstElementChild), at = idx / Math.max(1, pages.length - 1); paginate(true);
       var k = a ? pages.indexOf(a.closest('.pg')) : -1; idx = k >= 0 ? k : Math.round(at * (pages.length - 1)); show(idx, false); }
     window.addEventListener('resize', function(){ if (!S.set.step) return; clearTimeout(rt); rt = setTimeout(refit, 250); });
     /* unit scripts that draw their own content (e.g. the ZH3 writing pads) run after this: fit again if a page has grown */
@@ -1496,19 +1499,17 @@ var ETC = (function(){
   }
 
 
-  /* prerequisite gate on unit pages (only when lock mode is on and the unit has not been started) */
-  function gateUnit(U){
-    if (!U.pre || (S.set && S.set.lock === false)) return;
+  /* D93: every unit is open. A unit not started yet whose prerequisites are not done shows a short suggestion, never a block
+     (mastery requirements in self-paced courses often lower completion: Kulik et al. 1990). Disappears once the unit is started. */
+  function suggestFirst(U){
+    var main = document.querySelector('main'); if (!main || !U.pre) return;
     var st = S.units[U.id]; if (st && (Object.keys(st.secs).length || Object.keys(st.mcq).length || Object.keys(st.num).length)) return;
     var lt = (S.set && S.set.light) || [];
-    var miss = Object.keys(U.pre).filter(function(k){ var m = U.pre[k]; return !(m && unitProgress(k, m) >= (lt.indexOf(k) >= 0 ? 0.3 : 0.8)); });
+    var miss = Object.keys(U.pre).filter(function(k){ var m = U.pre[k]; return m && unitProgress(k, m) < (lt.indexOf(k) >= 0 ? 0.3 : 0.8); });
     if (!miss.length) return;
-    var o = document.createElement('div'); o.className = 'gate';
-    o.innerHTML = '<div class="card"><h2 style="border:0;margin-top:0">🔒 บทนี้ยังล็อกอยู่</h2><p>บทนี้ใช้ความรู้จาก <b>'+miss.join(', ')+'</b> เรียนบทนั้นให้ได้อย่างน้อย 80% แล้วบทนี้จะปลดล็อกเอง</p>' +
-      miss.filter(function(k){ return U.pre[k]; }).map(function(k){ return '<a class="btn big" href="'+U.pre[k].file+'">▶ ไปเรียน '+k+'</a> '; }).join('') +
-      '<p class="small" style="margin-top:1rem">อยากเลือกเรียนเองโดยไม่ต้องรอ? <button class="ghost" id="gate-off">🔓 ปลดล็อกทุกบท</button> (เปลี่ยนกลับได้ที่หน้าหลัก)</p><p><a href="index.html">← กลับหน้าหลัก</a></p></div>';
-    document.body.appendChild(o); document.body.classList.add('gated');
-    document.getElementById('gate-off').onclick = function(){ S.set.lock = false; save(); o.remove(); document.body.classList.remove('gated'); };
+    var o = document.createElement('div'); o.className = 'pre-note small'; o.setAttribute('role', 'note');
+    o.innerHTML = 'บทนี้ต่อยอดจาก ' + miss.map(function(k){ return '<a href="'+U.pre[k].file+'">'+k+'</a>'; }).join(', ') + ' ถ้ารู้เรื่องนั้นอยู่แล้ว เรียนบทนี้ได้เลย';
+    var h = main.querySelector('h1'); if (h) h.parentNode.insertBefore(o, h.nextSibling); else main.insertBefore(o, main.firstChild);
   }
 
   function initUnit(U){
@@ -1535,9 +1536,9 @@ var ETC = (function(){
       if (ETC.study) nr.insertBefore(ETC.study.feedback(U.id), nr.firstChild);
       main.parentNode.insertBefore(nr, main.nextSibling); }
     if (window.ETC_AI) try { ETC_AI.init(U); } catch(e){}   // before setupPages, so step mode measures its buttons
-    var resumeAt = findResume(U);
+    if (!TRY) suggestFirst(U);                                // before setupPages too: it takes room on the first page
+    var resumeAt = TRY ? trySpot() : findResume(U);
     setupPages(U, resumeAt);
-    gateUnit(U);
   }
   /* D72: reopen a half-done unit at the first section not yet ticked, with a short "what you already did" note
      (resumption cue + context reinstatement: Altmann & Trafton 2002; the urge to resume an interrupted task: Ovsiankina effect,
@@ -1722,6 +1723,16 @@ var ETC = (function(){
     };
     pb.onclick = function(){ if (mine){ mine.currentTime = 0; mine.play().catch(function(){}); } };
     bb.onclick = function(){ var ks = model.split(' '); ks.forEach(function(k,i){ setTimeout(function(){ zhPlay(k); }, i*900); }); setTimeout(function(){ if (mine){ mine.currentTime = 0; mine.play(); } }, ks.length*900 + 400); };
+  }
+  /* Try-out link (D92): find the spot named in TRY, mark it, and say that nothing is saved. setupPages() then opens the page there.
+     Names: a section or any id (s4), a question (m3, n2), a writing box (its data-text name), or cards. */
+  function trySpot(){
+    var q = JSON.stringify(TRY), el = document.getElementById(TRY) || document.querySelector('main [data-mcq='+q+'], main [data-num='+q+'], main [data-text='+q+'], main [data-rubric='+q+']');
+    var n = document.createElement('div'); n.className = 'try-note small'; n.setAttribute('role', 'status');
+    n.innerHTML = el ? '🧪 <b>จุดที่ให้ลอง</b> · ลองได้เต็มที่ สิ่งที่ทำในหน้านี้ไม่ถูกบันทึก' : '🧪 ไม่พบจุดที่ให้ลองในบทนี้ · สิ่งที่ทำในหน้านี้ไม่ถูกบันทึก';
+    if (window.ETC_TRY_NOTE) { var d = document.createElement('div'); d.textContent = window.ETC_TRY_NOTE; n.appendChild(d); }
+    if (!el) { var m = document.querySelector('main'); m.insertBefore(n, m.firstChild); return null; }
+    el.classList.add('try-spot'); el.parentNode.insertBefore(n, el); return n;
   }
   return {calcEval:calcEval, calcFmt:calcFmt, zhPlay:zhPlay, zhMark:zhMark, zhContour:zhContour, sayZh:sayZh, _short:{make:function(b){return makeShort(b);},read:readShort}, S:function(){return S;}, save:save, merge:merge, choose:choose, alertBox:alertBox, copyText:copyText, codeBox:codeBox, WEB:WEB, header:header, initUnit:initUnit, unitProgress:unitProgress,
           gradeCard:gradeCard, speak:speak, tone:tone, dueCards:dueCards, today:today, exportData:exportData, esc:esc, logStudy:logStudy,
