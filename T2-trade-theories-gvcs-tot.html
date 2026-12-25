@@ -2146,7 +2146,7 @@ window.ETC_AI = (function(){
 <div data-num="n3"></div>
 <div data-num="n4"></div>
 <div class="sim" id="sim-tot">
-<b>เครื่องจำลอง: อัตราการค้าของไทย และ "ปีหน้า" ที่คุณกำหนด</b> <span class="small">เส้นสีน้ำเงิน = ข้อมูลจริง (ธนาคารโลก, 2015 = 100) จุดสีส้ม = ปีสมมติที่ต่อจากปี 2024 ตามราคาที่คุณตั้ง</span>
+<b>เครื่องจำลอง: อัตราการค้าของไทย และ "ปีหน้า" ที่คุณกำหนด</b> <span class="small">เส้นสีน้ำเงิน = ข้อมูลจริง (ธนาคารโลก, 2015 = 100) จุดสีส้ม = ปีสมมติที่ต่อจากปี 2024 ตามราคาที่คุณตั้ง · ค่าจริงปี 2025 ลดลงเหลือ 88.9</span>
 <svg id="tot-svg" viewBox="0 0 580 210" role="img" aria-label="ดัชนีอัตราการค้าของไทย 2005–2024 และปีสมมติ"></svg>
 <div class="ctrl">
 <label>ราคาส่งออกเปลี่ยน <input type="range" id="tot-x" min="-15" max="15" step="1" value="2"> <b id="tot-xv"></b></label>
@@ -2170,7 +2170,7 @@ window.ETC_AI = (function(){
     s+='<g class="vt" font-size="11"><text x="40" y="'+(Y(100)+4).toFixed(1)+'" text-anchor="end">100</text><text x="40" y="179" text-anchor="end">70</text>';
     [0,5,10,15].forEach(function(i){ s+='<text x="'+(X(i)+12).toFixed(1)+'" y="190" text-anchor="middle">'+(Y0+i)+'</text>'; });
     s+='<text x="'+(X(20)+12).toFixed(1)+'" y="190" text-anchor="middle" fill="#EF6C00">สมมติ</text><text x="'+(X(20)+12).toFixed(1)+'" y="'+(Y(nx)-5).toFixed(1)+'" text-anchor="middle" fill="#EF6C00">'+nx.toFixed(1)+'</text>';
-    s+='<text x="'+(X(17)+12).toFixed(1)+'" y="'+(Y(89.5)+16).toFixed(1)+'" text-anchor="middle">89.5</text><text x="565" y="206" text-anchor="end">ปี ค.ศ. · แหล่ง: World Bank TT.PRI.MRCH.XD.WD (ปรับปรุง 11 พ.ย. 2026)</text></g>';
+    s+='<text x="'+(X(17)+12).toFixed(1)+'" y="'+(Y(89.5)+16).toFixed(1)+'" text-anchor="middle">89.5</text><text x="565" y="206" text-anchor="end">ปี ค.ศ. · แหล่ง: World Bank TT.PRI.MRCH.XD.WD (ปรับปรุง 16 ธ.ค. 2026)</text></g>';
     document.getElementById('tot-svg').innerHTML=s;
     var ch=(nx/D[D.length-1]-1)*100;
     document.getElementById('tot-out').innerHTML='อัตราการค้าปีสมมติ = <b>'+nx.toFixed(1)+'</b> (เปลี่ยน '+(ch>0?'+':'')+ch.toFixed(2)+'%) · ผลต่อรายได้ที่แท้จริงโดยประมาณ ≈ <b>'+(sh*ch>0?'+':'')+(sh*ch).toFixed(2)+'% ของ GDP</b> · ไทยปี 2024: ส่งออกสินค้าและบริการ 69.7% ของ GDP (ธนาคารโลก) · ค่าประมาณนี้สมมติว่าปริมาณการค้าไม่เปลี่ยน';
@@ -2221,7 +2221,7 @@ window.ETC_AI = (function(){
 <li><b>DITP E-Academy</b> (e-academy.ditp.go.th) หลักสูตรสำหรับผู้ส่งออกไทย</li>
 <li><b>CORE Econ</b> (core-econ.org) บทว่าด้วยการค้า ความเชี่ยวชาญ และผู้ได้ผู้เสียจากโลกาภิวัตน์</li></ul></div>
 <h3>แหล่งข้อมูลของบทนี้</h3>
-<ul class="src"><li>World Bank. World Development Indicators: Net barter terms of trade index (TT.PRI.MRCH.XD.WD) และ Exports of goods and services (% of GDP) (NE.EXP.GNFS.ZS) ดึงข้อมูล 9 ธ.ค. 2569</li>
+<ul class="src"><li>World Bank. World Development Indicators: Net barter terms of trade index (TT.PRI.MRCH.XD.WD) และ Exports of goods and services (% of GDP) (NE.EXP.GNFS.ZS) ดึงข้อมูล 25 ธ.ค. 2569 <a href="https://data.worldbank.org/indicator/TT.PRI.MRCH.XD.WD?locations=TH" target="_blank" rel="noopener">เปิดแหล่ง ↗</a></li>
 <li>Krugman, P. (1979). Increasing Returns, Monopolistic Competition, and International Trade. <i>Journal of International Economics</i>, 9(4), 469–479. · Krugman, P. (1980). Scale Economies, Product Differentiation, and the Pattern of Trade. <i>American Economic Review</i>, 70(5), 950–959. <a href="https://doi.org/10.1016/0022-1996(79)90017-5" target="_blank" rel="noopener">เปิดแหล่ง ↗</a></li>
 <li>Melitz, M. J. (2003). The Impact of Trade on Intra-Industry Reallocations and Aggregate Industry Productivity. <i>Econometrica</i>, 71(6), 1695–1725. <a href="https://doi.org/10.1111/1468-0262.00467" target="_blank" rel="noopener">เปิดแหล่ง ↗</a></li>
 <li>Stolper, W. F. &amp; Samuelson, P. A. (1941). Protection and Real Wages. <i>Review of Economic Studies</i>, 9(1), 58–73. <a href="https://doi.org/10.2307/2967638" target="_blank" rel="noopener">เปิดแหล่ง ↗</a></li>
