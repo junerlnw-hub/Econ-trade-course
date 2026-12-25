@@ -2126,7 +2126,7 @@ window.ETC_AI = (function(){
 <div data-done="s2"></div>
 
 <h2 id="s3"><span class="ic" aria-hidden="true">📘</span> 3. ทั้งห่วงโซ่ตาม ISO 14083 และการปันส่วน</h2>
-<p>ISO 14083 (ประกาศ มี.ค. 2023) แบ่งการขนส่งเป็น <b>ส่วนของห่วงโซ่ (transport chain element, TCE)</b> แต่ละช่วงรวมถึงการปล่อยที่จุดขนถ่าย (hub) เช่น ท่าเรือ คลังกระจายสินค้า แล้วรวมกันเป็นการปล่อยทั้งห่วงโซ่ ต้องรายงานแบบ WTW และแทนที่มาตรฐานยุโรป EN 16258 เดิม</p>
+<p>ISO 14083 (ประกาศ มี.ค. 2023) แบ่งการขนส่งเป็น <b>ส่วนของห่วงโซ่ (transport chain element, TCE)</b> แต่ละช่วงรวมถึงการปล่อยที่จุดขนถ่าย (hub) เช่น ท่าเรือ คลังกระจายสินค้า แล้วรวมกันเป็นการปล่อยทั้งห่วงโซ่ ต้องรวมทั้งการปล่อยจากการเดินรถหรือเรือและจากการผลิตพลังงาน (ขอบเขตเดียวกับที่เรียกว่า WTW แม้ตัวมาตรฐานเลิกใช้คำนี้แล้ว) และแทนที่มาตรฐานยุโรป EN 16258 เดิม</p>
 <div class="formula">การปล่อยทั้งห่วงโซ่ = Σ (ตัน × กม. × ค่าความเข้ม) ของแต่ละช่วง + Σ (ตัน × ค่าการปล่อยต่อตัน) ของแต่ละจุดขนถ่าย<br>ส่วนของเรา (ขนส่งร่วม) = การปล่อยของเที่ยว × (ตัน-กม. ของเรา ÷ ตัน-กม. ทั้งหมดของเที่ยว)</div>
 <div class="worked"><p><b>✅ ตัวอย่างทำทีละขั้น: ตู้ 20 ตัน จากโรงงานไทยถึงคลังฮัมบูร์ก (ค่าสมมติ)</b></p>
 <ol><li>รถไปแหลมฉบัง 120 กม. × 80 g: 20 × 120 × 80 = 192 kg</li>
@@ -2222,9 +2222,9 @@ window.ETC_AI = (function(){
 <li><b>อบก. (tgo.or.th)</b> ค่าการปล่อยของไทยและฉลากคาร์บอน</li>
 <li><b>DITP E-Academy</b> (e-academy.ditp.go.th) หลักสูตรการค้าสีเขียว</li></ul></div>
 <h3>แหล่งข้อมูลของบทนี้</h3>
-<ul class="src"><li>ISO 14083:2023 Greenhouse gases: Quantification and reporting of greenhouse gas emissions arising from transport chain operations (ประกาศ มี.ค. 2023)</li>
+<ul class="src"><li>ISO 14083:2023 Greenhouse gases: Quantification and reporting of greenhouse gas emissions arising from transport chain operations (ประกาศ มี.ค. 2023) <a href="https://ecta.com/wp-content/uploads/2023/08/Summary-of-ISO14083.pdf" target="_blank" rel="noopener">เปิดแหล่ง ↗</a></li>
 <li>Smart Freight Centre. <i>GLEC Framework for Logistics Emissions Accounting and Reporting</i> v3.0 (2023), v3.1 (2024), v3.2 (2025) และเอกสารนำเสนอที่ ITF/OECD (ตัวอย่างค่า WTW รถ 61.7 และ 86 g ราง 21 g) <a href="https://itf-oecd.org/sites/default/files/1.4._smart_freight_centre.pdf" target="_blank" rel="noopener">เปิดแหล่ง ↗</a></li>
-<li>Climatiq data explorer: ค่า GLEC v3.2 air freight &gt;1,500 km freighter 0.503 kgCO₂e/ตัน-กม. (TTW) และ v3.1 rail diesel 0.0139 kgCO₂e/ตัน-กม. (ตรวจ ธ.ค. 2569)</li>
+<li>Climatiq data explorer: ค่า GLEC v3.2 air freight &gt;1,500 km freighter 0.503 kgCO₂e/ตัน-กม. (TTW) และ v3.1 rail diesel 0.0139 kgCO₂e/ตัน-กม. (ตรวจ ธ.ค. 2569) <a href="https://www.climatiq.io/data/emission-factor/0f6afd0f-548f-899f-812f-83dc617a588c" target="_blank" rel="noopener">เปิดแหล่ง ↗</a></li>
 <li>GHG Protocol. <i>Corporate Value Chain (Scope 3) Standard</i> หมวด 4 และหมวด 9 <a href="https://ghgprotocol.org/sites/default/files/standards/Corporate-Value-Chain-Accounting-Reporing-Standard_041613_2.pdf" target="_blank" rel="noopener">เปิดแหล่ง ↗</a></li>
 <li>European Commission. Reducing emissions from the shipping sector: EU ETS maritime (ตั้งแต่ 2024) <a href="https://climate.ec.europa.eu/areas-action/transport-decarbonisation/reducing-emissions-shipping-sector_en" target="_blank" rel="noopener">เปิดแหล่ง ↗</a></li>
 <li>องค์การบริหารจัดการก๊าซเรือนกระจก (อบก.) ค่าการปล่อยดีเซลขนส่งทางถนน 2.7406 kgCO₂e/ลิตร และไฟฟ้า 0.4750 kgCO₂e/kWh (ดู G2) <a href="https://www.nationthailand.com/news/policy/40059019" target="_blank" rel="noopener">เปิดแหล่ง ↗</a></li></ul>
